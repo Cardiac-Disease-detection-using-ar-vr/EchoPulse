@@ -2,6 +2,10 @@
 
 ## Biosensor + lipid
 
+**v7 (current):** `results/biosensor_lipid/v7/`. Test AUC 0.982, recall 0.76 (the v7 figure marks the >80% recall target as failed).
+The DS fusion step does not improve on `alpha1` alone (0.983 vs 0.982).
+Calibration was fitted by cross-validation over all patients, test included; whether the coefficients were fitted on train only is unverified.
+
 | Deliverable | State |
 |---|---|
 | Test metrics without the leaked feature | done: `results/biosensor_lipid/baseline/metrics.json` (tabular baseline, not TCN + FT-Transformer) |

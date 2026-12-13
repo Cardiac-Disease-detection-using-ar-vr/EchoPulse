@@ -1,0 +1,79 @@
+{
+  "source": "clinical_scoring_results_v7.parquet, test split",
+  "n": 1026,
+  "positives": 102,
+  "models": {
+    "alpha1": {
+      "roc_auc": 0.983,
+      "average_precision": 0.8576,
+      "at_0.382": {
+        "accuracy": 0.9513,
+        "precision": 0.75,
+        "recall": 0.7647,
+        "f1": 0.7573,
+        "confusion_matrix": [
+          [
+            898,
+            26
+          ],
+          [
+            24,
+            78
+          ]
+        ]
+      },
+      "at_0.46": {
+        "accuracy": 0.9561,
+        "precision": 0.7938,
+        "recall": 0.7549,
+        "f1": 0.7739,
+        "confusion_matrix": [
+          [
+            904,
+            20
+          ],
+          [
+            25,
+            77
+          ]
+        ]
+      }
+    },
+    "common_alpha": {
+      "roc_auc": 0.9819,
+      "average_precision": 0.8454,
+      "at_0.382": {
+        "accuracy": 0.9571,
+        "precision": 0.7959,
+        "recall": 0.7647,
+        "f1": 0.78,
+        "confusion_matrix": [
+          [
+            904,
+            20
+          ],
+          [
+            24,
+            78
+          ]
+        ]
+      },
+      "at_0.46": {
+        "accuracy": 0.9571,
+        "precision": 0.7959,
+        "recall": 0.7647,
+        "f1": 0.78,
+        "confusion_matrix": [
+          [
+            904,
+            20
+          ],
+          [
+            24,
+            78
+          ]
+        ]
+      }
+    }
+  }
+}

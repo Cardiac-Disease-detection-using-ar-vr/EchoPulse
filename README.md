@@ -27,8 +27,8 @@ Run from the repository root. Data and weights are not in git. Expected layout:
 
 ## Known issues
 
-1. `heart_disease_risk_score` separates the target perfectly (test AUC 1.0). Remove it and retrain before quoting any biosensor or fusion metric.
-2. Two different sets of "v6" result files exist. In one, `common_alpha` has AUC 0.56 against `target`; in the other, 0.987.
+1. `heart_disease_risk_score` in `features.parquet` separates the target perfectly (test AUC 1.0). This affects anything trained on that file. The v7 scorer's 31-feature list does not include it.
+2. The "v6" result files in the old repo are inconsistent with each other. Use v7 (`results/biosensor_lipid/v7/`). The v7 files record that the wearable deep learning pipeline was dropped (AUC 0.49).
 3. Echo and biosensor patients are different people. Base probabilities in fusion are simulated from the biosensor model's EF output, so this is not multimodal validation.
 4. Fusion's 3-class training labels come from model outputs, and the stacker sees predictions on rows its inputs were trained on.
 5. Base score files generated earlier applied softmax twice. The notebook is fixed; the scores need regenerating.
