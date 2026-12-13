@@ -1,0 +1,5132 @@
+[
+ {
+  "patient_id": "PAT_00003",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00006",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00011",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00020",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00042",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00043",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00065",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00067",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00076",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00078",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00107",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00114",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00131",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00133",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00137",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00143",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00145",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00149",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00152",
+  "high_risk_probability": 0.3846,
+  "risk_score": 38
+ },
+ {
+  "patient_id": "PAT_00157",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00164",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00165",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00170",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00179",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00181",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00188",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00189",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00215",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00219",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00220",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00231",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00234",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00237",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00241",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00243",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00263",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00265",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00273",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00276",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00282",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00285",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00293",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00295",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00301",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_00303",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00306",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00312",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00332",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00353",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_00354",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00391",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00393",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00414",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00421",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00432",
+  "high_risk_probability": 0.6243,
+  "risk_score": 62
+ },
+ {
+  "patient_id": "PAT_00438",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00444",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00448",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00451",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00458",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00468",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00476",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00481",
+  "high_risk_probability": 0.1195,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00498",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00508",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00525",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00532",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00539",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00543",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00548",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00561",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00564",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00570",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00578",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00580",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00583",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00586",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00592",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00595",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00606",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00607",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00608",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00621",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00623",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00643",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00647",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00649",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00655",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00662",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00668",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00676",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00686",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00693",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00701",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00703",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00704",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00714",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00722",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00733",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00737",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00740",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00749",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00765",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00771",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00773",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00776",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_00779",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00781",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00785",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00787",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00790",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00795",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00820",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_00821",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00833",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00837",
+  "high_risk_probability": 0.3846,
+  "risk_score": 38
+ },
+ {
+  "patient_id": "PAT_00840",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00841",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00852",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00857",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_00866",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00876",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00881",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00889",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00896",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00900",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00901",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00907",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00918",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_00927",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00934",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_00937",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_00942",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00956",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00964",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00966",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00971",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_00975",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_00982",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_01000",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01002",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01003",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01009",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01012",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01020",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01028",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01030",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01031",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01033",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01050",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01051",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01055",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01076",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01084",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01088",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01118",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01119",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01121",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01124",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01138",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01142",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01148",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01159",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01162",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01164",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01185",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01189",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01190",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01195",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01204",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01217",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_01224",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01239",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01240",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_01242",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01246",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01249",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01257",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01259",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01263",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01264",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01276",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01309",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01326",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01333",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01335",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01337",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01339",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01342",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_01344",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01345",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01346",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01356",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01357",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01359",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01375",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01378",
+  "high_risk_probability": 0.3906,
+  "risk_score": 39
+ },
+ {
+  "patient_id": "PAT_01385",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01411",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01415",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01416",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01443",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01452",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01454",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01459",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01472",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01483",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01484",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01490",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01494",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_01504",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01509",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01515",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01521",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01529",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01542",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_01547",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01549",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01569",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01574",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_01578",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_01581",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01587",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01589",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01593",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01599",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01610",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01614",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01624",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01637",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01679",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01695",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01706",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01717",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01724",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01733",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01735",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01740",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01750",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01758",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01769",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01770",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01771",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01773",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01783",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01785",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01813",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01815",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01816",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01819",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01826",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01830",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01842",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01843",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01849",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01872",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01874",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_01879",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01881",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01884",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01885",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01895",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01897",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01899",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01913",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01914",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01919",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01933",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01934",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01935",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01937",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01940",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01941",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01942",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01951",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01954",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_01965",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_01976",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01980",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_01981",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01984",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01996",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_01997",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02017",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02021",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02025",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02060",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02068",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02072",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02076",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02083",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02086",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02090",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02091",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02094",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02105",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02108",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_02110",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02112",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02119",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02123",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02124",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02127",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02139",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02161",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02163",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_02172",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02179",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02187",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02217",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02218",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02223",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_02234",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02247",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02252",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02253",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02263",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02264",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02270",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02271",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02277",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02278",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02280",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02282",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02283",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02284",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_02294",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02296",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02298",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02302",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02318",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02328",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02340",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02343",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02350",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02351",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02352",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02358",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02359",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02364",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_02365",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02369",
+  "high_risk_probability": 0.3846,
+  "risk_score": 38
+ },
+ {
+  "patient_id": "PAT_02374",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02379",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02386",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02387",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02412",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02429",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_02432",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02435",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02450",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02452",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02460",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02462",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02466",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02468",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02470",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02475",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02491",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02506",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02515",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02522",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02533",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02560",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02582",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02589",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02594",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02596",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02602",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_02603",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_02613",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02623",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02633",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_02635",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02637",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02642",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02646",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_02668",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02669",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_02671",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02672",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02684",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02695",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02710",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02711",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02717",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02738",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02739",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02744",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_02748",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02750",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02787",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02795",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02798",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02809",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_02820",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02821",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02838",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02845",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02848",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02851",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02852",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02856",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02859",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02873",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02875",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02880",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02883",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02896",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02912",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02914",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02922",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02932",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02933",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02935",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02945",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02949",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_02951",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02977",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02997",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_02999",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03002",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03011",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03027",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03052",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03067",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03073",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03083",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03087",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03089",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03095",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03097",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03103",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03120",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03127",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_03129",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03132",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03133",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03134",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03138",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03139",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03144",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03145",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03147",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03157",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03167",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03174",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03175",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_03176",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_03179",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03181",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03184",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03185",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03186",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03190",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03194",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03201",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03211",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03213",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03217",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03220",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03223",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03232",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03240",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03241",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03249",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03250",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03261",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03284",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03286",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03293",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03304",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03313",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03318",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03321",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03328",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03331",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03337",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03342",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03353",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03355",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03362",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03371",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03374",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03381",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03384",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03386",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03392",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03401",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03402",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03408",
+  "high_risk_probability": 0.4018,
+  "risk_score": 40
+ },
+ {
+  "patient_id": "PAT_03420",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03426",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03432",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03436",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03447",
+  "high_risk_probability": 0.4208,
+  "risk_score": 42
+ },
+ {
+  "patient_id": "PAT_03460",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03463",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03469",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03483",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03491",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03492",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03499",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03501",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03504",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03505",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03519",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03521",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03528",
+  "high_risk_probability": 0.3846,
+  "risk_score": 38
+ },
+ {
+  "patient_id": "PAT_03535",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03543",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03547",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03548",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03557",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03559",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03561",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03564",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03566",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03580",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03584",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03585",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03592",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03593",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03601",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03606",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03620",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03621",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03626",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03628",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03634",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03642",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03656",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03674",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03677",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03690",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03692",
+  "high_risk_probability": 0.5299,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_03699",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03709",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03715",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03722",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03728",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03730",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03739",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03746",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03752",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03753",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03756",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03764",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03772",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03773",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03775",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03787",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03801",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03805",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03808",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03820",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03821",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03823",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03826",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03833",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_03835",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03848",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03852",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03853",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03854",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03856",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03866",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03871",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03876",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03877",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03881",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03904",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03905",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03916",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03926",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_03930",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03934",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03935",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03936",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03938",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03948",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03952",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03955",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03957",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03967",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03969",
+  "high_risk_probability": 0.1387,
+  "risk_score": 14
+ },
+ {
+  "patient_id": "PAT_03981",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_03988",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_03996",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04003",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_04004",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_04006",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04010",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04012",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04014",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04022",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_04047",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04050",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04062",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04069",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04081",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04086",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04088",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04090",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04091",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04093",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04099",
+  "high_risk_probability": 0.4828,
+  "risk_score": 48
+ },
+ {
+  "patient_id": "PAT_04106",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04115",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04143",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04152",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04153",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04159",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04160",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04161",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_04162",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04192",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_04196",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04212",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04218",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04232",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04243",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04247",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04254",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04260",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04266",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04270",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_04273",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04276",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04282",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_04292",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04296",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04300",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04303",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04306",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04308",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04322",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_04329",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04336",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04345",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04351",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04355",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04358",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04375",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04378",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04382",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04387",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04390",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04399",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04412",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_04424",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04430",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04441",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04448",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04458",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04463",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04470",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04472",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04478",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04482",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_04499",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04508",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04519",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04527",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04533",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04541",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04548",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04552",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04554",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04561",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04572",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04579",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04595",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_04609",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04614",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04627",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04631",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04640",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04643",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04653",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04667",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04674",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04684",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04692",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04695",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04701",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04709",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04710",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04714",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04716",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_04719",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04725",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04726",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04730",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04740",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04743",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04750",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04757",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04762",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04767",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04768",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_04775",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04776",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_04778",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04782",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04791",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04794",
+  "high_risk_probability": 0.4719,
+  "risk_score": 47
+ },
+ {
+  "patient_id": "PAT_04799",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04812",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04835",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_04851",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04865",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04872",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_04873",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04881",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04887",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04892",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04896",
+  "high_risk_probability": 0.9091,
+  "risk_score": 91
+ },
+ {
+  "patient_id": "PAT_04906",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_04907",
+  "high_risk_probability": 0.1381,
+  "risk_score": 14
+ },
+ {
+  "patient_id": "PAT_04908",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04910",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04924",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04943",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04956",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04959",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04976",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04979",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_04980",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05002",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05011",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05037",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05052",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05059",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05060",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05066",
+  "high_risk_probability": 0.5032,
+  "risk_score": 50
+ },
+ {
+  "patient_id": "PAT_05085",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05088",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05098",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05101",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05102",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05109",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_05122",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05123",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_05126",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05130",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05131",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05132",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05134",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05135",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05138",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05151",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_05156",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05172",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05176",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05188",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05190",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05191",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_05196",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05200",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05201",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_05206",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05218",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05222",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05224",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05225",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_05230",
+  "high_risk_probability": 0.4657,
+  "risk_score": 47
+ },
+ {
+  "patient_id": "PAT_05235",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05238",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05248",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05254",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05271",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05273",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05279",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_05283",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05296",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05300",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05301",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05309",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05313",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05326",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05327",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05341",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05350",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05370",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05389",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05390",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05391",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05392",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05394",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05401",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05409",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05410",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05411",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05419",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05427",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_05433",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05435",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05449",
+  "high_risk_probability": 1.0,
+  "risk_score": 100
+ },
+ {
+  "patient_id": "PAT_05460",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05462",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05463",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05467",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05481",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05482",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05488",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05493",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05505",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05519",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05527",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05530",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05533",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05538",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05542",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05543",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05553",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05559",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05571",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05575",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05576",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05577",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05594",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05595",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05608",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05613",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05615",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05617",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05630",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_05632",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05648",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05652",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05656",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05657",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05660",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05662",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05664",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_05676",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05700",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05708",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05713",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05735",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05736",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05737",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05740",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05747",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05752",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05757",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05772",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05776",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05788",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05799",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05800",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05806",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05808",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05810",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05811",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05815",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05818",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05829",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05831",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05845",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05856",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05857",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05859",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05861",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05872",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05875",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05881",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05895",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05899",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05906",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05909",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05910",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05916",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05920",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05921",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05924",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_05932",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05933",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05938",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05942",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05946",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05948",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05952",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05960",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05963",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05971",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05977",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05985",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05989",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_05992",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05995",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_05999",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06004",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06007",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06012",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06018",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06020",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06032",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06037",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06039",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06042",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06071",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_06074",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06076",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06077",
+  "high_risk_probability": 0.4286,
+  "risk_score": 43
+ },
+ {
+  "patient_id": "PAT_06082",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06092",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06106",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06107",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06123",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06126",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06128",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06134",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06147",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06165",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06170",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06174",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06180",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06188",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06194",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06195",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06196",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06200",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06206",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06212",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06214",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06218",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06219",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06220",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06223",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06224",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06230",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06237",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06238",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_06242",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06259",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06260",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06262",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06265",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06269",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06276",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06280",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06284",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06286",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06295",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06299",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06300",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06302",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06309",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06314",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06318",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06323",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06333",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06354",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06357",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06359",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06369",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06374",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06375",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06379",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_06381",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06382",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06383",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06385",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06404",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06411",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06412",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06414",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06417",
+  "high_risk_probability": 0.1186,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_06418",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06423",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06424",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06427",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06437",
+  "high_risk_probability": 0.125,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_06441",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06443",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06475",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06478",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06484",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06490",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06498",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06507",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06531",
+  "high_risk_probability": 0.1176,
+  "risk_score": 12
+ },
+ {
+  "patient_id": "PAT_06539",
+  "high_risk_probability": 0.2222,
+  "risk_score": 22
+ },
+ {
+  "patient_id": "PAT_06548",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06556",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06557",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06562",
+  "high_risk_probability": 0.5263,
+  "risk_score": 53
+ },
+ {
+  "patient_id": "PAT_06566",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06567",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06576",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06591",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06592",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06599",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06605",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06608",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06615",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06629",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06643",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06646",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06661",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06667",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06674",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06675",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06687",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06692",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06704",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06720",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06734",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06746",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06752",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06757",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06759",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06766",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06774",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06776",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06777",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06780",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06781",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06814",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06815",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06817",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06824",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06826",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ },
+ {
+  "patient_id": "PAT_06829",
+  "high_risk_probability": 0.0,
+  "risk_score": 0
+ }
+]

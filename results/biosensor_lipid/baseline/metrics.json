@@ -1,0 +1,51 @@
+{
+  "features_used": 29,
+  "removed": [
+    "heart_disease_risk_score"
+  ],
+  "selected_on_val": "logistic",
+  "n_test": 1026,
+  "n_test_positive": 102,
+  "models": {
+    "logistic": {
+      "val_auc": 0.9908,
+      "test_auc": 0.9955,
+      "test_average_precision": 0.9538,
+      "balanced_accuracy": 0.9632,
+      "f1": 0.75,
+      "brier": 0.0165,
+      "ece": 0.0074,
+      "threshold": 0.1176,
+      "confusion_matrix": [
+        [
+          856,
+          68
+        ],
+        [
+          0,
+          102
+        ]
+      ]
+    },
+    "xgboost": {
+      "val_auc": 0.9896,
+      "test_auc": 0.9967,
+      "test_average_precision": 0.962,
+      "balanced_accuracy": 0.9605,
+      "f1": 0.7365,
+      "brier": 0.014,
+      "ece": 0.0156,
+      "threshold": 0.1,
+      "confusion_matrix": [
+        [
+          851,
+          73
+        ],
+        [
+          0,
+          102
+        ]
+      ]
+    }
+  }
+}

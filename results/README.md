@@ -10,3 +10,6 @@ Copied from the original repositories. They were not regenerated.
 | `fusion/` | Fusion | simulated pairing; also affected by the leakage |
 
 Not included: Echo Grad-CAM images, which contain EchoNet-Dynamic frames. Check the dataset terms before copying or publishing them.
+
+`biosensor_lipid/baseline/` is new: produced by `scripts/train_biosensor_baseline.py`
+with `heart_disease_risk_score` removed. See `docs/STATUS.md` for the caveat on the data.
