@@ -2,15 +2,6 @@
 
 Research prototype. Not for clinical use.
 
-## Modules
-
-| Module | Location | Status | Contributor |
-|---|---|---|---|
-| ECG | `src/ecg/` | code missing | to be confirmed |
-| Echo | `notebooks/echo/` | notebooks | Vasanth, Amrutha |
-| Biosensor + lipid | `src/biosensor_lipid/` | validation script only, training code missing | Tushar |
-| Fusion | `src/fusion/`, `scripts/run_fusion.py` | simulated pairing | Aditi Panda |
-| VR | `src/vr/` | not started | to be confirmed |
 
 ## Setup
 
