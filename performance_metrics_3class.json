@@ -1,0 +1,28 @@
+{
+  "version": "v6_final",
+  "metrics": {
+    "overall_accuracy": 0.980507,
+    "cohen_kappa": 0.908279,
+    "macro_sensitivity": 0.942222,
+    "macro_specificity": 0.9904,
+    "macro_f1_score": 0.887663,
+    "total_patients": 1026
+  },
+  "confusion_matrix": {
+    "true_low": [
+      897,
+      13,
+      1
+    ],
+    "true_mild": [
+      2,
+      21,
+      1
+    ],
+    "true_high": [
+      1,
+      2,
+      88
+    ]
+  }
+}
