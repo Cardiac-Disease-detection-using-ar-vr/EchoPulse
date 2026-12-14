@@ -82,8 +82,16 @@
     g.fillRect(60, 670, 880 * p.score / 100, 60);
     const panel = document.getElementById('panel');
     panel.setAttribute('material', 'src', '#board');
-    const map = panel.getObject3D('mesh').material.map;
-    if (map) map.needsUpdate = true;
+    const mesh = panel.getObject3D && panel.getObject3D('mesh');
+    if (mesh && mesh.material && mesh.material.map) {
+      mesh.material.map.needsUpdate = true;
+    } else {
+      // The a-plane hasn't built its mesh yet on the very first call; try again next frame.
+      requestAnimationFrame(() => {
+        const m = panel.getObject3D && panel.getObject3D('mesh');
+        if (m && m.material && m.material.map) m.material.map.needsUpdate = true;
+      });
+    }
   }
 
   select.addEventListener('change', () => show(Number(select.value)));
