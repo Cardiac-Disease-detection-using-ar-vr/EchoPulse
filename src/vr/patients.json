@@ -1,0 +1,332 @@
+[
+ {
+  "id": "PAT_00003",
+  "score": 75,
+  "probs": {
+   "normal": 0.2237,
+   "mild": 0.0395,
+   "severe": 0.7368
+  },
+  "ef": 35.73,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00006",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 70.55,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00011",
+  "score": 39,
+  "probs": {
+   "normal": 0.5536,
+   "mild": 0.0977,
+   "severe": 0.3487
+  },
+  "ef": 55.62,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00020",
+  "score": 8,
+  "probs": {
+   "normal": 0.833,
+   "mild": 0.147,
+   "severe": 0.02
+  },
+  "ef": 70.76,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00042",
+  "score": 7,
+  "probs": {
+   "normal": 0.8378,
+   "mild": 0.1479,
+   "severe": 0.0143
+  },
+  "ef": 55.93,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00043",
+  "score": 79,
+  "probs": {
+   "normal": 0.1924,
+   "mild": 0.034,
+   "severe": 0.7736
+  },
+  "ef": 46.33,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00065",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 58.64,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00067",
+  "score": 22,
+  "probs": {
+   "normal": 0.705,
+   "mild": 0.1244,
+   "severe": 0.1706
+  },
+  "ef": 60.66,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00076",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 62.22,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00078",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 61.36,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00107",
+  "score": 88,
+  "probs": {
+   "normal": 0.1062,
+   "mild": 0.0188,
+   "severe": 0.875
+  },
+  "ef": 40.79,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00114",
+  "score": 9,
+  "probs": {
+   "normal": 0.8241,
+   "mild": 0.1454,
+   "severe": 0.0305
+  },
+  "ef": 66.67,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00131",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 65.93,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00133",
+  "score": 6,
+  "probs": {
+   "normal": 0.8499,
+   "mild": 0.15,
+   "severe": 0.0001
+  },
+  "ef": 69.97,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00152",
+  "score": 56,
+  "probs": {
+   "normal": 0.4015,
+   "mild": 0.0709,
+   "severe": 0.5276
+  },
+  "ef": 38.96,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00164",
+  "score": 94,
+  "probs": {
+   "normal": 0.0567,
+   "mild": 0.01,
+   "severe": 0.9333
+  },
+  "ef": 46.39,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00179",
+  "score": 80,
+  "probs": {
+   "normal": 0.1801,
+   "mild": 0.0318,
+   "severe": 0.7881
+  },
+  "ef": 48.32,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00215",
+  "score": 97,
+  "probs": {
+   "normal": 0.0258,
+   "mild": 0.0045,
+   "severe": 0.9697
+  },
+  "ef": 40.71,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00243",
+  "score": 96,
+  "probs": {
+   "normal": 0.0363,
+   "mild": 0.0064,
+   "severe": 0.9573
+  },
+  "ef": 37.91,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00282",
+  "score": 79,
+  "probs": {
+   "normal": 0.1917,
+   "mild": 0.0338,
+   "severe": 0.7745
+  },
+  "ef": 38.5,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00293",
+  "score": 96,
+  "probs": {
+   "normal": 0.032,
+   "mild": 0.0056,
+   "severe": 0.9624
+  },
+  "ef": 44.48,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00301",
+  "score": 42,
+  "probs": {
+   "normal": 0.5262,
+   "mild": 0.0928,
+   "severe": 0.381
+  },
+  "ef": 55.67,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00306",
+  "score": 79,
+  "probs": {
+   "normal": 0.1924,
+   "mild": 0.034,
+   "severe": 0.7736
+  },
+  "ef": 45.01,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00561",
+  "score": 39,
+  "probs": {
+   "normal": 0.5536,
+   "mild": 0.0977,
+   "severe": 0.3487
+  },
+  "ef": 59.58,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00580",
+  "score": 39,
+  "probs": {
+   "normal": 0.548,
+   "mild": 0.0967,
+   "severe": 0.3553
+  },
+  "ef": 71.94,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00623",
+  "score": 58,
+  "probs": {
+   "normal": 0.3831,
+   "mild": 0.0676,
+   "severe": 0.5493
+  },
+  "ef": 36.42,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00676",
+  "score": 51,
+  "probs": {
+   "normal": 0.4387,
+   "mild": 0.0774,
+   "severe": 0.4839
+  },
+  "ef": 41.11,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00703",
+  "score": 56,
+  "probs": {
+   "normal": 0.3944,
+   "mild": 0.0696,
+   "severe": 0.536
+  },
+  "ef": 41.22,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00773",
+  "score": 39,
+  "probs": {
+   "normal": 0.5536,
+   "mild": 0.0977,
+   "severe": 0.3487
+  },
+  "ef": 73.31,
+  "model": "extended_v2_512d"
+ },
+ {
+  "id": "PAT_00918",
+  "score": 56,
+  "probs": {
+   "normal": 0.3934,
+   "mild": 0.0694,
+   "severe": 0.5372
+  },
+  "ef": 41.08,
+  "model": "extended_v2_512d"
+ }
+]

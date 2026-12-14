@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoPulse VR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.5.0/aframe.min.js"></script>
+<style>
+  #ui { position: fixed; top: 12px; left: 12px; z-index: 10; background: #fff; padding: 10px; border-radius: 8px; font: 14px sans-serif; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <label>Patient <select id="patient"></select></label>
+  <div>Research prototype, not for clinical use. Press N for next patient.</div>
+  <div id="error" role="alert"></div>
+</div>
+
+<canvas id="board" width="1000" height="800" hidden></canvas>
+
+<a-scene>
+  <a-sky color="#0f1b2d"></a-sky>
+  <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+  <a-entity light="type: directional; intensity: 0.8" position="1 3 2"></a-entity>
+
+  <!-- Placeholder heart built from primitives. Swap in a .glb mesh later. -->
+  <a-entity id="heart" position="-1 1.5 -3" animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear">
+    <a-sphere class="part clickable" radius="0.38" position="-0.24 0.16 0"></a-sphere>
+    <a-sphere class="part clickable" radius="0.38" position="0.24 0.16 0"></a-sphere>
+    <a-cone class="part clickable" radius-bottom="0.56" radius-top="0.02" height="0.8" position="0 -0.34 0" rotation="180 0 0"></a-cone>
+    <a-cylinder radius="0.1" height="0.4" position="0.05 0.62 0" color="#8c9bb0"></a-cylinder>
+  </a-entity>
+
+  <!-- Text is drawn on a canvas, so no font has to be downloaded. -->
+  <a-plane id="panel" position="1.1 1.6 -3" width="2" height="1.6" material="shader: flat"></a-plane>
+
+  <a-entity position="0 1.6 0">
+    <a-camera position="0 0 0">
+      <a-cursor color="#fff"></a-cursor>
+    </a-camera>
+    <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
+  </a-entity>
+</a-scene>
+
+<script>
+  const select = document.getElementById('patient');
+  let patients = [];
+  let current = 0;
+
+  function band(score) {
+    if (score <= 33) return ['Normal', '#2e9e4f'];
+    if (score <= 66) return ['Mild', '#e0b400'];
+    return ['Severe', '#d63b3b'];
+  }
+
+  function show(index) {
+    current = (index + patients.length) % patients.length;
+    const p = patients[current];
+    const [label, colour] = band(p.score);
+    select.value = current;
+    document.querySelectorAll('.part').forEach(el => el.setAttribute('color', colour));
+    draw(p, label, colour);
+  }
+
+  function draw(p, label, colour) {
+    const canvas = document.getElementById('board');
+    const g = canvas.getContext('2d');
+    const pct = v => `${(v * 100).toFixed(1)}%`;
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, 1000, 800);
+    g.fillStyle = '#111';
+    g.font = 'bold 56px sans-serif';
+    g.fillText(p.id, 60, 100);
+    g.fillText(`Risk ${p.score}/100 (${label})`, 60, 180);
+    g.font = '44px sans-serif';
+    ['Biosensor + lipid module', `Normal: ${pct(p.probs.normal)}`, `Mild: ${pct(p.probs.mild)}`,
+     `Severe: ${pct(p.probs.severe)}`, 'Base and unified scores: not available']
+      .forEach((line, i) => g.fillText(line, 60, 280 + i * 70));
+    g.fillStyle = '#d5dae1';
+    g.fillRect(60, 670, 880, 60);
+    g.fillStyle = colour;
+    g.fillRect(60, 670, 880 * p.score / 100, 60);
+    const panel = document.getElementById('panel');
+    panel.setAttribute('material', 'src', '#board');
+    const map = panel.getObject3D('mesh').material.map;
+    if (map) map.needsUpdate = true;
+  }
+
+  select.addEventListener('change', () => show(Number(select.value)));
+  window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && patients.length) show(current + 1); });
+  // In VR: point at the heart and pull the trigger to move to the next patient.
+  document.getElementById('heart').addEventListener('click', () => show(current + 1));
+
+  fetch('patients.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      patients = data;
+      patients.forEach((p, i) => select.add(new Option(`${p.id} (${p.score})`, i)));
+      const scene = document.querySelector('a-scene');
+      if (scene.hasLoaded) show(0); else scene.addEventListener('loaded', () => show(0));
+    })
+    .catch(e => { document.getElementById('error').textContent = 'Could not load patients.json: ' + e.message; });
+</script>
+</body>
+</html>

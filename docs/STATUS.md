@@ -20,7 +20,7 @@ Code, report and plots exist, but use the old leaked predictions and simulated p
 
 ## VR
 
-Nothing yet: no Open3D prototype, A-Frame scene, dashboard or demo video.
+Basic A-Frame scene in `src/vr/` (heart colour, score panel, patient switching). No Open3D prototype, charts, deployment or demo video; headset untested.
 
 ## Open question on the data
 
