@@ -1,0 +1,43 @@
+{
+  "n_rows": 6837,
+  "n_real_subjects_detected": 143,
+  "subject_group_sizes": [
+    129,
+    129,
+    129,
+    129,
+    129
+  ],
+  "subject_overlap_train_test_after_fix": 0,
+  "subject_overlap_train_val_after_fix": 0,
+  "single_feature_leakage_flags (AUC>0.75, heart_disease_risk_score excluded from modeling)": {
+    "age": 0.8614,
+    "bmi": 0.8644,
+    "systolic_bp": 0.9575,
+    "diastolic_bp": 0.918,
+    "cholesterol_mg_dl": 0.9167,
+    "diet_quality_score": 0.7659,
+    "heart_disease_risk_score": 1.0,
+    "map_bp": 0.9439,
+    "pp": 0.8564
+  },
+  "logistic_regression_subject_grouped_split": {
+    "val_auc": 0.9911,
+    "test_auc": 0.9917,
+    "threshold_chosen_on_val": 0.32,
+    "test_balanced_accuracy": 0.9417,
+    "test_f1": 0.8571,
+    "test_brier": 0.0222,
+    "test_confusion_matrix": [
+      [
+        1827,
+        42
+      ],
+      [
+        19,
+        183
+      ]
+    ]
+  },
+  "verdict": "Subject-level (wearable-tiling) leakage is fixed by this split and no longer inflates the score. However, AUC stays ~0.99 even so, because several ordinary clinical features (systolic_bp, map_bp, diastolic_bp, cholesterol_mg_dl) are individually almost perfectly separable against the target -- real BP/cholesterol alone do not predict diagnosed CVD this well, so the 'cardio' label itself looks like a near-deterministic formula over these features rather than an independent clinical outcome. This cannot be fixed by dropping features or fixing the split; it would need a genuinely independent label."
+}

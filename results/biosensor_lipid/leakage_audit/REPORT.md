@@ -1,0 +1,82 @@
+# Biosensor+lipid leakage audit (v6 deliverables)
+
+Ground rule for everything below: **methodology (splits, calibration, thresholding)
+is now fixed and correct. The dataset's label is still not trustworthy.** Report
+both facts together; do not quote the AUC number without the caveat.
+
+## 1. Wearable-sensor leakage across train/val/test — confirmed, and fixed here
+
+`biosensor_features_final.csv` has exactly **53 real subjects** (`bidmc_01` ...
+`bidmc_53`). Those 53 real biosensor profiles were tiled onto all 6837 clinical
+rows in `features.parquet` — **53 groups of exactly 129 rows each** (53 x 129 =
+6837), confirmed by clustering the biosensor columns (`hr_mean, hr_std, hrv_sdnn,
+hrv_rmssd, hrv_pnn50, lf_hf, resp_rate, ppg_mean, ppg_std`).
+
+The published v6 train/val/test split ignored this: checked against the original
+`clinical_scoring_results_v6.json` / `..._complete_dataset_v6.json` splits, **755
+of 795 biosensor groups (95%) had rows in more than one of train/val/test.** That
+means the model could see a real subject's wearable signature during training and
+then "recognise" it again at test time attached to a different patient ID — the
+test AUC in the v6/v7 files is inflated by this.
+
+`scripts/audit_subject_leakage.py` re-splits `features.parquet` by the 53 real
+subject groups (`GroupShuffleSplit`, grouping on the biosensor cluster) so no real
+subject's data crosses a split boundary. Confirmed 0 subject overlap between
+train/val/test after the fix.
+
+## 2. Label circularity — found, NOT fixable from this data
+
+Even after the above fix, and after dropping the already-known-leaky
+`heart_disease_risk_score` column, a **single-feature AUC scan** on
+`features.parquet` still flags:
+
+| feature | AUC alone vs. `target` |
+|---|---|
+| `heart_disease_risk_score` (dropped from modeling) | 1.000 |
+| `systolic_bp` | 0.957 |
+| `map_bp` | 0.944 |
+| `diastolic_bp` | 0.918 |
+| `cholesterol_mg_dl` | 0.917 |
+| `bmi` | 0.864 |
+| `age` | 0.861 |
+| `pp` | 0.856 |
+| `diet_quality_score` | 0.766 |
+
+In a real diagnosed-CVD dataset, blood pressure or cholesterol *alone* predicting
+the outcome at AUC 0.92–0.96 would be an extraordinary, publication-level result —
+it does not happen with real epidemiological data (that kind of single-risk-factor
+AUC is normally 0.6–0.75). Seeing it here across *five different* ordinary clinical
+features at once means the `cardio` target is very likely a (near-)deterministic
+formula/threshold over exactly these features — i.e. self-referential, same shape
+as the already-known `heart_disease_risk_score` issue, just spread across several
+columns instead of one.
+
+This cannot be fixed by dropping a feature or fixing the split: it is baked into
+how the label itself was generated. A real fix needs an independently diagnosed
+label (e.g. an actual clinical outcome column from the original source dataset)
+rather than the current `cardio` column.
+
+## 3. Honest numbers with issue (1) fixed, issue (2) still present
+
+Logistic regression, subject-grouped split, `heart_disease_risk_score` dropped,
+threshold chosen on val, reported once on test:
+
+- Val AUC: 0.991, Test AUC: 0.992
+- Test balanced accuracy: 0.942, F1: 0.857, Brier: 0.022
+- Test confusion matrix: `[[1827, 42], [19, 183]]`
+
+These numbers are methodologically sound (no subject leakage, no train/test
+threshold fitting) but should **not** be reported as real-world predictive
+performance, because of issue (2) above. Report them as "pipeline validated to be
+leakage-free at the subject level; absolute AUC is not meaningful given label
+circularity in the source dataset."
+
+## What to tell the guide
+
+- Subject-level wearable leakage: found and fixed (script + numbers above).
+- Label circularity: found, cannot be fixed without a different/independent label
+  column from whoever generated `fusion_dataset.csv` originally — worth asking the
+  team member who built the clinical dataset whether one exists.
+- Recommend the project report state the pipeline (feature engineering, fusion,
+  calibration, subject-aware splitting) as the validated contribution, with the
+  AUC number shown only alongside this caveat, not as a headline clinical result.

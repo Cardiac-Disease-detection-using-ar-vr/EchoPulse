@@ -22,8 +22,25 @@ Code, report and plots exist, but use the old leaked predictions and simulated p
 
 Basic A-Frame scene in `src/vr/` (heart colour, score panel, patient switching). No Open3D prototype, charts, deployment or demo video; headset untested.
 
-## Open question on the data
+## Data validity — resolved (badly)
 
-The baseline still reaches test AUC about 0.996 after removing `heart_disease_risk_score`.
-That is unusually high for cardiovascular risk. Confirm how `fusion_dataset.csv` and its
-`cardio` label were built, and whether any of it is synthetic, before reporting these numbers.
+This was previously an open question ("why is AUC ~0.996 even after removing the
+leaked feature?"). It is now answered, and the answer is not good news:
+
+1. **Wearable-sensor leakage, confirmed and fixed.** Only 53 real BIDMC subjects
+   exist in the biosensor data; they were tiled onto all 6837 clinical rows (53
+   groups of 129 rows). 95% of those groups spanned train/val/test in the
+   published v6 split. Fixed with a subject-grouped split
+   (`scripts/audit_subject_leakage.py`).
+2. **Label circularity, confirmed, not fixable here.** Even with (1) fixed and
+   `heart_disease_risk_score` dropped, ordinary single features (systolic BP
+   alone: AUC 0.96, cholesterol alone: 0.92, map/diastolic BP: 0.92–0.94) still
+   separate the `cardio` target almost perfectly — not realistic for a real
+   diagnosed-CVD outcome. The label looks like a near-deterministic formula over
+   these same clinical features. This needs an independently diagnosed label to
+   fix properly; it cannot be patched from the data we have.
+
+Full numbers and methodology: `results/biosensor_lipid/leakage_audit/REPORT.md`.
+**Report the pipeline (feature engineering, fusion, calibration, subject-aware
+splitting) as the contribution — do not present the AUC number as real clinical
+performance without this caveat.**
