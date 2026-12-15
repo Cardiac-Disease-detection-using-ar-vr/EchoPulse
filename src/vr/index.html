@@ -13,6 +13,7 @@
 <div id="ui">
   <label>Patient <select id="patient"></select></label>
   <div>Research prototype, not for clinical use. Press N for next patient.</div>
+  <div>Scores: leakage-audited split, but label validity is unconfirmed (see repo README).</div>
   <div id="error" role="alert"></div>
 </div>
 
@@ -92,9 +93,13 @@
     g.fillText(p.id, 60, 100);
     g.fillText(`Risk ${p.score}/100 (${label})`, 60, 180);
     g.font = '44px sans-serif';
-    ['Biosensor + lipid module', `Normal: ${pct(p.probs.normal)}`, `Mild: ${pct(p.probs.mild)}`,
-     `Severe: ${pct(p.probs.severe)}`, 'Base and unified scores: not available']
-      .forEach((line, i) => g.fillText(line, 60, 280 + i * 70));
+    const lines = p.probs
+      ? ['Biosensor + lipid module', `Normal: ${pct(p.probs.normal)}`, `Mild: ${pct(p.probs.mild)}`,
+         `Severe: ${pct(p.probs.severe)}`, 'Base and unified scores: not available']
+      : ['Biosensor + lipid module (calibrated, held-out patient)',
+         'Subject-grouped split: no wearable-data leak', 'between this score and training',
+         'Label may still be circular -- see repo', 'results/biosensor_lipid/leakage_audit/'];
+    lines.forEach((line, i) => g.fillText(line, 60, 280 + i * 70));
     g.fillStyle = '#d5dae1';
     g.fillRect(60, 670, 880, 60);
     g.fillStyle = colour;

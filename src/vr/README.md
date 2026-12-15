@@ -22,3 +22,18 @@ treat it as a visual placeholder, not a verified clinical/anatomical reference. 
 zones ("Great vessels" and "Atria and ventricles") are approximate invisible regions over the
 mesh, not real per-chamber detection: the biosensor+lipid model only outputs one overall risk
 score, so we do not show fabricated per-chamber diagnoses.
+
+
+## Data source (updated 2026-12-15)
+
+`patients.json` is now built by `scripts/build_vr_data_honest.py`, not the old
+`build_vr_data.py` (which read v7's predictions). The honest builder: (1) uses a
+subject-grouped train/val/test split so no real BIDMC subject's wearable data
+crosses a split boundary, and (2) only shows patients from the held-out test
+split, so every score shown is a genuine out-of-sample prediction. It does not
+show a 3-class probability breakdown or an EF prediction, because we have no
+training code for the model that produced those in v7 -- showing them again
+here would mean re-using unverified numbers. The underlying label circularity
+issue (results/biosensor_lipid/leakage_audit/REPORT.md) is NOT fixed by this
+-- the scores are an honestly-evaluated prediction of a label that is itself
+not clinically validated. Say that explicitly if asked about these numbers.
