@@ -5,141 +5,556 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EchoPulse VR</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.5.0/aframe-v1.5.0.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
-  #ui { position: fixed; top: 12px; left: 12px; z-index: 10; background: #fff; padding: 10px; border-radius: 8px; font: 14px sans-serif; }
+  html, body { margin: 0; background: #05060f; }
+  #ui {
+    position: fixed; top: 12px; left: 12px; z-index: 10; max-width: 360px;
+    background: rgba(10, 16, 32, 0.55); backdrop-filter: blur(8px);
+    border: 1px solid rgba(96, 220, 255, 0.35);
+    box-shadow: 0 0 18px rgba(0, 220, 255, 0.15), inset 0 0 20px rgba(0, 220, 255, 0.05);
+    padding: 12px 14px; border-radius: 10px;
+    font-family: 'Rajdhani', sans-serif; color: #d7f3ff; font-size: 14px; line-height: 1.5;
+  }
+  #ui label { color: #8fe9ff; font-weight: 700; letter-spacing: 0.04em; }
+  #ui select {
+    background: #0b1326; color: #d7f3ff; border: 1px solid rgba(96, 220, 255, 0.45);
+    border-radius: 4px; padding: 2px 6px; font-family: 'Rajdhani', sans-serif;
+  }
+  #ui .note { color: #9fb3c8; font-size: 12px; margin-top: 4px; }
+  #ui .warn { color: #ffd38f; font-size: 12px; }
+  #quality {
+    margin-top: 8px; background: rgba(0, 220, 255, 0.12); color: #8fe9ff;
+    border: 1px solid rgba(96, 220, 255, 0.45); border-radius: 6px; padding: 4px 10px;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700; cursor: pointer;
+  }
+  #error { color: #ff8f8f; }
 </style>
 </head>
 <body>
 <div id="ui">
   <label>Patient <select id="patient"></select></label>
   <div>Research prototype, not for clinical use. Press N for next patient.</div>
-  <div>Scores: leakage-audited split, but label validity is unconfirmed (see repo README).</div>
+  <div class="warn">Scores: leakage-audited split, but label validity is unconfirmed (see repo README).</div>
+  <div class="note">Heart size, yellow nodules (fat/plaque) and vessel-narrowing rings scale with
+    the risk score only -- illustrative, not derived from any imaging.</div>
+  <button id="quality">Quality: High (click for Low)</button>
   <div id="error" role="alert"></div>
 </div>
 
-<canvas id="board" width="1000" height="800" hidden></canvas>
+<!-- Offscreen canvases rasterized onto the glass panels / rings / floor / corners. -->
+<canvas id="board-left"  width="700" height="620" hidden></canvas>
+<canvas id="board-right" width="700" height="620" hidden></canvas>
+<canvas id="board-top"   width="900" height="260" hidden></canvas>
+<canvas id="ecg-canvas"  width="1024" height="220" hidden></canvas>
+<canvas id="floor-canvas" width="512" height="512" hidden></canvas>
+<canvas id="corner-cyan"  width="512" height="512" hidden></canvas>
+<canvas id="corner-mag"   width="512" height="512" hidden></canvas>
 
 <a-scene>
-  <a-sky color="#0f1b2d"></a-sky>
-  <a-entity light="type: ambient; intensity: 0.6"></a-entity>
-  <a-entity light="type: directional; intensity: 0.8" position="1 3 2"></a-entity>
-
-  <a-text id="tip" visible="false" position="-1.3 2.35 -3" align="center" width="3" color="#ffe28a"></a-text>
-
-  <!-- Heart mesh: src/vr/models/heart.glb, supplied by the user (not verified as a
-       licensed anatomical reference; chambers are not separate nodes in this file, so
-       hover regions below are two approximate zones, not per-chamber diagnosis). -->
   <a-assets>
     <a-asset-item id="heart-mesh" src="models/heart.glb"></a-asset-item>
   </a-assets>
 
-  <a-entity id="heart" position="-1.3 1.6 -3" scale="2.3 2.3 2.3"
-            animation="property: rotation; to: 0 360 0; loop: true; dur: 16000; easing: linear">
-    <a-entity gltf-model="#heart-mesh"></a-entity>
+  <!-- 1. Environment: dark gradient sky + perspective grid floor + corner neon streaks + particles -->
+  <a-sky color="#060713"></a-sky>
+  <a-entity light="type: ambient; intensity: 0.35; color: #8fb8ff"></a-entity>
+  <a-entity light="type: directional; intensity: 0.5; color: #bfe3ff" position="1 3 2"></a-entity>
+  <a-entity light="type: point; intensity: 0.9; color: #ff5fd0; distance: 8" position="-1.3 2.2 -2.2"></a-entity>
+  <a-entity light="type: point; intensity: 0.9; color: #4fe6ff; distance: 8" position="-1.3 1.0 -3.8"></a-entity>
 
-    <!-- Risk colour shown as a glowing ring behind the heart, since tinting the mesh
-         itself would hide its own red/blue vessel colouring. -->
-    <a-torus id="halo" class="part" data-label="Overall risk (biosensor + lipid module)"
-             radius="0.42" radius-tubular="0.03" position="0 -0.05 -0.08"
-             material="shader: flat; opacity: 0.85; side: double"></a-torus>
+  <a-plane id="floor" rotation="-90 0 0" width="16" height="16" position="0 0 -6"
+           material="shader: flat; transparent: true; opacity: 0.85; side: double"></a-plane>
 
-    <!-- Two approximate, invisible hover zones over the mesh (not separate anatomical
-         meshes -- this model has a single unnamed mesh, see note above). -->
-    <a-sphere class="hit clickable" data-label="Great vessels (aorta / pulmonary artery / vena cava)"
-              radius="0.16" position="0 0.38 0" visible="false"></a-sphere>
-    <a-sphere class="hit clickable" data-label="Atria and ventricles (not separately modelled in this mesh)"
-              radius="0.3" position="0 -0.05 0" visible="false"></a-sphere>
+  <a-plane id="corner-cyan-plane" width="4" height="4" position="-3 3.6 -7.9" rotation="0 0 20"
+           material="shader: flat; transparent: true; opacity: 0.55; blending: additive; side: double"></a-plane>
+  <a-plane id="corner-mag-plane" width="4" height="4" position="3 3.6 -7.9" rotation="0 0 -20"
+           material="shader: flat; transparent: true; opacity: 0.55; blending: additive; side: double"></a-plane>
+
+  <a-entity id="particles" particles="count: 220"></a-entity>
+
+  <!-- ECG waveform scrolling behind the heart -->
+  <a-plane id="ecg-plane" width="4.4" height="0.8" position="-1.3 2.95 -4.6"
+           material="shader: flat; transparent: true; opacity: 0.8; blending: additive; side: double"></a-plane>
+
+  <a-text id="tip" visible="false" position="-1.3 2.9 -3" align="center" width="3.2" color="#8fe9ff"
+          font="dejavu"></a-text>
+
+  <!-- 2. Hero heart: glTF model + rim-glow halo + heartbeat pulse, on a glowing platform with
+       concentric risk-tinted rings and a soft light beam. -->
+  <a-entity id="heart-rig" position="-1.3 1.6 -3">
+    <a-entity id="heart" scale="2.3 2.3 2.3"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 18000; easing: linear"
+              animation__pulse="property: scale; dir: alternate; loop: true; dur: 900;
+                                 to: 2.37 2.37 2.37; easing: easeInOutSine">
+      <a-entity gltf-model="#heart-mesh"></a-entity>
+
+      <!-- Cyan rim-glow halo: a slightly larger additive-blended shell behind the mesh. -->
+      <a-sphere radius="0.27" position="0 0 0" segments-width="24" segments-height="18"
+                material="shader: flat; color: #4fe6ff; transparent: true; opacity: 0.22;
+                          blending: additive; side: double"></a-sphere>
+
+      <!-- Two approximate, invisible hover zones over the mesh (single undifferentiated mesh,
+           see src/vr/README.md -- not real per-chamber anatomy). -->
+      <a-sphere class="hit clickable" data-label="Great vessels (aorta / pulmonary artery / vena cava)"
+                radius="0.16" position="0 0.38 0" visible="false"></a-sphere>
+      <a-sphere class="hit clickable" data-label="Atria and ventricles (not separately modelled in this mesh)"
+                radius="0.3" position="0 -0.05 0" visible="false"></a-sphere>
+    </a-entity>
+
+    <!-- Platform + light beam -->
+    <a-cylinder id="platform" radius="0.95" height="0.04" position="0 -0.55 0" segments-radial="48"
+                material="shader: flat; color: #15233b; transparent: true; opacity: 0.9"></a-cylinder>
+
+    <!-- Risk colour rings: replace the old flat torus with three concentric rings rotating
+         at different speeds, tinted by risk band in JS. -->
+    <a-torus id="ring1" radius="0.68" radius-tubular="0.02" position="0 -0.52 0" rotation="90 0 0"
+             segments-radial="48"
+             animation="property: rotation; to: 90 360 0; loop: true; dur: 9000; easing: linear"
+             material="shader: flat; transparent: true; opacity: 1; blending: additive; side: double"></a-torus>
+    <a-torus id="ring2" radius="0.86" radius-tubular="0.016" position="0 -0.53 0" rotation="90 0 0"
+             segments-radial="48"
+             animation="property: rotation; to: 90 -360 0; loop: true; dur: 14000; easing: linear"
+             material="shader: flat; transparent: true; opacity: 0.8; blending: additive; side: double"></a-torus>
+    <a-torus id="ring3" radius="1.04" radius-tubular="0.012" position="0 -0.54 0" rotation="90 0 0"
+             segments-radial="48"
+             animation="property: rotation; to: 90 360 0; loop: true; dur: 20000; easing: linear"
+             material="shader: flat; transparent: true; opacity: 0.6; blending: additive; side: double"></a-torus>
   </a-entity>
 
-  <!-- Text is drawn on a canvas, so no font has to be downloaded. -->
-  <a-plane id="panel" position="1.1 1.6 -3" width="2" height="1.6" material="shader: flat"></a-plane>
+  <!-- 3. Floating glass panels: left (ID + donut), right (ECG gauge), top (bar chart). -->
+  <a-plane id="panel-left" position="-3.3 1.6 -3.6" rotation="0 24 0" width="1.9" height="1.68"
+           material="shader: flat; transparent: true; side: double"></a-plane>
+  <a-plane id="panel-right" position="0.7 1.6 -3.6" rotation="0 -24 0" width="1.9" height="1.68"
+           material="shader: flat; transparent: true; side: double"></a-plane>
+  <a-plane id="panel-top" position="-1.3 4.05 -4.4" rotation="-10 0 0" width="2.4" height="0.65"
+           material="shader: flat; transparent: true; side: double"></a-plane>
 
   <a-entity position="0 1.6 0">
-    <a-camera position="0 0 0">
-      <a-cursor color="#fff"></a-cursor>
+    <a-camera position="0 0 0.6">
+      <a-cursor color="#8fe9ff"></a-cursor>
     </a-camera>
     <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
   </a-entity>
 </a-scene>
 
 <script>
-  const select = document.getElementById('patient');
-  let patients = [];
-  let current = 0;
-
-  function band(score) {
-    if (score <= 33) return ['Normal', '#2e9e4f'];
-    if (score <= 66) return ['Mild', '#e0b400'];
-    return ['Severe', '#d63b3b'];
+/* ----------------------------------------------------------------------
+ * Component: perspective grid floor, fading into the distance.
+ * -------------------------------------------------------------------- */
+(function paintFloor() {
+  const c = document.getElementById('floor-canvas');
+  const g = c.getContext('2d');
+  g.fillStyle = '#05060f';
+  g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = 'rgba(79, 230, 255, 0.55)';
+  g.lineWidth = 2;
+  const step = 32;
+  for (let i = 0; i <= 512; i += step) {
+    g.globalAlpha = 1 - Math.min(1, i / 512) * 0.85;
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke();
   }
+  g.globalAlpha = 1;
+  const floor = document.getElementById('floor');
+  floor.setAttribute('material', 'src', '#floor-canvas');
+  floor.setAttribute('material', 'repeat', '6 6');
+})();
 
-  function show(index) {
-    current = (index + patients.length) % patients.length;
-    const p = patients[current];
-    const [label, colour] = band(p.score);
-    select.value = current;
-    document.getElementById('halo').setAttribute('color', colour);
-    draw(p, label, colour);
-  }
+/* Corner neon streaks: a soft radial glow, cyan top-left / magenta top-right. */
+function paintCornerGlow(canvasId, colour) {
+  const c = document.getElementById(canvasId);
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(256, 256, 0, 256, 256, 256);
+  grad.addColorStop(0, colour);
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 512);
+}
+paintCornerGlow('corner-cyan', 'rgba(79, 230, 255, 0.9)');
+paintCornerGlow('corner-mag', 'rgba(255, 95, 208, 0.9)');
+document.getElementById('corner-cyan-plane').setAttribute('material', 'src', '#corner-cyan');
+document.getElementById('corner-mag-plane').setAttribute('material', 'src', '#corner-mag');
 
-  function draw(p, label, colour) {
-    const canvas = document.getElementById('board');
-    const g = canvas.getContext('2d');
-    const pct = v => `${(v * 100).toFixed(1)}%`;
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, 1000, 800);
-    g.fillStyle = '#111';
-    g.font = 'bold 56px sans-serif';
-    g.fillText(p.id, 60, 100);
-    g.fillText(`Risk ${p.score}/100 (${label})`, 60, 180);
-    g.font = '44px sans-serif';
-    const lines = p.probs
-      ? ['Biosensor + lipid module', `Normal: ${pct(p.probs.normal)}`, `Mild: ${pct(p.probs.mild)}`,
-         `Severe: ${pct(p.probs.severe)}`, 'Base and unified scores: not available']
-      : ['Biosensor + lipid module (calibrated, held-out patient)',
-         'Subject-grouped split: no wearable-data leak', 'between this score and training',
-         'Label may still be circular -- see repo', 'results/biosensor_lipid/leakage_audit/'];
-    lines.forEach((line, i) => g.fillText(line, 60, 280 + i * 70));
-    g.fillStyle = '#d5dae1';
-    g.fillRect(60, 670, 880, 60);
-    g.fillStyle = colour;
-    g.fillRect(60, 670, 880 * p.score / 100, 60);
-    const panel = document.getElementById('panel');
-    panel.setAttribute('material', 'src', '#board');
-    const mesh = panel.getObject3D && panel.getObject3D('mesh');
-    if (mesh && mesh.material && mesh.material.map) {
-      mesh.material.map.needsUpdate = true;
-    } else {
-      // The a-plane hasn't built its mesh yet on the very first call; try again next frame.
-      requestAnimationFrame(() => {
-        const m = panel.getObject3D && panel.getObject3D('mesh');
-        if (m && m.material && m.material.map) m.material.map.needsUpdate = true;
-      });
+/* ----------------------------------------------------------------------
+ * Component: lightweight floating-particle field (depth dust), as a
+ * single THREE.Points object so it stays cheap at a few hundred points.
+ * -------------------------------------------------------------------- */
+AFRAME.registerComponent('particles', {
+  schema: { count: { type: 'number', default: 220 } },
+  init: function () {
+    const n = this.data.count;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 10;
+      pos[i * 3 + 1] = Math.random() * 4.2;
+      pos[i * 3 + 2] = -1 - Math.random() * 9;
     }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      color: 0x8fe9ff, size: 0.02, transparent: true, opacity: 0.55,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    this.points = new THREE.Points(geo, mat);
+    this.el.setObject3D('particles', this.points);
+  },
+  tick: function (t) {
+    if (this.points) this.points.rotation.y = t * 0.00002;
+  },
+  remove: function () { this.el.removeObject3D('particles'); },
+});
+
+/* Quality toggle: lower particle count / hide the extra rings & beam on slower machines. */
+document.getElementById('quality').addEventListener('click', function () {
+  const low = this.textContent.includes('Low)');
+  this.textContent = low ? 'Quality: Low (click for High)' : 'Quality: High (click for Low)';
+  document.getElementById('particles').setAttribute('visible', !low);
+  document.getElementById('ring3').setAttribute('visible', !low);
+});
+
+/* ----------------------------------------------------------------------
+ * ECG waveform: a thin strip scrolled left-to-right every frame by
+ * shifting the previous frame and drawing one new sample at the edge.
+ * -------------------------------------------------------------------- */
+const ecgCanvas = document.getElementById('ecg-canvas');
+const ecgCtx = ecgCanvas.getContext('2d');
+let ecgPhase = 0;
+function ecgSample(x) {
+  const beat = (x % 140) / 140;
+  if (beat > 0.46 && beat < 0.5) return 0.15;
+  if (beat > 0.5 && beat < 0.54) return 1.0;
+  if (beat > 0.54 && beat < 0.58) return -0.35;
+  if (beat > 0.6 && beat < 0.7) return 0.25 * Math.sin((beat - 0.6) / 0.1 * Math.PI);
+  return 0;
+}
+function tickEcg() {
+  const img = ecgCtx.getImageData(2, 0, ecgCanvas.width - 2, ecgCanvas.height);
+  ecgCtx.clearRect(0, 0, ecgCanvas.width, ecgCanvas.height);
+  ecgCtx.putImageData(img, 0, 0);
+  ecgPhase += 2;
+  const mid = ecgCanvas.height / 2;
+  const y = mid - ecgSample(ecgPhase) * (ecgCanvas.height * 0.4);
+  ecgCtx.fillStyle = 'rgba(79, 230, 255, 0.9)';
+  ecgCtx.shadowColor = '#4fe6ff';
+  ecgCtx.shadowBlur = 10;
+  ecgCtx.fillRect(ecgCanvas.width - 4, y - 2, 4, 4);
+  ecgCtx.shadowBlur = 0;
+  const plane = document.getElementById('ecg-plane');
+  plane.setAttribute('material', 'src', '#ecg-canvas');
+  const mesh = plane.getObject3D && plane.getObject3D('mesh');
+  if (mesh && mesh.material && mesh.material.map) mesh.material.map.needsUpdate = true;
+}
+ecgCtx.clearRect(0, 0, ecgCanvas.width, ecgCanvas.height);
+setInterval(tickEcg, 40);
+
+/* ----------------------------------------------------------------------
+ * Patient data, dropdown, N-key switching, risk banding: UNCHANGED logic
+ * from the previous version, only the drawing underneath is new.
+ * -------------------------------------------------------------------- */
+const select = document.getElementById('patient');
+let patients = [];
+let current = 0;
+
+function band(score) {
+  if (score <= 33) return ['Normal', '#2e9e4f', '#6effa0'];
+  if (score <= 66) return ['Mild', '#e0b400', '#ffe28a'];
+  return ['Severe', '#d63b3b', '#ff7a7a'];
+}
+
+function show(index) {
+  current = (index + patients.length) % patients.length;
+  const p = patients[current];
+  const [label, colour, glowColour] = band(p.score);
+  select.value = current;
+  ['ring1', 'ring2', 'ring3'].forEach(id => document.getElementById(id).setAttribute('color', glowColour));
+  const beamEl = document.getElementById('beam'); if (beamEl) beamEl.setAttribute('color', glowColour);
+  updatePathology(p, p.score);
+  fadePanels();
+  drawLeft(p, label, colour, glowColour);
+  drawRight(p, label, colour, glowColour);
+  drawTop(p, glowColour);
+}
+
+/* ----------------------------------------------------------------------
+ * Pathology visualisation: the glb has one undifferentiated mesh, so we
+ * cannot literally reshape chambers/arteries per patient. Instead we show
+ * three ILLUSTRATIVE, score-driven cues (not derived from any imaging --
+ * said explicitly in the UI note), so a Normal and a Severe patient's
+ * heart visibly differ:
+ *   1. Cardiomegaly cue: the whole heart is scaled up slightly with risk
+ *      (an enlarged heart is a real, well-known sign of cardiac strain).
+ *   2. Fat/plaque nodules: small cream-coloured bumps on the heart surface,
+ *      count scaled by risk score, deterministically placed per patient
+ *      (same patient always looks the same).
+ *   3. Arterial narrowing: constriction rings around the great-vessels
+ *      region (where the aorta/pulmonary artery leave the heart), more
+ *      rings and tighter spacing at higher risk.
+ * -------------------------------------------------------------------- */
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = seed;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const BASE_HEART_SCALE = 2.3;
+
+function updatePathology(p, score) {
+  const heart = document.getElementById('heart');
+  const old = document.getElementById('pathology');
+  if (old) old.parentNode.removeChild(old);
+  const group = document.createElement('a-entity');
+  group.setAttribute('id', 'pathology');
+  heart.appendChild(group);
+
+  // 1. Cardiomegaly cue: up to ~15% larger at Severe risk.
+  const scaleFactor = BASE_HEART_SCALE + (score / 100) * 0.35;
+  const sf = scaleFactor.toFixed(3);
+  heart.setAttribute('scale', `${sf} ${sf} ${sf}`);
+  heart.setAttribute('animation__pulse',
+    `property: scale; dir: alternate; loop: true; dur: 900; ` +
+    `to: ${(scaleFactor * 1.03).toFixed(3)} ${(scaleFactor * 1.03).toFixed(3)} ${(scaleFactor * 1.03).toFixed(3)}; easing: easeInOutSine`);
+
+  // 2. Fat/plaque nodules scattered over the heart surface, count by score.
+  const rand = mulberry32(hashStr(String(p.id)) || 1);
+  const nFat = Math.round((score / 100) * 10);
+  for (let i = 0; i < nFat; i++) {
+    const theta = rand() * Math.PI * 2;
+    const phi = Math.acos(2 * rand() - 1);
+    const r = 0.26 + rand() * 0.07;
+    const x = r * Math.sin(phi) * Math.cos(theta);
+    const y = -0.12 + r * Math.cos(phi) * 0.55;
+    const z = r * Math.sin(phi) * Math.sin(theta);
+    const nod = document.createElement('a-sphere');
+    nod.setAttribute('radius', (0.022 + rand() * 0.018).toFixed(3));
+    nod.setAttribute('segments-width', '8');
+    nod.setAttribute('segments-height', '6');
+    nod.setAttribute('position', `${x.toFixed(3)} ${y.toFixed(3)} ${z.toFixed(3)}`);
+    nod.setAttribute('material', 'shader: flat; color: #e8c96a; opacity: 0.95; side: double');
+    group.appendChild(nod);
   }
 
-  select.addEventListener('change', () => show(Number(select.value)));
-  window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && patients.length) show(current + 1); });
-  // Hover/click a chamber: show its anatomical label. Click empty heart space to advance patient.
-  const tip = document.getElementById('tip');
-  document.querySelectorAll('[data-label]').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      tip.setAttribute('visible', true);
-      tip.setAttribute('value', el.dataset.label);
-    });
-    el.addEventListener('mouseleave', () => tip.setAttribute('visible', false));
-    el.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
-  });
+  // 3. Arterial narrowing rings around the great-vessels region (top of the mesh).
+  const nRings = score > 66 ? 3 : score > 33 ? 2 : score > 10 ? 1 : 0;
+  for (let i = 0; i < nRings; i++) {
+    const ring = document.createElement('a-torus');
+    ring.setAttribute('radius', '0.058');
+    ring.setAttribute('radius-tubular', '0.0055');
+    ring.setAttribute('position', `-0.02 ${(0.2 + i * 0.065).toFixed(3)} 0.03`);
+    ring.setAttribute('rotation', '90 0 0');
+    ring.setAttribute('material', 'shader: flat; color: #ffb648; opacity: 0.95; side: double');
+    group.appendChild(ring);
+  }
+}
 
-  fetch('patients.json')
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      patients = data;
-      patients.forEach((p, i) => select.add(new Option(`${p.id} (${p.score})`, i)));
-      const scene = document.querySelector('a-scene');
-      if (scene.hasLoaded) show(0); else scene.addEventListener('loaded', () => show(0));
-    })
-    .catch(e => { document.getElementById('error').textContent = 'Could not load patients.json: ' + e.message; });
+/* Smooth fade when switching patients: a quick opacity dip/rise on the three panels. */
+function fadePanels() {
+  ['panel-left', 'panel-right', 'panel-top'].forEach(id => {
+    const el = document.getElementById(id);
+    el.removeAttribute('animation__fade');
+    el.setAttribute('animation__fade',
+      'property: material.opacity; from: 0.15; to: 1; dur: 260; easing: easeOutQuad');
+  });
+}
+
+function glassBackdrop(g, w, h, glowColour) {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = 'rgba(10, 18, 36, 0.55)';
+  g.fillRect(0, 0, w, h);
+  g.strokeStyle = glowColour;
+  g.lineWidth = 4;
+  g.shadowColor = glowColour;
+  g.shadowBlur = 16;
+  g.strokeRect(4, 4, w - 8, h - 8);
+  g.shadowBlur = 0;
+}
+
+function setTexture(planeId, canvasId) {
+  const plane = document.getElementById(planeId);
+  plane.setAttribute('material', 'src', '#' + canvasId);
+  const apply = () => {
+    const mesh = plane.getObject3D && plane.getObject3D('mesh');
+    if (mesh && mesh.material && mesh.material.map) mesh.material.map.needsUpdate = true;
+    else requestAnimationFrame(apply);
+  };
+  apply();
+}
+
+function drawDonut(g, cx, cy, r, probs, glowColour) {
+  if (!probs) {
+    g.fillStyle = '#9fb3c8';
+    g.font = '24px Rajdhani, sans-serif';
+    g.fillText('Class probabilities unavailable', cx - r, cy + r + 36);
+    g.fillText('for this held-out patient.', cx - r, cy + r + 64);
+    return;
+  }
+  const segs = [['Normal', probs.normal, '#6effa0'], ['Mild', probs.mild, '#ffe28a'], ['Severe', probs.severe, '#ff7a7a']];
+  let a0 = -Math.PI / 2;
+  segs.forEach(([, v, col]) => {
+    const a1 = a0 + v * Math.PI * 2;
+    g.beginPath();
+    g.moveTo(cx, cy);
+    g.arc(cx, cy, r, a0, a1);
+    g.closePath();
+    g.fillStyle = col;
+    g.globalAlpha = 0.9;
+    g.fill();
+    a0 = a1;
+  });
+  g.globalAlpha = 1;
+  g.fillStyle = '#05060f';
+  g.beginPath(); g.arc(cx, cy, r * 0.55, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#d7f3ff';
+  g.font = 'bold 30px Orbitron, sans-serif';
+  g.textAlign = 'center';
+  g.fillText(`${Math.round(probs.severe * 100)}%`, cx, cy + 10);
+  g.font = '18px Rajdhani, sans-serif';
+  g.fillText('severe', cx, cy + 32);
+  g.textAlign = 'left';
+  let ly = cy + r + 36;
+  segs.forEach(([name, v, col]) => {
+    g.fillStyle = col;
+    g.fillRect(cx - r, ly - 16, 18, 18);
+    g.fillStyle = '#d7f3ff';
+    g.font = '20px Rajdhani, sans-serif';
+    g.fillText(`${name}: ${(v * 100).toFixed(1)}%`, cx - r + 26, ly);
+    ly += 28;
+  });
+}
+
+function drawLeft(p, label, colour, glowColour) {
+  const c = document.getElementById('board-left');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 34px Orbitron, sans-serif';
+  g.fillText(p.id, 36, 60);
+  g.fillStyle = '#d7f3ff';
+  g.font = '22px Rajdhani, sans-serif';
+  g.fillText('Biosensor + lipid module', 36, 96);
+  drawDonut(g, c.width / 2, 250, 130, p.probs, glowColour);
+  setTexture('panel-left', 'board-left');
+}
+
+function drawGauge(g, cx, cy, r, score, colour) {
+  g.save();
+  g.translate(cx, cy);
+  g.strokeStyle = 'rgba(255,255,255,0.15)';
+  g.lineWidth = 18;
+  g.beginPath(); g.arc(0, 0, r, Math.PI, 2 * Math.PI); g.stroke();
+  g.strokeStyle = colour;
+  g.shadowColor = colour; g.shadowBlur = 14;
+  g.lineWidth = 18;
+  g.beginPath(); g.arc(0, 0, r, Math.PI, Math.PI + (score / 100) * Math.PI); g.stroke();
+  g.shadowBlur = 0;
+  const needleAngle = Math.PI + (score / 100) * Math.PI;
+  g.strokeStyle = '#d7f3ff'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(needleAngle) * r * 0.9, Math.sin(needleAngle) * r * 0.9); g.stroke();
+  g.fillStyle = '#d7f3ff';
+  g.font = 'bold 40px Orbitron, sans-serif';
+  g.textAlign = 'center';
+  g.fillText(`${score}`, 0, 20);
+  g.font = '18px Rajdhani, sans-serif';
+  g.fillText('/ 100', 0, 44);
+  g.textAlign = 'left';
+  g.restore();
+}
+
+function drawRight(p, label, colour, glowColour) {
+  const c = document.getElementById('board-right');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 28px Orbitron, sans-serif';
+  g.fillText('RISK GAUGE', 36, 50);
+  g.fillStyle = colour;
+  g.font = 'bold 24px Rajdhani, sans-serif';
+  g.fillText(label.toUpperCase(), 36, 82);
+  drawGauge(g, c.width / 2, 280, 170, p.score, colour);
+
+  // mini static ECG trace under the gauge, from the fallback-aware caveat lines
+  g.strokeStyle = '#4fe6ff';
+  g.lineWidth = 2;
+  g.beginPath();
+  for (let x = 0; x <= c.width - 72; x++) {
+    const y = 460 - ecgSample(x) * 40;
+    if (x === 0) g.moveTo(36 + x, y); else g.lineTo(36 + x, y);
+  }
+  g.stroke();
+
+  g.fillStyle = '#9fb3c8';
+  g.font = '18px Rajdhani, sans-serif';
+  const caveat = p.probs
+    ? ['Base and unified scores: not available']
+    : ['Subject-grouped split: no wearable leak', 'between this score and training.',
+       'Label may still be circular - see', 'results/biosensor_lipid/leakage_audit/'];
+  caveat.forEach((line, i) => g.fillText(line, 36, 520 + i * 26));
+  setTexture('panel-right', 'board-right');
+}
+
+function drawTop(p, glowColour) {
+  const c = document.getElementById('board-top');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 26px Orbitron, sans-serif';
+  g.fillText('CLASS PROBABILITIES', 24, 40);
+  const bars = p.probs
+    ? [['Normal', p.probs.normal, '#6effa0'], ['Mild', p.probs.mild, '#ffe28a'], ['Severe', p.probs.severe, '#ff7a7a']]
+    : null;
+  if (!bars) {
+    g.fillStyle = '#9fb3c8';
+    g.font = '22px Rajdhani, sans-serif';
+    g.fillText('Not available for this held-out patient.', 24, 90);
+  } else {
+    const barW = (c.width - 48) / 3 - 20;
+    bars.forEach(([name, v, col], i) => {
+      const x = 24 + i * (barW + 20);
+      const h = v * 160;
+      g.fillStyle = col;
+      g.shadowColor = col; g.shadowBlur = 10;
+      g.fillRect(x, 210 - h, barW, h);
+      g.shadowBlur = 0;
+      g.fillStyle = '#d7f3ff';
+      g.font = '18px Rajdhani, sans-serif';
+      g.fillText(`${name} ${(v * 100).toFixed(0)}%`, x, 232);
+    });
+  }
+  setTexture('panel-top', 'board-top');
+}
+
+select.addEventListener('change', () => show(Number(select.value)));
+window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && patients.length) show(current + 1); });
+
+const tip = document.getElementById('tip');
+document.querySelectorAll('[data-label]').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    tip.setAttribute('visible', true);
+    tip.setAttribute('value', el.dataset.label);
+  });
+  el.addEventListener('mouseleave', () => tip.setAttribute('visible', false));
+  el.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+});
+
+fetch('patients.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    patients = data;
+    patients.forEach((p, i) => select.add(new Option(`${p.id} (${p.score})`, i)));
+    const scene = document.querySelector('a-scene');
+    if (scene.hasLoaded) show(0); else scene.addEventListener('loaded', () => show(0));
+  })
+  .catch(e => { document.getElementById('error').textContent = 'Could not load patients.json: ' + e.message; });
 </script>
 </body>
 </html>
