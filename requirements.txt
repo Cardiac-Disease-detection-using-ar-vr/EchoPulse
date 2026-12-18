@@ -56,3 +56,4 @@ pytest>=7.4
 # Fusion pipeline
 pyarrow
 reportlab
+open3d
