@@ -131,9 +131,16 @@
   <a-plane id="panel-top" position="-1.3 4.05 -4.4" rotation="-10 0 0" width="2.4" height="0.65"
            material="shader: flat; transparent: true; side: double"></a-plane>
 
+  <!-- In-scene patient-selection menu: reachable with the gaze cursor or a WebXR
+       controller's laser (not just the HTML dropdown, which a real headset can't
+       reach). Prev/Next cycle patients; Normal/Mild/Severe jump to the first
+       held-out patient in that risk band. Buttons are built in JS (see
+       buildVrMenu()) as canvas-textured planes, same pattern as the glass panels. -->
+  <a-entity id="vr-menu" position="-1.3 0.85 -2.1"></a-entity>
+
   <a-entity position="0 1.6 0">
     <a-camera position="0 0 0.6">
-      <a-cursor color="#8fe9ff"></a-cursor>
+      <a-cursor color="#8fe9ff" cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
     <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
   </a-entity>
@@ -533,6 +540,61 @@ function drawTop(p, glowColour) {
   setTexture('panel-top', 'board-top');
 }
 
+/* ----------------------------------------------------------------------
+ * In-headset patient menu: five canvas-textured buttons (Prev, Normal,
+ * Mild, Severe, Next) built with raw THREE/A-Frame so they work with the
+ * gaze cursor on desktop and with a WebXR controller's laser in a headset
+ * -- the HTML <select> above is desktop-only and unreachable in VR.
+ * -------------------------------------------------------------------- */
+const vrMenuButtons = [];
+function makeMenuButton(parentEl, x, label, onClick) {
+  const c = document.createElement('canvas');
+  c.width = 320; c.height = 130;
+  const g = c.getContext('2d');
+  function draw(active) {
+    g.clearRect(0, 0, c.width, c.height);
+    g.fillStyle = active ? 'rgba(79, 230, 255, 0.35)' : 'rgba(10, 18, 36, 0.78)';
+    g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = '#4fe6ff'; g.lineWidth = 6;
+    g.strokeRect(5, 5, c.width - 10, c.height - 10);
+    g.fillStyle = '#d7f3ff';
+    g.font = 'bold 36px Rajdhani, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(label, c.width / 2, c.height / 2);
+  }
+  draw(false);
+  const tex = new THREE.CanvasTexture(c);
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.52, 0.21),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+  );
+  const el = document.createElement('a-entity');
+  el.classList.add('clickable');
+  el.setAttribute('position', `${x} 0 0`);
+  el.addEventListener('loaded', () => el.setObject3D('mesh', mesh));
+  el.addEventListener('mouseenter', () => { draw(true); tex.needsUpdate = true; });
+  el.addEventListener('mouseleave', () => { draw(false); tex.needsUpdate = true; });
+  el.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+  parentEl.appendChild(el);
+  vrMenuButtons.push({ el, draw, tex });
+}
+
+function firstIndexOfBand(bandLabel) {
+  for (let i = 0; i < patients.length; i++) {
+    if (band(patients[i].score)[0] === bandLabel) return i;
+  }
+  return current;
+}
+
+function buildVrMenu() {
+  const menu = document.getElementById('vr-menu');
+  makeMenuButton(menu, -1.08, '\u25C0 Prev', () => show(current - 1));
+  makeMenuButton(menu, -0.54, 'Normal', () => show(firstIndexOfBand('Normal')));
+  makeMenuButton(menu, 0, 'Mild', () => show(firstIndexOfBand('Mild')));
+  makeMenuButton(menu, 0.54, 'Severe', () => show(firstIndexOfBand('Severe')));
+  makeMenuButton(menu, 1.08, 'Next \u25B6', () => show(current + 1));
+}
+
 select.addEventListener('change', () => show(Number(select.value)));
 window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && patients.length) show(current + 1); });
 
@@ -552,7 +614,8 @@ fetch('patients.json')
     patients = data;
     patients.forEach((p, i) => select.add(new Option(`${p.id} (${p.score})`, i)));
     const scene = document.querySelector('a-scene');
-    if (scene.hasLoaded) show(0); else scene.addEventListener('loaded', () => show(0));
+    const start = () => { buildVrMenu(); show(0); };
+    if (scene.hasLoaded) start(); else scene.addEventListener('loaded', start);
   })
   .catch(e => { document.getElementById('error').textContent = 'Could not load patients.json: ' + e.message; });
 </script>
