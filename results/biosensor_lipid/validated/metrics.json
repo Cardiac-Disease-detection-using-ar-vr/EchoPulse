@@ -1,0 +1,65 @@
+{
+  "model": "logistic_regression_subject_grouped_split_v1",
+  "n_train": 3478,
+  "n_val": 1288,
+  "n_test": 2071,
+  "n_subjects_train": 77,
+  "n_subjects_val": 23,
+  "n_subjects_test": 43,
+  "subject_overlap_check": "passed (0 overlap train/val/test, asserted)",
+  "threshold_chosen_on_val": 0.32,
+  "val_auc": 0.9911,
+  "test_auc": 0.9862,
+  "test_balanced_accuracy": 0.9417,
+  "test_precision": 0.8133,
+  "test_recall": 0.9059,
+  "test_f1": 0.8571,
+  "test_brier": 0.0222,
+  "test_confusion_matrix": [
+    [
+      1827,
+      42
+    ],
+    [
+      19,
+      183
+    ]
+  ],
+  "features_used": [
+    "age",
+    "bmi",
+    "systolic_bp",
+    "diastolic_bp",
+    "cholesterol_mg_dl",
+    "resting_heart_rate",
+    "smoking_num",
+    "daily_steps",
+    "stress_level",
+    "physical_activity_hours_per_week",
+    "sleep_hours",
+    "fam_hist",
+    "diet_quality_score",
+    "alcohol_units_per_week",
+    "map_bp",
+    "pp",
+    "hr_mean",
+    "hr_std",
+    "hrv_sdnn",
+    "hrv_rmssd",
+    "hrv_pnn50",
+    "lf_hf",
+    "resp_rate",
+    "ecg_hr",
+    "ppg_mean",
+    "ppg_std",
+    "ppg_range",
+    "resp_std",
+    "bmi_cat_1.0",
+    "bmi_cat_2.0",
+    "bmi_cat_3.0"
+  ],
+  "features_dropped_as_leaky": [
+    "heart_disease_risk_score"
+  ],
+  "LIMITATION_NOT_FIXED": "Label circularity: ordinary single clinical features (systolic_bp, map_bp, diastolic_bp, cholesterol_mg_dl) individually have AUC 0.86-0.96 against this target, which is not realistic for a real diagnosed-CVD outcome. The target looks like a near-deterministic formula over these features. This is NOT fixed by this script -- see results/biosensor_lipid/leakage_audit/REPORT.md. Report these numbers as leakage-audited pipeline performance, not validated clinical accuracy."
+}

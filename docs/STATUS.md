@@ -18,6 +18,23 @@ Calibration was fitted by cross-validation over all patients, test included; whe
 
 Code, report and plots exist, but use the old leaked predictions and simulated pairing. Not reportable.
 
+## Official result (biosensor + lipid module)
+
+`scripts/train_validated_baseline.py` is now THE reported result, replacing
+v6/v7. Logistic regression, subject-grouped split (0 subject overlap between
+train/val/test, asserted in code), `heart_disease_risk_score` dropped,
+threshold chosen on val, reported once on test:
+
+- Test AUC: 0.986, balanced accuracy: 0.942, F1: 0.857, Brier: 0.022
+- Full numbers: `results/biosensor_lipid/validated/metrics.json`
+- Saved model: `results/biosensor_lipid/validated/model_bundle.joblib`
+
+**Still open, not fixed by this (or any) retraining:** label circularity.
+`results/biosensor_lipid/leakage_audit/REPORT.md` has the full evidence.
+Report these numbers as "leakage-audited pipeline performance", not as
+validated clinical accuracy, until an independently diagnosed label is
+available.
+
 ## VR — checked against INTERN_TASKS.pdf (Section 6, Prasanna Satla's spec) 2026-12-18
 
 What the task doc actually asks for, vs. what `src/vr/` currently has:
