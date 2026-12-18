@@ -59,7 +59,11 @@
   </a-assets>
 
   <!-- 1. Environment: dark gradient sky + perspective grid floor + corner neon streaks + particles -->
-  <a-sky color="#060713"></a-sky>
+  <!-- 360-degree clinical-environment background (Task 5.2). No free, properly
+       licensed real hospital 360 photo was available, so this is a self-generated
+       equirectangular panorama (scripts/make_360_background.py) -- illustrative,
+       not a real clinical photo, same honesty note as the heart's pathology cues. -->
+  <a-sky src="env/clinical_360.jpg" rotation="0 -90 0"></a-sky>
   <a-entity light="type: ambient; intensity: 0.35; color: #8fb8ff"></a-entity>
   <a-entity light="type: directional; intensity: 0.5; color: #bfe3ff" position="1 3 2"></a-entity>
   <a-entity light="type: point; intensity: 0.9; color: #ff5fd0; distance: 8" position="-1.3 2.2 -2.2"></a-entity>
