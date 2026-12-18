@@ -24,8 +24,8 @@
   }
   #ui .note { color: #9fb3c8; font-size: 12px; margin-top: 4px; }
   #ui .warn { color: #ffd38f; font-size: 12px; }
-  #quality {
-    margin-top: 8px; background: rgba(0, 220, 255, 0.12); color: #8fe9ff;
+  #quality, #viz-mode {
+    margin-top: 8px; margin-right: 6px; background: rgba(0, 220, 255, 0.12); color: #8fe9ff;
     border: 1px solid rgba(96, 220, 255, 0.45); border-radius: 6px; padding: 4px 10px;
     font-family: 'Rajdhani', sans-serif; font-weight: 700; cursor: pointer;
   }
@@ -40,6 +40,7 @@
   <div class="note">Heart size, yellow nodules (fat/plaque) and vessel-narrowing rings scale with
     the risk score only -- illustrative, not derived from any imaging.</div>
   <button id="quality">Quality: High (click for Low)</button>
+  <button id="viz-mode">View: Clinical (click for Explainability)</button>
   <div id="error" role="alert"></div>
 </div>
 
@@ -221,6 +222,14 @@ document.getElementById('quality').addEventListener('click', function () {
   document.getElementById('ring3').setAttribute('visible', !low);
 });
 
+document.getElementById('viz-mode').addEventListener('click', function () {
+  vizMode = vizMode === 'clinical' ? 'explain' : 'clinical';
+  this.textContent = vizMode === 'clinical'
+    ? 'View: Clinical (click for Explainability)'
+    : 'View: Explainability (click for Clinical)';
+  if (patients.length) show(current);
+});
+
 /* ----------------------------------------------------------------------
  * ECG waveform: a thin strip scrolled left-to-right every frame by
  * shifting the previous frame and drawing one new sample at the edge.
@@ -279,9 +288,106 @@ function show(index) {
   const beamEl = document.getElementById('beam'); if (beamEl) beamEl.setAttribute('color', glowColour);
   updatePathology(p, p.score);
   fadePanels();
-  drawLeft(p, label, colour, glowColour);
-  drawRight(p, label, colour, glowColour);
-  drawTop(p, glowColour);
+  renderPanels(p, label, colour, glowColour);
+}
+
+/* ----------------------------------------------------------------------
+ * Visualization mode toggle (VR Task 5.4/5.5): "Clinical" shows the risk
+ * dashboard; "Explainability" shows real SHAP global feature importance
+ * for the validated biosensor+lipid model, computed in
+ * scripts/make_shap_panel.py from the actual trained model (not invented
+ * numbers). Grad-CAM and attention-weight graphs are explicitly flagged
+ * as unavailable, because there is no trained Echo/attention model in
+ * this project to generate them from -- showing placeholders for those
+ * would misrepresent work that doesn't exist.
+ * -------------------------------------------------------------------- */
+let vizMode = 'clinical';
+let shapTop10 = null;
+fetch('shap_top10.json').then(r => r.ok ? r.json() : null).then(d => { shapTop10 = d; }).catch(() => {});
+
+function renderPanels(p, label, colour, glowColour) {
+  if (vizMode === 'clinical') {
+    drawLeft(p, label, colour, glowColour);
+    drawRight(p, label, colour, glowColour);
+    drawTop(p, glowColour);
+  } else {
+    drawExplainLeft(glowColour);
+    drawExplainRight(glowColour);
+    drawExplainTop(glowColour);
+  }
+}
+
+function drawExplainLeft(glowColour) {
+  const c = document.getElementById('board-left');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 30px Orbitron, sans-serif';
+  g.fillText('GLOBAL FEATURE IMPORTANCE', 30, 50);
+  g.fillStyle = '#9fb3c8';
+  g.font = '18px Rajdhani, sans-serif';
+  g.fillText('SHAP, validated model, scripts/make_shap_panel.py', 30, 80);
+  if (!shapTop10) {
+    g.fillStyle = '#9fb3c8'; g.font = '22px Rajdhani, sans-serif';
+    g.fillText('Loading...', 30, 140);
+  } else {
+    const maxImp = Math.max(...shapTop10.map(d => d.importance));
+    let y = 130;
+    shapTop10.forEach(d => {
+      const w = (d.importance / maxImp) * (c.width - 260);
+      g.fillStyle = '#4fe6ff';
+      g.shadowColor = '#4fe6ff'; g.shadowBlur = 8;
+      g.fillRect(220, y - 18, w, 24);
+      g.shadowBlur = 0;
+      g.fillStyle = '#d7f3ff';
+      g.font = '20px Rajdhani, sans-serif';
+      g.textAlign = 'right';
+      g.fillText(d.feature, 210, y);
+      g.textAlign = 'left';
+      y += 42;
+    });
+  }
+  setTexture('panel-left', 'board-left');
+}
+
+function drawExplainRight(glowColour) {
+  const c = document.getElementById('board-right');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 28px Orbitron, sans-serif';
+  g.fillText('EXPLAINABILITY: NOT AVAILABLE', 30, 50);
+  g.fillStyle = '#ffd38f';
+  g.font = '20px Rajdhani, sans-serif';
+  const lines = [
+    'Grad-CAM (Echo module): no trained Echo model',
+    'exists in this project -- cannot generate real',
+    'heatmaps without one.',
+    '',
+    'Attention-weight graphs (fusion): no trained',
+    'attention/fusion model exists either -- the',
+    'fusion code depends on Base (ECG+Echo), which',
+    'has no training code in any teammate\'s repo.',
+    '',
+    'Only the biosensor+lipid SHAP panel (left) is',
+    'real, because it is the only module with a',
+    'trained, validated model in this project.',
+  ];
+  lines.forEach((line, i) => g.fillText(line, 30, 100 + i * 32));
+  setTexture('panel-right', 'board-right');
+}
+
+function drawExplainTop(glowColour) {
+  const c = document.getElementById('board-top');
+  const g = c.getContext('2d');
+  glassBackdrop(g, c.width, c.height, glowColour);
+  g.fillStyle = '#8fe9ff';
+  g.font = 'bold 26px Orbitron, sans-serif';
+  g.fillText('EXPLAINABILITY VIEW', 24, 40);
+  g.fillStyle = '#9fb3c8';
+  g.font = '20px Rajdhani, sans-serif';
+  g.fillText('Click "View: Explainability" again, or the quality button area, to switch back.', 24, 90);
+  setTexture('panel-top', 'board-top');
 }
 
 /* ----------------------------------------------------------------------

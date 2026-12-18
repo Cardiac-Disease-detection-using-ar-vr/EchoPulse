@@ -1,0 +1,42 @@
+[
+  {
+    "feature": "age",
+    "importance": 2.3426138053468795
+  },
+  {
+    "feature": "smoking_num",
+    "importance": 1.7996838534031505
+  },
+  {
+    "feature": "cholesterol_mg_dl",
+    "importance": 1.5193950188414698
+  },
+  {
+    "feature": "fam_hist",
+    "importance": 1.2040180448458806
+  },
+  {
+    "feature": "physical_activity_hours_per_week",
+    "importance": 1.0683995210722252
+  },
+  {
+    "feature": "systolic_bp",
+    "importance": 0.96068120645195
+  },
+  {
+    "feature": "bmi",
+    "importance": 0.912521678436558
+  },
+  {
+    "feature": "pp",
+    "importance": 0.8996588212731451
+  },
+  {
+    "feature": "diet_quality_score",
+    "importance": 0.8118198177337134
+  },
+  {
+    "feature": "map_bp",
+    "importance": 0.8106370645387106
+  }
+]
