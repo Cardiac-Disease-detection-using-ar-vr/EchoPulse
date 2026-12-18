@@ -18,9 +18,39 @@ Calibration was fitted by cross-validation over all patients, test included; whe
 
 Code, report and plots exist, but use the old leaked predictions and simulated pairing. Not reportable.
 
-## VR
+## VR — checked against INTERN_TASKS.pdf (Section 6, Prasanna Satla's spec) 2026-12-18
 
-Basic A-Frame scene in `src/vr/` (heart colour, score panel, patient switching). No Open3D prototype, charts, deployment or demo video; headset untested.
+What the task doc actually asks for, vs. what `src/vr/` currently has:
+
+| Required (Task 5.1–5.5) | Status |
+|---|---|
+| 5.1 Open3D prototype (standalone Python, heart + risk colour) | **Missing.** Never built; we went straight to A-Frame. |
+| 5.2 A-Frame scene: 3D heart model | Done — `heart.glb`, plus score-driven cardiomegaly/fat-nodule/artery-narrowing cues. |
+| 5.2 360° clinical-environment background | **Missing.** Have a stylised dark grid/holographic environment, not a 360° clinical photo/video background. |
+| 5.2 Text panels for risk scores | Done — glass panels with gauge, donut, bar chart. |
+| 5.2 WebXR controllers: navigation | Partial — `laser-controls`/cursor exist for a headset, untested on real hardware. |
+| 5.2 WebXR controllers: patient-case selection | **Gap.** Patient dropdown is an HTML overlay — usable on desktop, but not reachable/usable inside an actual VR headset view. Needs an in-scene 3D menu for real WebXR use. |
+| 5.2 Toggle different visualization modes | **Missing.** No mode toggle exists (only a performance quality toggle). |
+| 5.3 Base / Extended / Unified scores shown together | **Partial, by necessity.** Only Extended (biosensor+lipid) is shown — Base (ECG+Echo) and Unified (fusion) have no trained model/output to show (no ECG training code exists anywhere; fusion code depends on Base, which doesn't exist). Shown honestly as "not available", not faked. |
+| 5.4 Grad-CAM overlays, SHAP bar charts, attention graphs, feature tooltips | **Missing** from the VR scene itself (static PNGs exist in `results/`, not integrated into `src/vr/`). |
+| 5.5 Patient dropdown/menu | Done (desktop). |
+| 5.5 Recording/export of interactions | **Missing.** |
+| 5.5 Cross-browser (Chrome/Edge/Firefox VR) | Untested beyond Chrome/Edge; Firefox and real headsets not checked. |
+| 5.5 60+ FPS on VR hardware | Untested on real hardware; a quality toggle exists for weaker laptops. |
+| Deliverables: `vr_prototype/` (Open3D) | Missing. |
+| Deliverables: `aframe_scene/` | Present as `src/vr/` (different folder name, same content). |
+| Deliverables: standalone non-VR dashboard | The same page works as one in a normal browser tab — not a separate build. |
+| Deliverables: `integration_guide.md` | Missing. |
+| Deliverables: `demo_video.mp4` | Missing. |
+| Deliverables: `README_VR.md` | Present as `src/vr/README.md`. |
+
+**Bottom line: the A-Frame scene is a real, working demo of the visualization idea, but it is not
+the full Task 5.1–5.5 spec.** The biggest gaps for a winter-break finish, in priority order:
+(1) an in-scene 3D patient-switch menu so it's actually usable in a headset, not just desktop;
+(2) wiring the existing Grad-CAM/SHAP images from `results/` in as overlays/tooltips (reachable
+with current assets, no new model needed); (3) Open3D prototype and demo video are quick but
+currently undone; (4) Base/Unified score panels are blocked on ECG/Echo training code that no
+one has supplied yet.
 
 ## Data validity — resolved (badly)
 
