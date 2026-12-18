@@ -1,0 +1,77 @@
+# VR integration guide
+
+How to update the VR scene (`src/vr/index.html`) when a module's output
+changes, and how the pieces fit together. For what's done vs. missing
+against the task spec, see `docs/STATUS.md`.
+
+## File map
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole scene: environment, heart, rings, panels, menu, JS |
+| `patients.json` | Per-patient risk data shown in the Clinical view |
+| `shap_top10.json` | Global SHAP feature importance, Explainability view |
+| `models/heart.glb` | The 3D heart mesh |
+| `env/clinical_360.jpg` | 360-degree background |
+| `README.md` | How to run it locally, known caveats |
+
+## Updating patient data (Clinical view)
+
+1. Retrain/re-run `scripts/train_validated_baseline.py` on the current
+   `features.parquet` (always use the subject-grouped split -- see
+   `results/biosensor_lipid/leakage_audit/REPORT.md` for why).
+2. Run `scripts/build_vr_data_honest.py <features.parquet>` -- this writes a
+   new `patients.json` from the held-out test split only (so every score
+   shown is a genuine out-of-sample prediction, never a training-set row).
+3. Reload `index.html`. No other code change needed -- `patients.json`'s
+   schema is `[{id, score, model}, ...]`; `score` is 0-100, `model` is a
+   free-text string shown in the right panel's caveat line.
+4. If a future version DOES have real Normal/Mild/Severe class
+   probabilities and/or an EF prediction again (neither exists today, see
+   `docs/STATUS.md`), add `probs: {normal, mild, severe}` and/or `ef` to
+   each patient object -- `drawLeft`/`drawRight`/`drawTop` in `index.html`
+   already branch on `p.probs` being present vs. absent, so no further
+   change is needed for those three panels.
+
+## Updating explainability data
+
+1. Run `scripts/make_shap_panel.py <features.parquet> <model_bundle.joblib>`
+   to regenerate `results/biosensor_lipid/validated/shap_top10.json`, then
+   copy it to `src/vr/shap_top10.json`.
+2. If a trained Echo model or a fusion attention model is ever built, add
+   their outputs the same way: write a new JSON next to `shap_top10.json`,
+   fetch it near the top of `index.html` (same pattern as the existing
+   `fetch('shap_top10.json')`), and add a new branch to `renderPanels()` /
+   a new button next to `#viz-mode` rather than overloading the existing
+   Explainability view -- keep each data source's panel honestly labelled
+   with what model it came from, the way the current one is.
+
+## Updating the heart model
+
+1. Replace `models/heart.glb`. If the new model has separate named nodes
+   per chamber (this one doesn't), replace the two invisible hover-hitbox
+   spheres (`class="hit clickable"` in the `#heart` entity) with hover
+   listeners on the real named nodes instead -- more accurate than the
+   current approximate zones.
+2. Re-check the bounding box (a `console.log` of
+   `mesh.getObject3D('mesh').geometry.boundingBox` after `model-loaded`
+   fires is enough) and adjust `#heart`'s `scale`/`position` and the
+   pathology-cue nodule/ring coordinates in `updatePathology()` if the new
+   model's proportions differ a lot from the current one.
+
+## Testing before you push
+
+There's no CI here. Before committing a change to `index.html`:
+
+```bash
+cd src/vr && python -m http.server 8000
+```
+
+Open `http://localhost:8000`, and check: patient dropdown AND the in-scene
+menu buttons (Prev/Normal/Mild/Severe/Next) both switch patients, the heart
+colour/size/nodules/rings update, the View toggle swaps Clinical/
+Explainability panels, and the browser console has no errors (F12 ->
+Console). If you only have a sandboxed/offline environment to test in (no
+access to `cdnjs.cloudflare.com`), you can `npm i aframe@1.5.0` locally and
+swap the `<script src>` for the local copy temporarily to test offline, then
+revert before committing.
