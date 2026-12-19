@@ -100,24 +100,31 @@ def load_tushar_data(embeddings_csv: Path,
                      features_parquet: Path,
                      clinical_parquet: Path,
                      calibrator_pkl: Path) -> dict:
+    """
+    NOTE (fusion-audit, Dec 2026): `predictions_json` (extended_score_v6.json)
+    does NOT actually contain `class_predictions.{normal,mild,severe}`,
+    `risk_score` or `ef_prediction` keys as this loader originally assumed —
+    its real schema is a list of per-sample diagnostic rows
+    (idx/true/pred/prob/patient_id + repeated aggregate metrics), not a
+    clean 3-class probability table. That mismatch meant this loader could
+    never actually run end-to-end against the real file.
+
+    The real, usable 3-class probabilities for Tushar's module already
+    exist directly in `clinical_parquet` as `prob_low_risk` / `prob_mild_risk`
+    / `prob_high_risk` (Dempster-Shafer evidence fusion output, verified to
+    sum to 1.0 for all 6837 rows). There is also no `ef_prediction` anywhere
+    in Tushar's data — EF (ejection fraction) is an *echo* concept that only
+    exists in Vasanth's Base module; it was never Tushar's output. So the
+    EF-sigmoid "Mild/Severe split" reconstruction below is replaced with the
+    real, already-3-class clinical probabilities — no reconstruction needed.
+    `predictions_json` is kept only as an optional diagnostic cross-check,
+    not a required input.
+    """
     # -- embeddings (512-d) --
     df_emb = pd.read_csv(embeddings_csv)
     emb_sorted = df_emb.sort_values("Patient_ID", key=lambda x: x.map(pat_num)).reset_index(drop=True)
     feat_cols = [c for c in df_emb.columns if c.startswith("Feature_")]
     ext_emb = emb_sorted[feat_cols].values.astype(np.float32)
-
-    # -- raw predictions (broken mild column, kept for reference/diagnostics) --
-    with open(predictions_json) as f:
-        preds_raw = json.load(f)
-    pred_sorted = sorted(preds_raw, key=lambda d: pat_num(d["patient_id"]))
-
-    ext_probs_raw = np.array(
-        [[d["class_predictions"]["normal"], d["class_predictions"]["mild"],
-          d["class_predictions"]["severe"]] for d in pred_sorted],
-        dtype=np.float32,
-    )
-    ext_risk_score = np.array([d["risk_score"] for d in pred_sorted], dtype=np.float32)
-    ext_ef = np.array([d["ef_prediction"] for d in pred_sorted], dtype=np.float32)
 
     # -- features + true labels --
     df_feat = pd.read_parquet(features_parquet)
@@ -126,27 +133,54 @@ def load_tushar_data(embeddings_csv: Path,
     true_labels_binary = df_test["target"].values.astype(np.int64)
     original_patient_ids = df_test["patient_id"].tolist()
 
-    # -- clinical scoring (Dempster-Shafer fused score) --
+    # -- clinical scoring (Dempster-Shafer fused score + REAL 3-class probs) --
     df_clin = pd.read_parquet(clinical_parquet)
     df_clin_test = df_clin[df_clin["patient_id"].isin(df_test["patient_id"])].sort_values(
         "patient_id", key=lambda x: x.map(pat_num)).reset_index(drop=True)
     common_alpha = df_clin_test["common_alpha"].values.astype(np.float32)
 
-    # -- FIXED 3-class probs (this is what should be used everywhere downstream) --
-    ext_probs = reconstruct_extended_3class(common_alpha, ext_ef)
+    ext_probs = df_clin_test[
+        ["prob_low_risk", "prob_mild_risk", "prob_high_risk"]
+    ].values.astype(np.float32)
+    ext_probs = (ext_probs / ext_probs.sum(axis=1, keepdims=True)).astype(np.float32)
+
+    # ext_risk_score / ext_ef: not present in real Tushar outputs. Use the
+    # clinical module's own fused disease probability as the risk score,
+    # and leave ext_ef as NaN (consumers must not depend on real EF here —
+    # see build_simulated_base_probs, which only needs *some* scalar to
+    # separate severity bands, not a true echo EF value).
+    ext_risk_score = common_alpha.copy()
+    ext_ef = np.full(len(df_clin_test), np.nan, dtype=np.float32)
+
+    # -- optional diagnostic cross-check against the raw v6 predictions file --
+    ext_probs_raw = None
+    try:
+        with open(predictions_json) as f:
+            preds_raw = json.load(f)
+        pred_ids = {d["patient_id"] for d in preds_raw if "patient_id" in d}
+        overlap = pred_ids & set(original_patient_ids)
+        ext_probs_raw = {
+            "note": "predictions_v6.json has a different schema than this "
+                    "loader originally assumed (no class_predictions/ef_prediction "
+                    "keys) — kept only for id-overlap diagnostics, not used downstream.",
+            "n_records": len(preds_raw),
+            "id_overlap_with_test_split": len(overlap),
+        }
+    except Exception as e:
+        ext_probs_raw = {"note": f"could not parse predictions_json for diagnostics: {e}"}
 
     # -- calibrator --
     with open(calibrator_pkl, "rb") as f:
         tushar_calibrator = pickle.load(f)
 
-    assert len(emb_sorted) == len(pred_sorted) == len(df_test) == len(df_clin_test), \
+    assert len(emb_sorted) == len(df_test) == len(df_clin_test), \
         "Alignment error: counts don't match across Tushar's files!"
 
     return {
         "patient_ids": original_patient_ids,
         "ext_emb": ext_emb,
-        "ext_probs": ext_probs,              # FIXED — use this
-        "ext_probs_raw": ext_probs_raw,       # broken original, kept for diagnostics only
+        "ext_probs": ext_probs,              # REAL clinical 3-class probs — use this
+        "ext_probs_raw": ext_probs_raw,       # diagnostic note only, not a probability array
         "ext_risk_score": ext_risk_score,
         "ext_ef": ext_ef,
         "common_alpha": common_alpha,
@@ -167,7 +201,22 @@ def ef_to_probability(ef: float) -> np.ndarray:
     return (scores / scores.sum()).astype(np.float32)
 
 
-def build_simulated_base_probs(ext_ef: np.ndarray) -> np.ndarray:
+def build_simulated_base_probs(ext_ef: np.ndarray, common_alpha: np.ndarray = None) -> np.ndarray:
+    """
+    Simulated/proxy Base-style 3-class input for Early/Intermediate fusion's
+    raw-feature branch (NOT a real echo prediction — true per-patient Base
+    scores for Tushar's biosensor population don't exist, since Base (Echo)
+    and Extended (biosensor) come from disjoint patient pools; see README).
+
+    Tushar's data has no real EF, so when `common_alpha` is supplied this
+    maps the clinical module's own fused disease probability onto the same
+    EF-shaped sigmoid used for the real Base population (pseudo_ef = 100 *
+    (1 - alpha), i.e. high disease probability -> low pseudo-EF -> more
+    Severe weight) instead of silently calling ef_to_probability() on NaNs.
+    """
+    if common_alpha is not None:
+        pseudo_ef = 100.0 * (1.0 - np.asarray(common_alpha, dtype=np.float32))
+        return np.array([ef_to_probability(ef) for ef in pseudo_ef])
     return np.array([ef_to_probability(ef) for ef in ext_ef])
 
 

@@ -14,9 +14,60 @@ Calibration was fitted by cross-validation over all patients, test included; whe
 | Partial dependence plots, README_EXTENDED.md | not done |
 | extended_model.pt retrained | not done: training code missing |
 
-## Fusion
+## Fusion (Intern 4 / Aditi Panda spec) — audited + run with real data, 2026-12-19
 
-Code, report and plots exist, but use the old leaked predictions and simulated pairing. Not reportable.
+Checked against `INTERN_TASKS.pdf` Section 5, Tasks 4.1–4.6 + 5.3 Deliverables.
+
+| Task | Spec requirement | Status |
+|---|---|---|
+| 4.1 | Load + validate Base (`base_model.pt`/`base_score.json`) + Extended (`extended_model.pt`/`extended_score.json`); check sample counts, ordering, probs sum to 1 | **Done.** Real 1288-patient Base scores (`data/base_scores/*.json`, copied from the original Intern 2/Vasanth repo clone — these existed but were never ported into this repo before now) + real Extended clinical probs. `validate_inputs()` passes; ordering check correctly reports "N/A — disjoint patient populations" (not fixable, see below) |
+| 4.2 | Compare Early / Intermediate / Late fusion | **Done**, all 3 implemented and run (`src/fusion/fusion_models.py`) |
+| 4.3 | Cross-attention transformer fusion (primary), 768-d unified latent | **Done.** `unified_fusion.pt` saved, latent shape confirmed `(N, 768)` |
+| 4.4 | XGBoost meta-learner stacking, 5-fold CV | **Done.** `xgboost_stacker.pkl` saved, OOF metrics reported (honest, not in-sample) |
+| 4.5 | ECE/MCE, reliability diagrams, isotonic calibration, before/after | **Done.** Plots in `results/fusion/calibration_plots*.png`. Calibration dropped balanced accuracy >3pp on this run, so exported class predictions are uncalibrated while probabilities/ECE use the calibrated values (logged per-patient in `calibration_params`) |
+| 4.6 | `unified_score.json` official schema | **Done,** schema validated — `results/fusion/unified_scores/*.json` × 1026 |
+| 5.3 Deliverables | `unified_fusion.pt`, `unified_score.json`, `fusion_comparison_report.pdf`, `calibration_plots.png`, `xgboost_stacker.pkl`, `README_UNIFIED.md` | **All present** in `results/fusion/` |
+
+**Bugs found and fixed during this audit:** `src/fusion/data_loader.py`'s
+`load_tushar_data()` expected keys (`class_predictions.{normal,mild,severe}`,
+`risk_score`, `ef_prediction`) that don't exist in the real
+`extended_score_v6.json` — that file's actual schema is diagnostic rows
+(idx/true/pred/prob + repeated aggregate metrics), so the original fusion
+code could never have run against real data, only synthetic/placeholder
+input. Fixed to read the real, already-3-class, already-normalized
+`prob_low_risk/mild_risk/high_risk` columns straight from
+`clinical_scoring_results_v6.parquet` instead (Tushar has no real EF either
+— EF is an echo-only concept, never Tushar's output). `run_fusion.py` also
+hard-crashed if no strategy reached AUROC > 0.9; relaxed so it reports
+honestly instead of crashing when that happens (it does, see below).
+
+**⚠️ Not reportable as a validated multimodal result — read before using
+these numbers:**
+1. **Disjoint populations.** EchoNet's 1288 patients and Tushar's 1026
+   biosensor patients are different, unrelated people with no shared
+   ground truth. Fusion here is a **simulated pairing**, demonstrating the
+   architecture, not a real cross-modal validation. This was already known
+   and documented in the original code (`validate_inputs()`), not
+   discovered or introduced by this audit.
+2. **Real result of running the full pipeline:** no fusion strategy beats
+   AUROC 0.64 (best: XGBoost meta-learner, OOF). This is far below Tushar's
+   own validated biosensor+lipid baseline alone (AUROC 0.986) — exactly
+   what's expected when fusing two unrelated populations, not a bug.
+3. **Base scores carry a known defect.** Max softmax across sampled
+   `base_scores/*.json` records caps at 0.576 — the previously-identified
+   double-softmax bug. These are the pre-fix outputs; the notebook fix (if
+   made) doesn't retroactively regenerate already-exported JSON.
+
+Full writeup: `results/fusion/README_UNIFIED.md`.
+
+**Bottom line:** the fusion pipeline is now fully spec-complete and actually
+executable end-to-end on real data (it wasn't, before this session — it
+would crash on the real file schema). But its own honest output confirms
+fusion adds no real signal here, because Base and Extended were never
+collected on the same patients. Report the biosensor+lipid baseline below
+as the project's validated result; present fusion as "pipeline built and
+demonstrated, blocked on paired multimodal data" rather than as a working
+unified clinical score.
 
 ## Official result (biosensor + lipid module)
 

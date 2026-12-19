@@ -136,3 +136,8 @@ venv.bak/
 # Local OS files
 .DS_Store
 Thumbs.db
+
+# Local staging for fusion pipeline input (copied from teammates' repos; not source-controlled here)
+/data/
+# Fusion pipeline raw run output — canonical copies live in results/fusion/
+/outputs/

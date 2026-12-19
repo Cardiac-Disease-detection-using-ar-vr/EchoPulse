@@ -1,0 +1,79 @@
+{
+  "patient_id": "PAT_00181",
+  "timestamp": "2026-12-19T03:33:56.167775+00:00",
+  "final_predictions": {
+    "normal": 0.1169,
+    "mild": 0.0504,
+    "severe": 0.8327
+  },
+  "calibrated_probabilities": {
+    "normal": 0.6731,
+    "mild": 0.0,
+    "severe": 0.3269
+  },
+  "fused_risk_score": 88,
+  "meta_learner_weights": [
+    1.0
+  ],
+  "calibration_params": {
+    "normal": {
+      "method": "isotonic_regression",
+      "x_thresholds": [
+        0.0485,
+        0.1145,
+        0.1203,
+        0.2894,
+        0.3318,
+        "..."
+      ],
+      "y_thresholds": [
+        0.6667,
+        0.6667,
+        0.7143,
+        0.7143,
+        0.8462,
+        "..."
+      ],
+      "n_thresholds": 14
+    },
+    "mild": {
+      "method": "isotonic_regression",
+      "x_thresholds": [
+        0.029,
+        0.3975,
+        0.398,
+        0.4434,
+        0.4437,
+        "..."
+      ],
+      "y_thresholds": [
+        0.0,
+        0.0,
+        0.0556,
+        0.0556,
+        0.0816,
+        "..."
+      ],
+      "n_thresholds": 12
+    },
+    "severe": {
+      "method": "isotonic_regression",
+      "x_thresholds": [
+        0.0036,
+        0.183,
+        0.292,
+        0.9224,
+        "..."
+      ],
+      "y_thresholds": [
+        0.0,
+        0.0,
+        0.3333,
+        0.3333,
+        "..."
+      ],
+      "n_thresholds": 4
+    }
+  },
+  "model_ensemble_version": "v1.0_Intermediate_Fusion"
+}
