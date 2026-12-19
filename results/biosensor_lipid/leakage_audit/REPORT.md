@@ -71,6 +71,31 @@ performance, because of issue (2) above. Report them as "pipeline validated to b
 leakage-free at the subject level; absolute AUC is not meaningful given label
 circularity in the source dataset."
 
+## Re-investigated 2026-12-19: tried to fix, cannot be fixed from this data
+
+Attempted mitigation: retrain dropping ALL flagged circular/near-deterministic
+columns (`heart_disease_risk_score`, `systolic_bp`, `map_bp`, `diastolic_bp`,
+`cholesterol_mg_dl`, `bmi`, `bmi_cat`, `age`, `pp`, `diet_quality_score`),
+keeping only lifestyle + wearable-sensor columns (smoking, steps, stress,
+sleep, family history, alcohol, HR/HRV/PPG/respiration features), on the
+subject-grouped (leakage-free) split.
+
+Result: **AUC is still 0.831, balanced accuracy 0.738** — on features that
+should plausibly carry much weaker signal (smoking status, step count, sleep
+hours, etc. predicting cardiac risk at AUC 0.83 is still far above what real
+epidemiological data shows for lifestyle factors alone, typically 0.6–0.7).
+This means the circularity isn't limited to the handful of features already
+flagged — it's very likely baked into how the entire `target`/`cardio`
+column was generated for this dataset (i.e. this looks like a synthetically
+generated dataset with a formula linking most/all columns to the label, not
+real patient outcomes). **This cannot be fixed by feature engineering,
+re-splitting, or re-training** — it requires an independently sourced,
+real-world diagnosed-outcome label, which doesn't exist in any file
+currently in this project. Recommend stating this plainly if asked in a
+viva/review: "the pipeline (leakage handling, calibration, fusion
+architecture) is validated and correct; the label itself is very likely
+synthetic/formulaic, which no amount of modeling can fix."
+
 ## What to tell the guide
 
 - Subject-level wearable leakage: found and fixed (script + numbers above).

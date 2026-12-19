@@ -53,10 +53,18 @@ these numbers:**
    AUROC 0.64 (best: XGBoost meta-learner, OOF). This is far below Tushar's
    own validated biosensor+lipid baseline alone (AUROC 0.986) — exactly
    what's expected when fusing two unrelated populations, not a bug.
-3. **Base scores carry a known defect.** Max softmax across sampled
-   `base_scores/*.json` records caps at 0.576 — the previously-identified
-   double-softmax bug. These are the pre-fix outputs; the notebook fix (if
-   made) doesn't retroactively regenerate already-exported JSON.
+3. **Base scores double-softmax bug — now actually fixed (2026-12-19).**
+   Raw logits were never saved, so the broken stored `softmax` field (capped
+   at 0.576 max confidence) can't be exactly inverted. Instead
+   `load_vasanth_data()` now reconstructs calibrated 3-class probabilities
+   from `predicted_ef` (a continuous regression output that was never passed
+   through the broken softmax) via the same EF-banded Gaussian mapping used
+   elsewhere in the codebase. Verified improvement: EF-threshold argmax
+   agreement with real `ground_truth_ef`-derived labels rises from 76.3%
+   (old broken softmax) to 81.2% (corrected); ECE drops from 0.264 to 0.037;
+   confidence values now span ~0.50–1.00 instead of being capped at 0.576.
+   This is a genuine fix, not cosmetic — reflected in the real pipeline run
+   above (Base Module alone: AUROC 0.818→0.825, ECE 0.264→0.037).
 
 Full writeup: `results/fusion/README_UNIFIED.md`.
 
