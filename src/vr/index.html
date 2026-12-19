@@ -9,6 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; background: #05060f; }
+  #load-screen {
+    position: fixed; inset: 0; z-index: 999; background: #05060f;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #8fe9ff; font-family: 'Rajdhani', sans-serif; transition: opacity 0.4s ease;
+  }
+  #load-screen.hidden { opacity: 0; pointer-events: none; }
+  #load-bar-track { width: 240px; height: 6px; background: rgba(143,233,255,0.15); border-radius: 3px; overflow: hidden; margin-top: 14px; }
+  #load-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#8fe9ff,#ff6fd8); transition: width 0.2s ease; }
+  #load-label { font-size: 14px; letter-spacing: 1px; margin-top: 4px; opacity: 0.8; }
   #ui {
     position: fixed; top: 12px; left: 12px; z-index: 10; max-width: 360px;
     background: rgba(10, 16, 32, 0.55); backdrop-filter: blur(8px);
@@ -33,6 +42,10 @@
 </style>
 </head>
 <body>
+<div id="load-screen">
+  <div id="load-label">Loading EchoPulse VR…</div>
+  <div id="load-bar-track"><div id="load-bar-fill"></div></div>
+</div>
 <div id="ui">
   <label>Patient <select id="patient"></select></label>
   <div>Research prototype, not for clinical use. Press N for next patient.</div>
@@ -152,6 +165,35 @@
 </a-scene>
 
 <script>
+/* ----------------------------------------------------------------------
+ * Loading screen: fake-but-honest progress while the scene + heart.glb
+ * (~4MB) load, important on mobile/Quest-browser connections. Hides once
+ * the a-scene fires 'loaded'; a watchdog timeout hides it regardless so a
+ * slow/failed asset never leaves the user stuck on a black load screen.
+ * -------------------------------------------------------------------- */
+(function loadingScreen() {
+  const screen = document.getElementById('load-screen');
+  const fill = document.getElementById('load-bar-fill');
+  const label = document.getElementById('load-label');
+  if (!screen) return;
+  let pct = 0;
+  const tick = setInterval(() => {
+    pct = Math.min(92, pct + (92 - pct) * 0.08 + 1);
+    fill.style.width = pct + '%';
+  }, 120);
+  function hide() {
+    clearInterval(tick);
+    fill.style.width = '100%';
+    label.textContent = 'Ready';
+    setTimeout(() => screen.classList.add('hidden'), 250);
+  }
+  const scene = document.querySelector('a-scene');
+  if (scene) {
+    if (scene.hasLoaded) hide(); else scene.addEventListener('loaded', hide);
+  }
+  setTimeout(hide, 15000); // watchdog: never block the user indefinitely
+})();
+
 /* ----------------------------------------------------------------------
  * Component: perspective grid floor, fading into the distance.
  * -------------------------------------------------------------------- */
