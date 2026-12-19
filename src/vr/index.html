@@ -54,6 +54,7 @@
     the risk score only -- illustrative, not derived from any imaging.</div>
   <button id="quality">Quality: High (click for Low)</button>
   <button id="viz-mode">View: Clinical (click for Explainability)</button>
+  <div style="margin-top:8px"><a href="predict.html" style="color:#8fe9ff">Enter your own values &rarr;</a></div>
   <div id="error" role="alert"></div>
 </div>
 
@@ -764,9 +765,24 @@ fetch('patients.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     patients = data;
+
+    // Custom, user-entered score from predict.html (?custom_score=NN&custom_label=Mild).
+    // Not a held-out dataset patient -- clearly labeled as such in the UI.
+    const qs = new URLSearchParams(window.location.search);
+    const customScore = qs.get('custom_score');
+    let startIndex = 0;
+    if (customScore !== null) {
+      patients.unshift({
+        id: 'Your input',
+        score: parseFloat(customScore),
+        model: 'biosensor_lipid_subject_grouped_lr (your own entered values, risk_model.json client-side inference -- not a held-out dataset patient; label-circularity caveat still applies)',
+      });
+      startIndex = 0;
+    }
+
     patients.forEach((p, i) => select.add(new Option(`${p.id} (${p.score})`, i)));
     const scene = document.querySelector('a-scene');
-    const start = () => { buildVrMenu(); show(0); };
+    const start = () => { buildVrMenu(); show(startIndex); };
     if (scene.hasLoaded) start(); else scene.addEventListener('loaded', start);
   })
   .catch(e => { document.getElementById('error').textContent = 'Could not load patients.json: ' + e.message; });

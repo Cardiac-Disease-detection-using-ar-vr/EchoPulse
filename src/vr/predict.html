@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoPulse — Risk calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #05060f; color: #d7f3ff; font-family: 'Rajdhani', sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-family: 'Orbitron', sans-serif; font-size: 22px; color: #8fe9ff; letter-spacing: 0.03em; }
+  .sub { font-size: 14px; opacity: 0.75; margin-top: -6px; }
+  .warn {
+    font-size: 13px; color: #ffcf6b; border: 1px solid rgba(255,207,107,0.4);
+    background: rgba(255,207,107,0.08); border-radius: 8px; padding: 10px 12px; margin: 14px 0 22px;
+    line-height: 1.5;
+  }
+  fieldset {
+    border: 1px solid rgba(96,220,255,0.3); border-radius: 10px; padding: 14px 16px 18px;
+    margin-bottom: 16px; background: rgba(10,16,32,0.5);
+  }
+  legend { color: #8fe9ff; font-weight: 700; padding: 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 16px; }
+  label { display: block; font-size: 13px; margin-top: 6px; }
+  label .hint { opacity: 0.6; font-size: 11px; display: block; }
+  input, select {
+    width: 100%; box-sizing: border-box; margin-top: 3px; padding: 7px 8px;
+    background: #0b1326; border: 1px solid rgba(96,220,255,0.35); border-radius: 6px;
+    color: #eaffff; font-family: 'Rajdhani', sans-serif; font-size: 14px;
+  }
+  button {
+    font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 0.04em;
+    background: linear-gradient(90deg,#0d3550,#0a2a44); color: #8fe9ff;
+    border: 1px solid #8fe9ff; border-radius: 8px; padding: 10px 18px; cursor: pointer; margin-top: 6px;
+  }
+  button:hover { background: #123a5c; }
+  #result { margin-top: 20px; }
+  .card {
+    border-radius: 12px; padding: 18px; border: 1px solid rgba(96,220,255,0.35);
+    background: rgba(10,16,32,0.6); box-shadow: 0 0 18px rgba(0,220,255,0.12);
+  }
+  .score { font-family: 'Orbitron', sans-serif; font-size: 40px; }
+  .band { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  a.vrlink {
+    display: inline-block; margin-top: 14px; color: #05060f; background: #8fe9ff;
+    font-family: 'Orbitron', sans-serif; font-size: 12px; padding: 9px 16px; border-radius: 8px;
+    text-decoration: none; font-weight: 700;
+  }
+  .small { font-size: 12px; opacity: 0.65; margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EchoPulse — risk calculator (biosensor + lipid module)</h1>
+  <div class="sub">Enter your own values to generate a risk score from the validated model.</div>
+
+  <div class="warn">
+    Research prototype, not a medical device and not for clinical use.
+    This model's label has a confirmed circularity/synthetic-data issue in
+    its training set (see <code>docs/STATUS.md</code>) — treat any score
+    here as a demonstration of the pipeline, not a real health assessment.
+  </div>
+
+  <form id="riskForm">
+    <fieldset>
+      <legend>Clinical &amp; lifestyle (required)</legend>
+      <div class="grid">
+        <label>Age (years)<input type="number" id="age" value="45" min="1" max="120"></label>
+        <label>BMI<input type="number" id="bmi" value="25" step="0.1" min="10" max="60"></label>
+        <label>Systolic BP (mmHg)<input type="number" id="systolic_bp" value="120"></label>
+        <label>Diastolic BP (mmHg)<input type="number" id="diastolic_bp" value="80"></label>
+        <label>Cholesterol (mg/dL)<input type="number" id="cholesterol_mg_dl" value="190"></label>
+        <label>Resting heart rate (bpm)<input type="number" id="resting_heart_rate" value="72"></label>
+        <label>Smoking<select id="smoking_num"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
+        <label>Daily steps<input type="number" id="daily_steps" value="6000"></label>
+        <label>Stress level (0-10)<input type="number" id="stress_level" value="5" min="0" max="10"></label>
+        <label>Physical activity (hrs/week)<input type="number" id="physical_activity_hours_per_week" value="3" step="0.5"></label>
+        <label>Sleep (hrs/night)<input type="number" id="sleep_hours" value="7" step="0.5"></label>
+        <label>Family history of heart disease<select id="fam_hist"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
+        <label>Diet quality (0-10)<input type="number" id="diet_quality_score" value="5" min="0" max="10"></label>
+        <label>Alcohol (units/week)<input type="number" id="alcohol_units_per_week" value="2"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Wearable sensor data (optional — leave blank if you don't have a device)</legend>
+      <div class="warn" style="margin:0 0 10px;">
+        If left blank, these use the training population's average value
+        instead of your own signal — the risk score will then reflect your
+        clinical/lifestyle inputs only, not your real wearable data.
+      </div>
+      <div class="grid">
+        <label>Mean HR (bpm)<input type="number" id="hr_mean" placeholder="population avg"></label>
+        <label>HR std dev<input type="number" id="hr_std" placeholder="population avg"></label>
+        <label>HRV SDNN (ms)<input type="number" id="hrv_sdnn" placeholder="population avg"></label>
+        <label>HRV RMSSD (ms)<input type="number" id="hrv_rmssd" placeholder="population avg"></label>
+        <label>HRV pNN50 (%)<input type="number" id="hrv_pnn50" placeholder="population avg"></label>
+        <label>LF/HF ratio<input type="number" id="lf_hf" placeholder="population avg"></label>
+        <label>Respiration rate (breaths/min)<input type="number" id="resp_rate" placeholder="population avg"></label>
+        <label>ECG heart rate (bpm)<input type="number" id="ecg_hr" placeholder="population avg"></label>
+        <label>PPG mean<input type="number" id="ppg_mean" placeholder="population avg"></label>
+        <label>PPG std dev<input type="number" id="ppg_std" placeholder="population avg"></label>
+        <label>PPG range<input type="number" id="ppg_range" placeholder="population avg"></label>
+        <label>Respiration std dev<input type="number" id="resp_std" placeholder="population avg"></label>
+      </div>
+    </fieldset>
+
+    <button type="submit">Generate risk score</button>
+  </form>
+
+  <div id="result"></div>
+  <div class="small">
+    Runs entirely in your browser — nothing you enter is sent anywhere.
+    Model: logistic regression + isotonic calibration from
+    <code>results/biosensor_lipid/validated/model_bundle.joblib</code>,
+    leakage-audited (subject-grouped split, 0 overlap), label circularity
+    documented and unresolved (see repo README / STATUS.md).
+  </div>
+</div>
+
+<script>
+let MODEL = null;
+fetch('risk_model.json').then(r => r.json()).then(m => { MODEL = m; }).catch(() => {
+  document.getElementById('result').innerHTML =
+    '<div class="warn">Could not load risk_model.json — run this page from a server (not file://).</div>';
+});
+
+function val(id) {
+  const el = document.getElementById(id);
+  const v = el.value;
+  if (v === '' || v === null) return null;
+  return parseFloat(v);
+}
+
+function sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
+
+function isotonicPredict(x, m) {
+  const xc = Math.min(Math.max(x, m.isotonic_x_min), m.isotonic_x_max);
+  const xt = m.isotonic_x_thresholds, yt = m.isotonic_y_thresholds;
+  if (xc <= xt[0]) return yt[0];
+  if (xc >= xt[xt.length - 1]) return yt[yt.length - 1];
+  for (let i = 1; i < xt.length; i++) {
+    if (xc <= xt[i]) {
+      const t = (xc - xt[i - 1]) / (xt[i] - xt[i - 1] || 1);
+      return yt[i - 1] + t * (yt[i] - yt[i - 1]);
+    }
+  }
+  return yt[yt.length - 1];
+}
+
+function band(score) {
+  if (score <= 33) return ['Normal', '#2e9e4f'];
+  if (score <= 66) return ['Mild', '#e0b400'];
+  return ['Severe', '#d63b3b'];
+}
+
+document.getElementById('riskForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!MODEL) return;
+
+  const age = val('age'), bmi = val('bmi');
+  const systolic_bp = val('systolic_bp'), diastolic_bp = val('diastolic_bp');
+  const map_bp = diastolic_bp + (systolic_bp - diastolic_bp) / 3;
+  const pp = systolic_bp - diastolic_bp;
+
+  let bmi_cat = 0; // 0: underweight/normal reference
+  if (bmi >= 30) bmi_cat = 3;
+  else if (bmi >= 25) bmi_cat = 2;
+  else if (bmi >= 18.5) bmi_cat = 1;
+
+  const raw = {
+    age, bmi, systolic_bp, diastolic_bp,
+    cholesterol_mg_dl: val('cholesterol_mg_dl'),
+    resting_heart_rate: val('resting_heart_rate'),
+    smoking_num: val('smoking_num'),
+    daily_steps: val('daily_steps'),
+    stress_level: val('stress_level'),
+    physical_activity_hours_per_week: val('physical_activity_hours_per_week'),
+    sleep_hours: val('sleep_hours'),
+    fam_hist: val('fam_hist'),
+    diet_quality_score: val('diet_quality_score'),
+    alcohol_units_per_week: val('alcohol_units_per_week'),
+    map_bp, pp,
+    hr_mean: val('hr_mean'), hr_std: val('hr_std'),
+    hrv_sdnn: val('hrv_sdnn'), hrv_rmssd: val('hrv_rmssd'), hrv_pnn50: val('hrv_pnn50'),
+    lf_hf: val('lf_hf'), resp_rate: val('resp_rate'), ecg_hr: val('ecg_hr'),
+    ppg_mean: val('ppg_mean'), ppg_std: val('ppg_std'), ppg_range: val('ppg_range'),
+    resp_std: val('resp_std'),
+    'bmi_cat_1.0': bmi_cat === 1 ? 1 : 0,
+    'bmi_cat_2.0': bmi_cat === 2 ? 1 : 0,
+    'bmi_cat_3.0': bmi_cat === 3 ? 1 : 0,
+  };
+
+  let usedPopulationAvgFor = [];
+  const x = MODEL.feature_columns.map((name, i) => {
+    let v = raw[name];
+    if (v === null || v === undefined || Number.isNaN(v)) {
+      v = MODEL.scaler_mean[i];
+      if (!name.startsWith('bmi_cat')) usedPopulationAvgFor.push(name);
+    }
+    return (v - MODEL.scaler_mean[i]) / MODEL.scaler_scale[i];
+  });
+
+  let z = MODEL.intercept;
+  for (let i = 0; i < x.length; i++) z += x[i] * MODEL.coef[i];
+  const rawProb = sigmoid(z);
+  const calibratedProb = isotonicPredict(rawProb, MODEL);
+  const riskScore = Math.round(calibratedProb * 100);
+  const [label, colour] = band(riskScore);
+  const predictedPositive = rawProb >= MODEL.threshold;
+
+  const params = new URLSearchParams({ score: riskScore, label });
+  document.getElementById('result').innerHTML = `
+    <div class="card" style="border-color:${colour}">
+      <div class="score" style="color:${colour}">${riskScore}<span style="font-size:18px;opacity:0.6">/100</span></div>
+      <div class="band" style="color:${colour}">${label} risk band</div>
+      <div class="small">Raw model probability: ${rawProb.toFixed(3)} · Calibrated: ${calibratedProb.toFixed(3)}
+        · Classifier decision threshold: ${MODEL.threshold.toFixed(2)} (${predictedPositive ? 'flags as elevated risk' : 'below flag threshold'})</div>
+      ${usedPopulationAvgFor.length ? `<div class="small">Used population average (no wearable data given) for: ${usedPopulationAvgFor.join(', ')}</div>` : ''}
+      <a class="vrlink" href="index.html?custom_score=${riskScore}&custom_label=${encodeURIComponent(label)}">View this risk on the VR heart &rarr;</a>
+    </div>`;
+});
+</script>
+</body>
+</html>
