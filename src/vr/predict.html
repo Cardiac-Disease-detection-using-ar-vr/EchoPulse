@@ -283,6 +283,22 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
   const predictedPositive = rawProb >= MODEL.threshold;
 
   const flags = clinicalFlags(raw);
+
+  // Out-of-training-range check: the model is a linear model fit on this
+  // dataset's actual range per feature. An input far outside that range is
+  // extrapolated, not interpolated -- the resulting score can look falsely
+  // extreme/confident. Found while auditing: form allowed inputs well
+  // beyond the training distribution (e.g. BMI up to 70 vs training max
+  // ~41, cholesterol up to 600 vs training max 331).
+  const oodFields = [];
+  if (MODEL.train_ranges) {
+    for (const [name, [lo, hi]] of Object.entries(MODEL.train_ranges)) {
+      const v = raw[name];
+      if (v !== null && v !== undefined && !Number.isNaN(v) && (v < lo || v > hi)) {
+        oodFields.push(`${FRIENDLY_NAMES[name] || name} = ${v} (training data range: ${lo.toFixed(0)}–${hi.toFixed(0)})`);
+      }
+    }
+  }
   const maxAbs = Math.max(...contributions.map(c => Math.abs(c.contrib)), 1e-9);
   const topFactors = contributions
     .filter(c => !c.name.startsWith('bmi_cat'))
@@ -301,9 +317,13 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
 
   const timestamp = new Date().toLocaleString();
 
+  const hasStepsFactor = topFactors.some(c => c.name === 'daily_steps');
+
   document.getElementById('result').innerHTML = `
     ${flags.length ? `<div class="critical">⚠ Clinical safety flags (rule-based, independent of the ML score below):
         <div class="flag-list">${flags.map(f => '• ' + f).join('<br>')}</div></div>` : ''}
+    ${oodFields.length ? `<div class="warn" style="color:#ffcf6b">⚠ Out-of-range input (score is extrapolated, less reliable):
+        <div class="flag-list" style="margin-top:4px">${oodFields.map(f => '• ' + f).join('<br>')}</div></div>` : ''}
     <div class="card" id="reportArea" style="border-color:${colour}">
       <div id="printHeader" class="small" style="display:none">EchoPulse risk report — generated ${timestamp}. Research prototype, not a medical device.</div>
       <div class="score" style="color:${colour}">${riskScore}<span style="font-size:18px;opacity:0.6">/100</span></div>
@@ -315,6 +335,7 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
       <div class="factors">
         <div class="small" style="opacity:0.85;margin-bottom:6px">Biggest contributors to this score (this patient only, not a population average):</div>
         ${factorsHtml}
+        ${hasStepsFactor ? `<div class="small" style="color:#ffcf6b;margin-top:4px">Note: this model learned "more daily steps → higher risk," which is backwards from real clinical knowledge (physical_activity_hours_per_week correctly shows the opposite direction). This is a known artifact of the training label's circularity issue, not a real effect — treat daily_steps' contribution here with extra skepticism.</div>` : ''}
       </div>
 
       <div class="small" style="margin-top:14px">

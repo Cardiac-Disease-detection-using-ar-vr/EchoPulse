@@ -96,6 +96,31 @@ viva/review: "the pipeline (leakage handling, calibration, fusion
 architecture) is validated and correct; the label itself is very likely
 synthetic/formulaic, which no amount of modeling can fix."
 
+## Additional finding, 2026-12-20: one coefficient has a clinically backwards sign
+
+Audited all 31 coefficients in the validated model for clinical plausibility
+(direction should match real cardiology risk-factor knowledge even though
+the label itself is synthetic). All but one check out: age, BP, cholesterol,
+smoking, family history raise risk; physical activity, diet quality, sleep
+lower it — all correctly signed.
+
+**`daily_steps` has coefficient +0.338 (more steps → higher predicted
+risk)**, which is backwards — contradicts `physical_activity_hours_per_week`
+(-1.242, correctly signed) in the same model. This is consistent with the
+already-documented label-circularity/synthetic-data issue (the label
+generator likely didn't encode steps the way a real epidemiological
+relationship would), not a new, separate bug, and not something retraining
+without re-labeling can fix. Disclosed inline in `predict.html` whenever
+`daily_steps` shows up as a top contributing factor for an entered patient,
+so a doctor doesn't mistake it for a real effect.
+
+Also found: `bmi_cat` one-hot dummies are non-monotonic
+(normal -0.164, overweight +0.169, obese -0.097 relative to the
+underweight reference category) — obese scoring lower than normal weight
+on this categorical term alone is implausible, though the continuous `bmi`
+coefficient (+1.024, correctly signed) dominates the actual BMI effect.
+Same root cause, same "can't fix without a real label" conclusion.
+
 ## What to tell the guide
 
 - Subject-level wearable leakage: found and fixed (script + numbers above).
