@@ -2,151 +2,1021 @@
  {
   "id": "PAT_00726",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_00747",
   "score": 63.6,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "HRV RMSSD",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_02563",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Diet quality",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_02608",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_02610",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Diastolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_03126",
   "score": 57.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_03253",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Diet quality",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_03776",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04298",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04336",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04356",
   "score": 39.1,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04411",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "lowers"
+   },
+   {
+    "name": "Family history",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04419",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04436",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "lowers"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04442",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "lowers"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04445",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "PPG std dev",
+    "direction": "raises"
+   },
+   {
+    "name": "Diet quality",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04450",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Diet quality",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "lowers"
+   },
+   {
+    "name": "HRV RMSSD",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04451",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04453",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "Family history",
+    "direction": "lowers"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04457",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "HRV RMSSD",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04463",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04464",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04465",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Diet quality",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04469",
   "score": 0.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "lowers"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "lowers"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "lowers"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "lowers"
+   },
+   {
+    "name": "BMI",
+    "direction": "lowers"
+   }
+  ],
+  "advice": [
+   "Maintain current activity level and sleep habits.",
+   "Routine annual lipid panel and blood pressure check recommended.",
+   "No urgent action indicated by this screen; continue standard preventive care."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": false
  },
  {
   "id": "PAT_04498",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04510",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04569",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04889",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Cholesterol",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Pulse pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "BMI",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_04896",
   "score": 100.0,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Smoking",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   },
+   {
+    "name": "Mean arterial pressure",
+    "direction": "raises"
+   },
+   {
+    "name": "Diastolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Clinical follow-up recommended -- do not rely on this screen alone.",
+   "If accompanied by chest pain, shortness of breath, or fainting, seek urgent care immediately.",
+   "A full clinical workup (ECG, echocardiogram, lipid panel) is warranted given this result."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  },
  {
   "id": "PAT_05279",
   "score": 56.2,
-  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)"
+  "model": "biosensor_lipid_subject_grouped_lr (leakage-audited; label-circularity caveat applies)",
+  "factors": [
+   {
+    "name": "Family history",
+    "direction": "raises"
+   },
+   {
+    "name": "Age",
+    "direction": "raises"
+   },
+   {
+    "name": "Physical activity",
+    "direction": "raises"
+   },
+   {
+    "name": "Smoking",
+    "direction": "lowers"
+   },
+   {
+    "name": "Systolic BP",
+    "direction": "raises"
+   }
+  ],
+  "advice": [
+   "Discuss modifiable risk factors (diet, activity, smoking, sleep) with a clinician.",
+   "Repeat lipid panel and blood pressure measurement within the next 3-6 months.",
+   "Consider a cardiology referral if family history or other risk factors are also present."
+  ],
+  "threshold": 32.0,
+  "flagged_elevated": true
  }
 ]
