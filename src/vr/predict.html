@@ -141,6 +141,21 @@
     leakage-audited (subject-grouped split, 0 overlap), label circularity
     documented and unresolved (see repo README / STATUS.md).
   </div>
+
+  <fieldset id="historySection" style="margin-top:22px">
+    <legend>Assessment history (this browser only)</legend>
+    <div class="small">
+      Saved history lives only in this browser's local storage — nothing is
+      synced or sent anywhere, and it will not appear on another device.
+      Useful for tracking change across visits, or for a patient to bring a
+      printed trend to an appointment.
+    </div>
+    <div id="historyBody" style="margin-top:10px"></div>
+    <div style="margin-top:8px">
+      <button type="button" id="clearHistoryBtn" style="background:linear-gradient(90deg,#3a1212,#2a0c0c);border-color:#ff8f8f;color:#ff8f8f">Clear history</button>
+      <button type="button" id="exportHistoryBtn">Export history (CSV)</button>
+    </div>
+  </fieldset>
 </div>
 
 <script>
@@ -223,6 +238,73 @@ function fmtProb(p) {
   if (p < 0.001) return p.toExponential(2);
   return p.toFixed(4);
 }
+
+// --- Assessment history (localStorage, this browser only) ---------------
+const HISTORY_KEY = 'echopulse_predict_history_v1';
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+  } catch (e) { return []; }
+}
+
+function saveHistoryEntry(entry) {
+  try {
+    const h = loadHistory();
+    h.push(entry);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-50))); // cap at 50
+  } catch (e) { /* storage unavailable (private mode etc) -- fail silently */ }
+  renderHistory();
+}
+
+function sparklineSvg(scores) {
+  if (scores.length < 2) return '';
+  const w = 240, h = 40, pad = 4;
+  const max = 100, min = 0;
+  const pts = scores.map((s, i) => {
+    const x = pad + (i / (scores.length - 1)) * (w - 2 * pad);
+    const y = h - pad - ((s - min) / (max - min)) * (h - 2 * pad);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<svg width="${w}" height="${h}" style="display:block;margin:6px 0">
+    <polyline points="${pts}" fill="none" stroke="#8fe9ff" stroke-width="2"/>
+  </svg>`;
+}
+
+function renderHistory() {
+  const h = loadHistory();
+  const body = document.getElementById('historyBody');
+  if (!body) return;
+  if (!h.length) {
+    body.innerHTML = '<div class="small">No saved assessments yet — click "Save to history" after generating a score.</div>';
+    return;
+  }
+  const scores = h.map(e => e.score);
+  const rows = h.slice().reverse().map(e =>
+    `<div class="factor-row"><div class="factor-name" style="width:150px">${e.date}</div>
+     <div style="width:70px">${e.score}/100</div><div>${e.label}</div></div>`
+  ).join('');
+  body.innerHTML = sparklineSvg(scores) + rows;
+}
+
+document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+  renderHistory();
+});
+
+document.getElementById('exportHistoryBtn').addEventListener('click', () => {
+  const h = loadHistory();
+  if (!h.length) return;
+  const header = 'date,score,label\n';
+  const rows = h.map(e => `${e.date},${e.score},${e.label}`).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'echopulse_history.csv'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+renderHistory();
 
 document.getElementById('riskForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -357,7 +439,14 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
 
       <a class="vrlink" href="index.html?custom_score=${riskScore}&custom_label=${encodeURIComponent(label)}">View this risk on the VR heart &rarr;</a>
       <button type="button" id="printBtn" onclick="window.print()">Print / save report (PDF)</button>
+      <button type="button" id="saveHistBtn">Save to history</button>
     </div>`;
+
+  document.getElementById('saveHistBtn').addEventListener('click', () => {
+    saveHistoryEntry({ date: new Date().toLocaleDateString(), score: riskScore, label });
+    document.getElementById('saveHistBtn').textContent = 'Saved \u2713';
+    document.getElementById('saveHistBtn').disabled = true;
+  });
 });
 </script>
 </body>
