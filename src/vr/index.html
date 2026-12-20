@@ -59,9 +59,9 @@
 </div>
 
 <!-- Offscreen canvases rasterized onto the glass panels / rings / floor / corners. -->
-<canvas id="board-left"  width="700" height="620" hidden></canvas>
-<canvas id="board-right" width="700" height="620" hidden></canvas>
-<canvas id="board-top"   width="900" height="260" hidden></canvas>
+<canvas id="board-left"  width="1400" height="1240" hidden></canvas>
+<canvas id="board-right" width="1400" height="1240" hidden></canvas>
+<canvas id="board-top"   width="1800" height="520" hidden></canvas>
 <canvas id="ecg-canvas"  width="1024" height="220" hidden></canvas>
 <canvas id="floor-canvas" width="512" height="512" hidden></canvas>
 <canvas id="corner-cyan"  width="512" height="512" hidden></canvas>
@@ -107,7 +107,7 @@
               animation="property: rotation; to: 0 360 0; loop: true; dur: 18000; easing: linear"
               animation__pulse="property: scale; dir: alternate; loop: true; dur: 900;
                                  to: 2.37 2.37 2.37; easing: easeInOutSine">
-      <a-entity gltf-model="#heart-mesh"></a-entity>
+      <a-entity id="heart-mesh-entity" gltf-model="#heart-mesh"></a-entity>
 
       <!-- Cyan rim-glow halo: a slightly larger additive-blended shell behind the mesh. -->
       <a-sphere radius="0.27" position="0 0 0" segments-width="24" segments-height="18"
@@ -359,7 +359,7 @@ function renderPanels(p, label, colour, glowColour) {
     drawTop(p, glowColour);
   } else {
     drawExplainLeft(glowColour);
-    drawExplainRight(glowColour);
+    drawExplainRight(glowColour, p);
     drawExplainTop(glowColour);
   }
 }
@@ -367,7 +367,9 @@ function renderPanels(p, label, colour, glowColour) {
 function drawExplainLeft(glowColour) {
   const c = document.getElementById('board-left');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 700, H = 620;
+  glassBackdrop(g, W, H, glowColour);
   g.fillStyle = '#8fe9ff';
   g.font = 'bold 30px Orbitron, sans-serif';
   g.fillText('GLOBAL FEATURE IMPORTANCE', 30, 50);
@@ -381,7 +383,7 @@ function drawExplainLeft(glowColour) {
     const maxImp = Math.max(...shapTop10.map(d => d.importance));
     let y = 130;
     shapTop10.forEach(d => {
-      const w = (d.importance / maxImp) * (c.width - 260);
+      const w = (d.importance / maxImp) * (W - 260);
       g.fillStyle = '#4fe6ff';
       g.shadowColor = '#4fe6ff'; g.shadowBlur = 8;
       g.fillRect(220, y - 18, w, 24);
@@ -397,37 +399,62 @@ function drawExplainLeft(glowColour) {
   setTexture('panel-left', 'board-left');
 }
 
-function drawExplainRight(glowColour) {
+function drawExplainRight(glowColour, p) {
   const c = document.getElementById('board-right');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 700, H = 620;
+  glassBackdrop(g, W, H, glowColour);
   g.fillStyle = '#8fe9ff';
-  g.font = 'bold 28px Orbitron, sans-serif';
-  g.fillText('EXPLAINABILITY: NOT AVAILABLE', 30, 50);
+  g.font = 'bold 26px Orbitron, sans-serif';
+  g.fillText('THIS PATIENT: LOCAL EXPLANATION', 30, 44);
+
+  // Real content first (local, per-patient SHAP-equivalent contribution,
+  // already computed honestly in scripts/build_vr_data_honest.py) -- lead
+  // with what IS available rather than opening on an unavailability notice.
+  let y = 80;
+  if (p && p.factors && p.factors.length) {
+    g.fillStyle = '#9fb3c8';
+    g.font = '18px Rajdhani, sans-serif';
+    g.fillText('coef x standardized value, this patient only:', 30, y); y += 34;
+    g.font = '22px Rajdhani, sans-serif';
+    p.factors.slice(0, 5).forEach(f => {
+      const up = f.direction === 'raises';
+      g.fillStyle = up ? '#ff8f8f' : '#8fffb0';
+      g.fillText(`${up ? '\u2191' : '\u2193'} ${f.name} (${f.direction} risk)`, 30, y);
+      y += 32;
+    });
+    y += 16;
+  } else {
+    g.fillStyle = '#9fb3c8'; g.font = '20px Rajdhani, sans-serif';
+    g.fillText('Switch to Clinical view and back to load this patient\'s factors.', 30, y);
+    y += 40;
+  }
+
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke();
+  y += 28;
+
   g.fillStyle = '#ffd38f';
-  g.font = '20px Rajdhani, sans-serif';
+  g.font = 'bold 20px Orbitron, sans-serif';
+  g.fillText('NOT AVAILABLE IN THIS PROJECT', 30, y); y += 28;
+  g.font = '18px Rajdhani, sans-serif';
   const lines = [
-    'Grad-CAM (Echo module): no trained Echo model',
-    'exists in this project -- cannot generate real',
-    'heatmaps without one.',
-    '',
-    'Attention-weight graphs (fusion): no trained',
-    'attention/fusion model exists either -- the',
-    'fusion code depends on Base (ECG+Echo), which',
-    'has no training code in any teammate\'s repo.',
-    '',
-    'Only the biosensor+lipid SHAP panel (left) is',
-    'real, because it is the only module with a',
-    'trained, validated model in this project.',
+    'Grad-CAM (Echo module): no trained Echo model exists --',
+    'cannot generate real heatmaps without one.',
+    'Attention-weight graphs (fusion): no trained fusion model',
+    'exists either -- depends on Base (ECG+Echo) training code',
+    'that was never written by any teammate.',
   ];
-  lines.forEach((line, i) => g.fillText(line, 30, 100 + i * 32));
+  lines.forEach(line => { g.fillText(line, 30, y); y += 26; });
   setTexture('panel-right', 'board-right');
 }
 
 function drawExplainTop(glowColour) {
   const c = document.getElementById('board-top');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  glassBackdrop(g, 900, 260, glowColour);
   g.fillStyle = '#8fe9ff';
   g.font = 'bold 26px Orbitron, sans-serif';
   g.fillText('EXPLAINABILITY VIEW', 24, 40);
@@ -468,6 +495,63 @@ function mulberry32(seed) {
 }
 
 const BASE_HEART_SCALE = 2.3;
+
+/* ----------------------------------------------------------------------
+ * Mesh-level disease tint: the heart.glb mesh's own material is nudged
+ * away from healthy pink/red toward a dusky, mottled, cyanotic tone as
+ * score rises, instead of only adding overlay decals. This is still an
+ * illustrative cue, NOT derived from imaging -- disclosed in the on-screen
+ * note and src/vr/README.md -- but it gives a doctor a heart that visibly
+ * "looks sicker" at a glance for severe cases, as requested.
+ * -------------------------------------------------------------------- */
+let heartOrigMaterials = null; // [{mat, color, emissive}] captured once on first load
+function captureHeartMaterials() {
+  if (heartOrigMaterials) return;
+  const entity = document.getElementById('heart-mesh-entity');
+  const obj = entity && entity.getObject3D('mesh');
+  if (!obj) return;
+  heartOrigMaterials = [];
+  obj.traverse(node => {
+    if (node.isMesh && node.material) {
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach(mat => {
+        if (mat.color) {
+          heartOrigMaterials.push({
+            mat,
+            color: mat.color.clone(),
+            emissive: mat.emissive ? mat.emissive.clone() : null
+          });
+        }
+      });
+    }
+  });
+}
+function lerpColorHex(c1, c2, t) {
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+  return (r << 16) | (g << 8) | b;
+}
+function applyHeartDiseaseTint(score) {
+  captureHeartMaterials();
+  if (!heartOrigMaterials || !heartOrigMaterials.length || typeof THREE === 'undefined') return;
+  const t = Math.max(0, Math.min(1, score / 100));
+  // Healthy muscle stays close to the model's own color; severe disease pulls
+  // toward a dusky, cyanotic grey-maroon (ischemic/necrotic tissue look).
+  const DISEASED = [74, 54, 58]; // dusky grey-maroon
+  heartOrigMaterials.forEach(({ mat, color, emissive }) => {
+    const base = [Math.round(color.r * 255), Math.round(color.g * 255), Math.round(color.b * 255)];
+    const mixed = lerpColorHex(base, DISEASED, t * 0.55);
+    mat.color.setHex(mixed);
+    if (emissive) {
+      // A faint dark-red "congested tissue" emissive glow that strengthens with risk.
+      const em = lerpColorHex([0, 0, 0], [40, 6, 8], t * 0.6);
+      mat.emissive.setHex(em);
+      mat.emissiveIntensity = 0.15 + t * 0.35;
+    }
+    mat.needsUpdate = true;
+  });
+}
 
 function updatePathology(p, score) {
   const heart = document.getElementById('heart');
@@ -515,6 +599,33 @@ function updatePathology(p, score) {
     ring.setAttribute('material', 'shader: flat; color: #ffb648; opacity: 0.95; side: double');
     group.appendChild(ring);
   }
+
+  // 4. Dusky mottling/calcification patches directly on the muscle surface --
+  //    flatter, greyer, more irregular than the yellow fat nodules above --
+  //    meant to read as ischemic/necrotic discoloration at a glance.
+  const nMottle = Math.round((score / 100) * 14);
+  for (let i = 0; i < nMottle; i++) {
+    const theta = rand() * Math.PI * 2;
+    const phi = Math.acos(2 * rand() - 1);
+    const r = 0.255 + rand() * 0.05;
+    const x = r * Math.sin(phi) * Math.cos(theta);
+    const y = -0.1 + r * Math.cos(phi) * 0.55;
+    const z = r * Math.sin(phi) * Math.sin(theta);
+    const patch = document.createElement('a-circle');
+    patch.setAttribute('radius', (0.02 + rand() * 0.035).toFixed(3));
+    patch.setAttribute('segments', '10');
+    patch.setAttribute('position', `${x.toFixed(3)} ${y.toFixed(3)} ${z.toFixed(3)}`);
+    const normYaw = (Math.atan2(x, z) * 180 / Math.PI).toFixed(1);
+    const normPitch = (-Math.asin(Math.max(-1, Math.min(1, y / (r || 1)))) * 180 / Math.PI).toFixed(1);
+    patch.setAttribute('rotation', `${normPitch} ${normYaw} 0`);
+    const mottleCol = rand() > 0.5 ? '#5a3a42' : '#7a7d82';
+    patch.setAttribute('material', `shader: flat; color: ${mottleCol}; opacity: 0.55; side: double`);
+    group.appendChild(patch);
+  }
+
+  // 5. Tint the heart mesh's own material (not just overlay decals) so the
+  //    muscle itself looks duskier/more congested as risk rises.
+  applyHeartDiseaseTint(score);
 }
 
 /* Smooth fade when switching patients: a quick opacity dip/rise on the three panels. */
@@ -660,14 +771,16 @@ function drawDonut(g, cx, cy, r, probs, glowColour, patient) {
 function drawLeft(p, label, colour, glowColour) {
   const c = document.getElementById('board-left');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 700, H = 620;
+  glassBackdrop(g, W, H, glowColour);
   g.fillStyle = '#8fe9ff';
   g.font = 'bold 34px Orbitron, sans-serif';
   g.fillText(p.id, 36, 60);
   g.fillStyle = '#d7f3ff';
   g.font = '22px Rajdhani, sans-serif';
   g.fillText('Biosensor + lipid module', 36, 96);
-  drawDonut(g, c.width / 2, 250, 130, p.probs, glowColour, p);
+  drawDonut(g, W / 2, 250, 130, p.probs, glowColour, p);
   setTexture('panel-left', 'board-left');
 }
 
@@ -698,20 +811,22 @@ function drawGauge(g, cx, cy, r, score, colour) {
 function drawRight(p, label, colour, glowColour) {
   const c = document.getElementById('board-right');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 700, H = 620;
+  glassBackdrop(g, W, H, glowColour);
   g.fillStyle = '#8fe9ff';
   g.font = 'bold 28px Orbitron, sans-serif';
   g.fillText('RISK GAUGE', 36, 50);
   g.fillStyle = colour;
   g.font = 'bold 24px Rajdhani, sans-serif';
   g.fillText(label.toUpperCase(), 36, 82);
-  drawGauge(g, c.width / 2, 280, 170, p.score, colour);
+  drawGauge(g, W / 2, 280, 170, p.score, colour);
 
   // mini static ECG trace under the gauge, from the fallback-aware caveat lines
   g.strokeStyle = '#4fe6ff';
   g.lineWidth = 2;
   g.beginPath();
-  for (let x = 0; x <= c.width - 72; x++) {
+  for (let x = 0; x <= W - 72; x++) {
     const y = 460 - ecgSample(x) * 40;
     if (x === 0) g.moveTo(36 + x, y); else g.lineTo(36 + x, y);
   }
@@ -730,7 +845,9 @@ function drawRight(p, label, colour, glowColour) {
 function drawTop(p, glowColour) {
   const c = document.getElementById('board-top');
   const g = c.getContext('2d');
-  glassBackdrop(g, c.width, c.height, glowColour);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 900;
+  glassBackdrop(g, W, 260, glowColour);
   const bars = p.probs
     ? [['Normal', p.probs.normal, '#6effa0'], ['Mild', p.probs.mild, '#ffe28a'], ['Severe', p.probs.severe, '#ff7a7a']]
     : null;
@@ -739,7 +856,7 @@ function drawTop(p, glowColour) {
     g.fillStyle = '#8fe9ff';
     g.font = 'bold 26px Orbitron, sans-serif';
     g.fillText('CLASS PROBABILITIES', 24, 40);
-    const barW = (c.width - 48) / 3 - 20;
+    const barW = (W - 48) / 3 - 20;
     bars.forEach(([name, v, col], i) => {
       const x = 24 + i * (barW + 20);
       const h = v * 160;
@@ -762,7 +879,7 @@ function drawTop(p, glowColour) {
     g.font = '18px Rajdhani, sans-serif';
     g.fillText('No 3-class model exists for this module -- showing the real binary decision instead:', 24, 64);
 
-    const trackX = 24, trackW = c.width - 48, trackY = 100, trackH = 26;
+    const trackX = 24, trackW = W - 48, trackY = 100, trackH = 26;
     g.fillStyle = 'rgba(255,255,255,0.12)';
     g.fillRect(trackX, trackY, trackW, trackH);
     const thr = (p.threshold != null ? p.threshold : 32) / 100;
@@ -776,7 +893,7 @@ function drawTop(p, glowColour) {
     g.beginPath(); g.moveTo(thrPos, trackY - 8); g.lineTo(thrPos, trackY + trackH + 8); g.stroke();
     g.fillStyle = '#ffcf6b';
     g.font = '16px Rajdhani, sans-serif';
-    g.fillText(`threshold ${(thr * 100).toFixed(0)}`, Math.min(thrPos + 6, c.width - 160), trackY - 14);
+    g.fillText(`threshold ${(thr * 100).toFixed(0)}`, Math.min(thrPos + 6, W - 160), trackY - 14);
 
     g.fillStyle = p.flagged_elevated ? '#ff7a7a' : '#6effa0';
     g.font = 'bold 22px Orbitron, sans-serif';
