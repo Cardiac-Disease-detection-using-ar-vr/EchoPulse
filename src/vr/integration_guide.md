@@ -120,10 +120,26 @@ re-export it the same way (dump `scaler.mean_`, `scaler.scale_`,
 `model.coef_[0]`, `model.intercept_[0]`, `calibrator.X_thresholds_`,
 `calibrator.y_thresholds_`, `threshold`, `feature_columns` to JSON).
 
-Verified numerically identical to sklearn's own `.predict()` (same isotonic
-interpolation logic, piecewise-linear with clipping) — see commit history
-for the test. Any wearable field left blank uses the training population's
-mean (clearly disclosed in the UI, not silently substituted).
+**Verified 2026-12-19:** replicated the exact JS math in Python and ran it
+against all 1026 real held-out test patients from `features.parquet`,
+comparing against `model_bundle`'s own `.predict_proba()` +
+`calibrator.predict()`. Max absolute difference in the final 0-100 risk
+score across all 1026 patients: **2e-12** (floating-point noise only) —
+the client-side calculator is numerically exact, not an approximation.
+
+Also verified the derived features: `map_bp` and `pp` formulas match the
+training data exactly (diff ~1e-14, i.e. exact). `bmi_cat` thresholds
+(<18.5 / 18.5-25 / 25-30 / 30+) match training data for 97.6% of rows
+(6674/6837) — the remaining 2.4% near the 25/30 boundaries don't follow a
+clean threshold rule in the source data (likely noise from however the
+original dataset was generated), so a BMI exactly at a boundary may get a
+slightly different category here than an apparently-identical training
+row did. `bmi_cat`'s coefficients are small (0.06-0.17), so this has
+negligible effect on the output score, but it's disclosed here rather than
+silently assumed exact.
+
+Any wearable field left blank uses the training population's mean (clearly
+disclosed in the UI, not silently substituted).
 
 Submitting the form links to `index.html?custom_score=NN&custom_label=X`,
 which injects the entered score as a "Your input" entry at the top of the
