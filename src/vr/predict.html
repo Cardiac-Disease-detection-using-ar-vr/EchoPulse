@@ -49,6 +49,29 @@
     text-decoration: none; font-weight: 700;
   }
   .small { font-size: 12px; opacity: 0.65; margin-top: 10px; line-height: 1.5; }
+  .critical {
+    font-size: 14px; color: #fff; background: #7a1313; border: 1px solid #ff5b5b;
+    border-radius: 8px; padding: 12px 14px; margin: 14px 0; font-weight: 700; line-height: 1.5;
+  }
+  .critical .flag-list { font-weight: 500; margin-top: 6px; font-size: 13px; }
+  .factors { margin-top: 14px; }
+  .factor-row {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0;
+  }
+  .factor-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .factor-bar { height: 100%; }
+  .factor-name { width: 170px; flex-shrink: 0; }
+  .factor-val { width: 54px; text-align: right; opacity: 0.7; font-size: 11px; }
+  button#printBtn {
+    background: linear-gradient(90deg,#123a16,#0c2a0f); border-color: #6ee893; color: #6ee893;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #reportArea, #reportArea * { visibility: visible; }
+    #reportArea { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    #printHeader { display: block !important; margin-bottom: 10px; }
+    button#printBtn, a.vrlink { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -68,19 +91,19 @@
       <legend>Clinical &amp; lifestyle (required)</legend>
       <div class="grid">
         <label>Age (years)<input type="number" id="age" value="45" min="1" max="120"></label>
-        <label>BMI<input type="number" id="bmi" value="25" step="0.1" min="10" max="60"></label>
-        <label>Systolic BP (mmHg)<input type="number" id="systolic_bp" value="120"></label>
-        <label>Diastolic BP (mmHg)<input type="number" id="diastolic_bp" value="80"></label>
-        <label>Cholesterol (mg/dL)<input type="number" id="cholesterol_mg_dl" value="190"></label>
-        <label>Resting heart rate (bpm)<input type="number" id="resting_heart_rate" value="72"></label>
+        <label>BMI<span class="hint">Normal: 18.5–24.9</span><input type="number" id="bmi" value="25" step="0.1" min="10" max="70"></label>
+        <label>Systolic BP (mmHg)<span class="hint">Normal: &lt;120 · High: ≥140</span><input type="number" id="systolic_bp" value="120" min="60" max="260"></label>
+        <label>Diastolic BP (mmHg)<span class="hint">Normal: &lt;80 · High: ≥90</span><input type="number" id="diastolic_bp" value="80" min="30" max="200"></label>
+        <label>Cholesterol (mg/dL)<span class="hint">Desirable: &lt;200 · High: ≥240</span><input type="number" id="cholesterol_mg_dl" value="190" min="50" max="600"></label>
+        <label>Resting heart rate (bpm)<span class="hint">Normal: 60–100</span><input type="number" id="resting_heart_rate" value="72" min="20" max="220"></label>
         <label>Smoking<select id="smoking_num"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
-        <label>Daily steps<input type="number" id="daily_steps" value="6000"></label>
+        <label>Daily steps<input type="number" id="daily_steps" value="6000" min="0" max="60000"></label>
         <label>Stress level (0-10)<input type="number" id="stress_level" value="5" min="0" max="10"></label>
-        <label>Physical activity (hrs/week)<input type="number" id="physical_activity_hours_per_week" value="3" step="0.5"></label>
-        <label>Sleep (hrs/night)<input type="number" id="sleep_hours" value="7" step="0.5"></label>
+        <label>Physical activity (hrs/week)<input type="number" id="physical_activity_hours_per_week" value="3" step="0.5" min="0" max="40"></label>
+        <label>Sleep (hrs/night)<span class="hint">Recommended: 7–9</span><input type="number" id="sleep_hours" value="7" step="0.5" min="0" max="16"></label>
         <label>Family history of heart disease<select id="fam_hist"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
         <label>Diet quality (0-10)<input type="number" id="diet_quality_score" value="5" min="0" max="10"></label>
-        <label>Alcohol (units/week)<input type="number" id="alcohol_units_per_week" value="2"></label>
+        <label>Alcohol (units/week)<input type="number" id="alcohol_units_per_week" value="2" min="0" max="100"></label>
       </div>
     </fieldset>
 
@@ -156,6 +179,51 @@ function band(score) {
   return ['Severe', '#d63b3b'];
 }
 
+// Rule-based clinical safety flags -- standard AHA/WHO thresholds, NOT from
+// the ML model (whose label-circularity issue is documented and unresolved).
+// These fire independent of the model score, because they're the one part
+// of this tool a doctor can trust regardless of the model's own limitations.
+function clinicalFlags(v) {
+  const flags = [];
+  if (v.systolic_bp >= 180 || v.diastolic_bp >= 120)
+    flags.push('Hypertensive crisis range (BP ' + v.systolic_bp + '/' + v.diastolic_bp + ') — seek immediate medical attention.');
+  else if (v.systolic_bp >= 140 || v.diastolic_bp >= 90)
+    flags.push('Stage 2 hypertension range (BP ' + v.systolic_bp + '/' + v.diastolic_bp + ') — clinical follow-up recommended.');
+  if (v.cholesterol_mg_dl >= 240)
+    flags.push('High cholesterol (≥240 mg/dL) by standard clinical cutoff.');
+  if (v.resting_heart_rate < 50)
+    flags.push('Resting heart rate below 50 bpm (bradycardia range) — confirm this isn\'t a measurement error, or discuss with a doctor if not an athlete.');
+  if (v.resting_heart_rate > 120)
+    flags.push('Resting heart rate above 120 bpm (tachycardia range) — clinical follow-up recommended.');
+  if (v.bmi >= 40)
+    flags.push('BMI ≥40 (Class III / severe obesity range).');
+  return flags;
+}
+
+const FRIENDLY_NAMES = {
+  age: 'Age', bmi: 'BMI', systolic_bp: 'Systolic BP', diastolic_bp: 'Diastolic BP',
+  cholesterol_mg_dl: 'Cholesterol', resting_heart_rate: 'Resting heart rate',
+  smoking_num: 'Smoking', daily_steps: 'Daily steps', stress_level: 'Stress level',
+  physical_activity_hours_per_week: 'Physical activity', sleep_hours: 'Sleep',
+  fam_hist: 'Family history', diet_quality_score: 'Diet quality',
+  alcohol_units_per_week: 'Alcohol use', map_bp: 'Mean arterial pressure', pp: 'Pulse pressure',
+  hr_mean: 'Mean heart rate (wearable)', hr_std: 'HR variability (wearable)',
+  hrv_sdnn: 'HRV SDNN (wearable)', hrv_rmssd: 'HRV RMSSD (wearable)', hrv_pnn50: 'HRV pNN50 (wearable)',
+  lf_hf: 'LF/HF ratio (wearable)', resp_rate: 'Respiration rate (wearable)', ecg_hr: 'ECG heart rate (wearable)',
+  ppg_mean: 'PPG mean (wearable)', ppg_std: 'PPG std dev (wearable)', ppg_range: 'PPG range (wearable)',
+  resp_std: 'Respiration std dev (wearable)',
+  'bmi_cat_1.0': 'BMI category (normal)', 'bmi_cat_2.0': 'BMI category (overweight)', 'bmi_cat_3.0': 'BMI category (obese)',
+};
+
+function fmtProb(p) {
+  // Fixed decimals hide real movement near 0 (e.g. 0.0000 vs 0.0000268 both
+  // show "0.000") -- use more precision for very small values instead of
+  // silently rounding them to an identical-looking number.
+  if (p === 0) return '0.000';
+  if (p < 0.001) return p.toExponential(2);
+  return p.toFixed(4);
+}
+
 document.getElementById('riskForm').addEventListener('submit', (e) => {
   e.preventDefault();
   if (!MODEL) return;
@@ -194,13 +262,16 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
   };
 
   let usedPopulationAvgFor = [];
+  const contributions = [];
   const x = MODEL.feature_columns.map((name, i) => {
     let v = raw[name];
     if (v === null || v === undefined || Number.isNaN(v)) {
       v = MODEL.scaler_mean[i];
       if (!name.startsWith('bmi_cat')) usedPopulationAvgFor.push(name);
     }
-    return (v - MODEL.scaler_mean[i]) / MODEL.scaler_scale[i];
+    const xs = (v - MODEL.scaler_mean[i]) / MODEL.scaler_scale[i];
+    contributions.push({ name, contrib: xs * MODEL.coef[i] });
+    return xs;
   });
 
   let z = MODEL.intercept;
@@ -211,15 +282,60 @@ document.getElementById('riskForm').addEventListener('submit', (e) => {
   const [label, colour] = band(riskScore);
   const predictedPositive = rawProb >= MODEL.threshold;
 
-  const params = new URLSearchParams({ score: riskScore, label });
+  const flags = clinicalFlags(raw);
+  const maxAbs = Math.max(...contributions.map(c => Math.abs(c.contrib)), 1e-9);
+  const topFactors = contributions
+    .filter(c => !c.name.startsWith('bmi_cat'))
+    .sort((a, b) => Math.abs(b.contrib) - Math.abs(a.contrib))
+    .slice(0, 6);
+
+  const factorsHtml = topFactors.map(c => {
+    const pct = Math.min(100, Math.abs(c.contrib) / maxAbs * 100);
+    const up = c.contrib > 0;
+    return `<div class="factor-row">
+      <div class="factor-name">${FRIENDLY_NAMES[c.name] || c.name}</div>
+      <div class="factor-bar-track"><div class="factor-bar" style="width:${pct}%;background:${up ? '#d63b3b' : '#2e9e4f'}"></div></div>
+      <div class="factor-val">${up ? '\u2191 raises' : '\u2193 lowers'}</div>
+    </div>`;
+  }).join('');
+
+  const timestamp = new Date().toLocaleString();
+
   document.getElementById('result').innerHTML = `
-    <div class="card" style="border-color:${colour}">
+    ${flags.length ? `<div class="critical">⚠ Clinical safety flags (rule-based, independent of the ML score below):
+        <div class="flag-list">${flags.map(f => '• ' + f).join('<br>')}</div></div>` : ''}
+    <div class="card" id="reportArea" style="border-color:${colour}">
+      <div id="printHeader" class="small" style="display:none">EchoPulse risk report — generated ${timestamp}. Research prototype, not a medical device.</div>
       <div class="score" style="color:${colour}">${riskScore}<span style="font-size:18px;opacity:0.6">/100</span></div>
       <div class="band" style="color:${colour}">${label} risk band</div>
-      <div class="small">Raw model probability: ${rawProb.toFixed(3)} · Calibrated: ${calibratedProb.toFixed(3)}
+      <div class="small">Raw model probability: ${fmtProb(rawProb)} · Calibrated: ${fmtProb(calibratedProb)}
         · Classifier decision threshold: ${MODEL.threshold.toFixed(2)} (${predictedPositive ? 'flags as elevated risk' : 'below flag threshold'})</div>
       ${usedPopulationAvgFor.length ? `<div class="small">Used population average (no wearable data given) for: ${usedPopulationAvgFor.join(', ')}</div>` : ''}
+
+      <div class="factors">
+        <div class="small" style="opacity:0.85;margin-bottom:6px">Biggest contributors to this score (this patient only, not a population average):</div>
+        ${factorsHtml}
+      </div>
+
+      <div class="small" style="margin-top:14px">
+        <strong>Entered values:</strong>
+        Age ${raw.age} · BMI ${raw.bmi} · BP ${raw.systolic_bp}/${raw.diastolic_bp} mmHg ·
+        Cholesterol ${raw.cholesterol_mg_dl} mg/dL · Resting HR ${raw.resting_heart_rate} bpm ·
+        Smoking: ${raw.smoking_num ? 'Yes' : 'No'} · Family history: ${raw.fam_hist ? 'Yes' : 'No'} ·
+        Daily steps ${raw.daily_steps} · Stress ${raw.stress_level}/10 · Sleep ${raw.sleep_hours}h ·
+        Diet quality ${raw.diet_quality_score}/10 · Alcohol ${raw.alcohol_units_per_week} units/wk
+      </div>
+
+      <div class="warn" style="margin:14px 0 0">
+        Label-circularity caveat still applies (see docs/STATUS.md) — this
+        score demonstrates a correctly leakage-audited pipeline, not a
+        clinically validated diagnosis. The clinical flags above are from
+        standard AHA/WHO thresholds, not from this model, and are the part
+        of this report most safe to act on.
+      </div>
+
       <a class="vrlink" href="index.html?custom_score=${riskScore}&custom_label=${encodeURIComponent(label)}">View this risk on the VR heart &rarr;</a>
+      <button type="button" id="printBtn" onclick="window.print()">Print / save report (PDF)</button>
     </div>`;
 });
 </script>
