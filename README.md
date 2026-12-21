@@ -6,10 +6,15 @@ can enter their own values and see the prediction visualized on a 3D heart.
 
 **Live demo:** https://cardiac-disease-detection-using-ar-vr.github.io/EchoPulse/
 
-> Originally scoped as three parallel tracks across three interns (Biosensor+Lipid,
-> Fusion, VR). Completed and audited end-to-end by one person
-> ([Tushar](https://github.com/tushar-2-5)) over a 2026 winter break, after the
-> original split proved impossible to execute in parallel. See
+> Originally scoped across 5 parallel internship tracks (ECG, Echo, Biosensor+Lipid,
+> Fusion, VR), each built in its own repository —
+> [`INTERN-2`](https://github.com/Cardiac-Disease-detection-using-ar-vr/INTERN-2) (Echo),
+> [`Intern4`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Intern4) (Fusion),
+> [`Cardio_Tushar`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Cardio_Tushar)
+> (Biosensor+Lipid) — and assembled here. Audited and completed end-to-end by
+> [Tushar](https://github.com/tushar-2-5) (Intern 3, Biosensor+Lipid) over a
+> 2026 winter break, after the original parallel split proved unworkable. See
+> [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for per-track ownership and
 > [`docs/STATUS.md`](docs/STATUS.md) for the full, dated audit trail of what was
 > found broken, what was fixed, and what remains an honest open limitation.
 
