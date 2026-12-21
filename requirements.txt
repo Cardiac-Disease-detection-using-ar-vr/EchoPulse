@@ -26,9 +26,7 @@ shap>=0.43
 captum>=0.7
 grad-cam>=1.4
 
-# 3D prototyping (Intern 5 only — install separately when needed)
-# open3d has no Python 3.13 wheel yet; use Python 3.11/3.12 environment for Intern 5
-# pip install open3d trimesh   ← run this in a separate Python 3.11 venv for Intern 5
+# 3D prototyping (vr_prototype/open3d_heart_viewer.py) — see open3d below
 trimesh>=4.0
 
 # VR data server (Intern 5)
@@ -56,4 +54,6 @@ pytest>=7.4
 # Fusion pipeline
 pyarrow
 reportlab
-open3d
+
+# 3D prototyping (vr_prototype/) — verified installable on Python 3.13
+open3d>=0.18

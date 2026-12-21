@@ -1,64 +1,254 @@
 # EchoPulse — Cardiac Risk Prediction + VR Visualization
 
-Multi-modal cardiac risk project (summer internship, continued over winter break).
-Pipeline: ECG+Echo (Base) + Biosensor+Lipid (Extended) → Fusion (Unified) → VR
-visualization. Originally split across three interns' repos; reorganized here
-into one repo so it can be finished by one person.
+Multi-modal cardiovascular risk scoring, fused with Dempster-Shafer evidence
+theory, delivered through a deployed WebXR scene where a clinician or patient
+can enter their own values and see the prediction visualized on a 3D heart.
 
-> **This README was accidentally emptied by a web-upload commit on 2026-12-13
-> and has been rebuilt from the project history. If anything below looks wrong,
-> fix it directly rather than re-uploading files through the GitHub website —
-> web uploads don't go through `.gitignore` and have twice dumped large raw
-> files into the repo root (see `results/biosensor_lipid/v6/`).**
+**Live demo:** https://cardiac-disease-detection-using-ar-vr.github.io/EchoPulse/
+
+> Originally scoped as three parallel tracks across three interns (Biosensor+Lipid,
+> Fusion, VR). Completed and audited end-to-end by one person
+> ([Tushar](https://github.com/tushar-2-5)) over a 2026 winter break, after the
+> original split proved impossible to execute in parallel. See
+> [`docs/STATUS.md`](docs/STATUS.md) for the full, dated audit trail of what was
+> found broken, what was fixed, and what remains an honest open limitation.
+
+---
+
+## Table of contents
+
+1. [What this is](#what-this-is)
+2. [Architecture](#architecture)
+3. [Results](#results)
+4. [Quick start](#quick-start)
+5. [Project structure](#project-structure)
+6. [Module status](#module-status)
+7. [Known limitations — read before citing any number from this repo](#known-limitations--read-before-citing-any-number-from-this-repo)
+8. [Testing & verification](#testing--verification)
+9. [Deployment](#deployment)
+10. [Roadmap](#roadmap)
+11. [Documentation index](#documentation-index)
+12. [Contributors](#contributors)
+13. [License](#license)
+
+---
+
+## What this is
+
+EchoPulse combines two data modalities to estimate cardiovascular risk, then
+renders the result as an interactive 3D heart in the browser (desktop or a
+VR headset, no native app required — it's a WebXR page):
+
+- **Wearable biosensor signals** (PPG/ECG from PhysioNet's BIDMC dataset) +
+  **clinical/lipid features** (age, blood pressure, cholesterol, lifestyle) →
+  a calibrated per-patient risk score (`α₁`), combined with a cross-validated
+  model-quality score (`α₂`) via **Dempster-Shafer evidence fusion** into
+  `common_alpha`.
+- **Echo (ejection-fraction) + ECG** → a separate "Base" risk estimate
+  (architecture only — no training data/code for this track currently exists
+  in the project; see [Module status](#module-status)).
+- **Fusion** → a cross-attention transformer + XGBoost meta-learner that
+  stacks Base and Extended scores into one `unified_score`.
+- **VR** → an A-Frame/WebXR scene that visualizes any of the above for a
+  patient, with a risk gauge, a donut/bar chart, per-patient explainability
+  factors, clinical advice, safety flags, and a heart model whose size, color
+  and surface pathology (fat nodules, arterial narrowing, tissue mottling)
+  scale with the predicted risk — plus a standalone calculator
+  (`src/vr/predict.html`) so a new user can enter their own values.
+
+## Architecture
+
+```
+┌─────────────────────┐     ┌──────────────────────┐
+│  BIDMC PhysioNet     │     │  Clinical risk CSV    │
+│  (PPG/ECG, 53 subj.) │     │  (~2,000→6,837 rows)  │
+└──────────┬───────────┘     └───────────┬───────────┘
+           │  signal processing          │  feature engineering
+           │  (HRV/PTT, 18 feats)        │  (31 Z-std features)
+           └───────────┬──────────────────┘
+                        ▼
+        Biosensor + Lipid module (src/biosensor_lipid/)
+        constrained Elastic-Net LR + isotonic calibration
+        α₁ (per-patient risk)  +  α₂ (CV model-quality scalar)
+                        │
+                        ▼
+          Dempster-Shafer fusion → common_alpha
+                        │
+     ┌──────────────────┼───────────────────┐
+     ▼                  ▼                   ▼
+  Echo/ECG "Base"   Fusion (src/fusion/)   VR scene (src/vr/)
+  (architecture      cross-attention        risk gauge, donut,
+  only — no real     transformer + XGBoost  explainability panel,
+  training data)     meta-learner stacker   heart pathology cues
+                        │
+                        ▼
+              results/fusion/unified_scores/*.json
+```
+
+## Results
+
+| Metric (Biosensor + Lipid, official reported model) | Value |
+|---|---|
+| Test AUC | **0.986** |
+| Balanced accuracy | 94.2% |
+| F1 | 85.7% |
+| Brier score | 0.022 |
+| Split | subject-grouped, 0 subject overlap train/val/test (asserted in code) |
+
+Full numbers: [`results/biosensor_lipid/validated/metrics.json`](results/biosensor_lipid/validated/metrics.json).
+Model/calculator numerically verified identical to the browser-side
+reimplementation (max diff 2×10⁻¹² across all 1,026 real test patients) —
+see [`src/vr/integration_guide.md`](src/vr/integration_guide.md).
+
+**Read this before quoting the AUC above:** this is leakage-audited pipeline
+performance, not confirmed clinical validity. See
+[Known limitations](#known-limitations--read-before-citing-any-number-from-this-repo).
+
+## Quick start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt --break-system-packages   # or inside a venv
+
+# 2. Run the official biosensor+lipid baseline (reproduces the headline AUC)
+python scripts/train_validated_baseline.py
+
+# 3. Run the fusion pipeline (combines Base + Extended scores)
+python scripts/run_fusion.py
+
+# 4. Run leakage audits
+python scripts/check_leakage.py <dataset.parquet>            # per-feature AUC leak scan
+python scripts/audit_subject_leakage.py <features.parquet>   # subject-level leak audit
+
+# 5. Serve the VR scene locally
+cd src/vr && python -m http.server 8000
+# open http://localhost:8000/index.html  (or /predict.html for the calculator)
+
+# 6. Open3D standalone prototype (no browser/WebXR needed)
+python vr_prototype/open3d_heart_viewer.py 75                 # interactive window
+python vr_prototype/open3d_heart_viewer.py 75 --save out.png  # headless render
+```
+
+The VR scene is also deployed with no setup required — see the live demo
+link at the top of this README.
+
+## Project structure
+
+```
+echopulse/
+├── src/
+│   ├── biosensor_lipid/     # feature engineering + model code for the Extended module
+│   ├── ecg/                 # ECG track (architecture scaffolding; no training data/code yet)
+│   ├── fusion/              # Dempster-Shafer + transformer/XGBoost fusion pipeline
+│   └── vr/                  # WebXR scene, calculator, deployment workflow
+│       ├── index.html           # main A-Frame/WebXR VR scene
+│       ├── predict.html         # client-side risk calculator (user-entered values)
+│       ├── risk_model.json      # exported model weights for in-browser inference
+│       ├── patients.json        # 30 held-out demo patients, real scores + explanations
+│       ├── models/heart.glb     # 3D heart mesh
+│       ├── env/clinical_360.jpg # 360° clinical environment background
+│       ├── demo/demo_video.mp4  # recorded walkthrough
+│       └── integration_guide.md
+├── vr_prototype/             # Open3D standalone prototype (Task 5.1 deliverable)
+├── scripts/                  # training, fusion, leakage-audit, data-prep entry points
+├── results/                  # metrics, reports, calibration plots, unified scores
+│   ├── biosensor_lipid/          # baseline/v6/v7/validated/leakage_audit
+│   └── fusion/                   # unified_scores/*.json, models, calibration plots
+├── data/                      # base_scores (Echo), extended (clinical) staging data
+├── outputs/                   # pipeline run artifacts (models, plots, reports)
+├── schemas/                   # JSON schema definitions + examples for each deliverable
+├── notebooks/                 # original exploratory notebooks (echo encoder, etc.)
+├── tests/                     # automated tests
+├── docs/                      # dated audit notes (STATUS.md is the source of truth)
+└── .github/workflows/         # CI: auto-deploy src/vr/ to GitHub Pages on push
+```
 
 ## Module status
 
 | Module | Status | Where |
 |---|---|---|
-| ECG | Not started — training code was never present in any of the 3 original repos | — |
-| Echo | Encoder notebooks ported, one notebook (06) missing, a double-softmax bug fixed | `notebooks/echo/`, `src/echo` (missing) |
-| Biosensor + Lipid | v7 results in, leakage-free baseline done, but see "Known issues" — label/data validity is the real blocker | `src/biosensor_lipid/`, `results/biosensor_lipid/` |
-| Fusion | Code ported and re-verified to reproduce prior numbers, but depends on the biosensor module's output, so inherits its issues | `src/fusion/`, `scripts/run_fusion.py` |
-| VR | Basic A-Frame/WebXR scene working: patient dropdown, score panel, hover labels, 3D heart model (uploaded `.glb`, risk shown as a colour ring). No charts, no deployment, no demo video yet | `src/vr/` |
+| **Biosensor + Lipid** | Done. Leakage-audited baseline is the official reported result. Client-side calculator verified numerically identical to the trained model. | `src/biosensor_lipid/`, `results/biosensor_lipid/validated/`, `src/vr/predict.html` |
+| **Fusion** | Spec-complete (Tasks 4.1–4.6 + 5.3 deliverables all present and verified against real data). Honestly capped: Base and Extended come from disjoint patient populations, so fusion is architecture-complete but not a validated multimodal result. | `src/fusion/`, `results/fusion/` |
+| **Echo (ejection fraction)** | Base-model double-softmax bug found and fixed (EF-threshold agreement 76.3%→81.2%, ECE 0.264→0.037). No training code for a from-scratch Echo encoder exists in this repo — scores are pre-computed from an external source. | `data/base_scores/`, `docs/echo.md` |
+| **ECG** | Not started — no training code was ever present in any of the three original repos. | — |
+| **VR** | Deployed and working: patient menu (desktop dropdown + in-headset 3D button menu), risk gauge/donut/bar-chart panels, Clinical vs. Explainability (real per-patient SHAP-style factors) view toggle, risk-scaled heart pathology (size, color, nodules, arterial-narrowing rings, tissue mottling), 360° clinical background, client-side calculator, Open3D standalone prototype, recorded demo video, integration guide. Open: real-headset + cross-browser (Firefox) hardware testing, interaction recording/export. | `src/vr/`, `vr_prototype/` |
 
-## Setup
+## Known limitations — read before citing any number from this repo
 
-```bash
-pip install -r requirements.txt --break-system-packages   # or a venv
-python scripts/run_fusion.py                               # fusion pipeline
-python scripts/check_leakage.py <dataset.parquet>           # per-feature AUC leak scan
-python scripts/audit_subject_leakage.py <features.parquet>  # subject-level leak audit
-cd src/vr && python -m http.server 8000                     # VR demo at localhost:8000
-```
+1. **Label circularity in the clinical dataset (confirmed, not fixable from
+   this data).** Single ordinary features (systolic BP alone, cholesterol
+   alone) separate the `cardio` label almost perfectly on their own —
+   unrealistic for a genuinely diagnosed outcome. Confirmed by retraining on
+   lifestyle-only features, on a correct leakage-free split: still AUC 0.831.
+   This means the label itself looks formula-derived, not an independent
+   clinical diagnosis. **Report results as "leakage-audited pipeline
+   performance," not validated clinical accuracy**, until an independently
+   diagnosed label is available. Full writeup:
+   [`results/biosensor_lipid/leakage_audit/REPORT.md`](results/biosensor_lipid/leakage_audit/REPORT.md).
+2. **Fusion uses disjoint populations.** Echo/Base (1,288 patients) and
+   Biosensor+Lipid/Extended (1,026 patients) are different, unrelated
+   people with no shared ground truth. Fusion here demonstrates the
+   architecture; no real fusion strategy beats AUROC 0.64 on this data,
+   versus 0.986 for the standalone Biosensor+Lipid baseline. Report the
+   standalone baseline as the project's validated result.
+3. **One coefficient has a clinically backwards sign** (`daily_steps`: more
+   steps → model predicts higher risk) — a symptom of limitation 1, not a
+   separate bug. Disclosed inline wherever it drives a result.
+4. **`heart.glb`** is a single undifferentiated mesh with no confirmed
+   license — hover regions in VR are approximate zones, not real anatomy.
+5. **Research prototype, not a clinical tool.** Nothing in this repository
+   has been validated for, or should be used for, real clinical
+   decision-making.
 
-## Known issues
+## Testing & verification
 
-1. `heart_disease_risk_score` in the original `fusion_dataset.csv` gives AUC ≈ 1.0
-   on its own — a direct leak. Already dropped everywhere it's used for modeling.
-2. Earlier "v6" result files disagreed with each other (`common_alpha` AUC 0.56 in
-   one file vs 0.987 in another for what should be the same model). Superseded by
-   v7, which is internally consistent (`alpha1` and `common_alpha` both ≈ 0.98).
-3. Echo and biosensor data come from different, unrelated patient pools — fusion
-   between them is a simulated pairing, not true multimodal validation.
-4. **Wearable-sensor leakage across train/val/test — confirmed and fixed.** Only
-   53 real BIDMC subjects exist in the biosensor data; they were tiled onto all
-   6837 clinical rows (53 groups of 129 rows each). The published v6 split let
-   95% of those groups span train/val/test, inflating the reported AUC.
-   `scripts/audit_subject_leakage.py` fixes this with a subject-grouped split.
-5. **Label circularity — confirmed, not fixable from the current data.** Even
-   with issue 4 fixed and `heart_disease_risk_score` dropped, ordinary single
-   features still separate the `cardio` target almost perfectly (systolic BP
-   alone: AUC 0.96, cholesterol alone: 0.92, etc.) — real BP/cholesterol do not
-   predict diagnosed CVD this well on their own. The label looks like a
-   near-deterministic formula over these same features, not an independent
-   clinical outcome. Full writeup: `results/biosensor_lipid/leakage_audit/REPORT.md`.
-   **Do not report AUC/accuracy numbers from this project as real clinical
-   performance without this caveat.**
-6. The VR heart model (`src/vr/models/heart.glb`) was supplied without a known
-   license/source and is a single undifferentiated mesh (no per-chamber nodes),
-   so hover "regions" are approximate invisible zones, not real anatomy lookup.
+- **Numerical cross-verification**, not just unit tests: the browser-side
+  JS risk calculator is diffed against the trained sklearn model's own
+  output across all 1,026 real test patients (max diff 2×10⁻¹²).
+- **Headless-browser testing** (Playwright + Chromium, software-rendered
+  WebGL) used to screenshot and pixel-inspect every VR change, including raw
+  canvas pixel dumps — not just "it loads" checks.
+- **Subject-grouped splitting** asserted in code (`GroupShuffleSplit`,
+  0 subject overlap between train/val/test) rather than trusted by
+  convention.
+- Every bug fix in this repo was root-caused to an actual mechanism before
+  being patched — see `docs/STATUS.md` for the specific before/after
+  numbers behind each fix.
+
+## Deployment
+
+The VR scene auto-deploys to GitHub Pages on every push to `main` that
+touches `src/vr/**` (see
+[`.github/workflows/deploy-vr.yml`](.github/workflows/deploy-vr.yml)) — no
+backend, no build step; it's a static WebXR page with client-side inference.
+
+## Roadmap
+
+- [ ] Real-headset (Quest/Vive) and cross-browser (Firefox) testing
+- [ ] Interaction recording/export inside the VR scene
+- [ ] Echo/ECG training code, if paired multimodal data becomes available
+- [ ] An independently diagnosed clinical label, to resolve the label-circularity caveat
+
+## Documentation index
+
+| Doc | What it covers |
+|---|---|
+| [`docs/STATUS.md`](docs/STATUS.md) | Dated, task-by-task audit against the original spec — the source of truth for "is X actually done" |
+| [`docs/biosensor_lipid.md`](docs/biosensor_lipid.md), [`docs/fusion_notes.md`](docs/fusion_notes.md), [`docs/echo.md`](docs/echo.md) | Per-module technical notes |
+| [`results/biosensor_lipid/leakage_audit/REPORT.md`](results/biosensor_lipid/leakage_audit/REPORT.md) | Full leakage/circularity investigation and evidence |
+| [`results/fusion/README_UNIFIED.md`](results/fusion/README_UNIFIED.md) | Fusion pipeline results and the disjoint-population caveat |
+| [`src/vr/README.md`](src/vr/README.md), [`src/vr/integration_guide.md`](src/vr/integration_guide.md) | VR scene usage, deployment, and calculator integration |
+| [`vr_prototype/README.md`](vr_prototype/README.md) | Open3D standalone prototype |
+| [`project_postmortem.md`](project_postmortem.md) | Original summer-2026 build: signal processing, scoring formulas, validation suite |
 
 ## Contributors
 
-Biosensor + Lipid: Tushar. ECG, Echo, Fusion, VR: originally split across other
-interns' repos, now being finished by Tushar over winter break.
+See [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for per-module ownership — who
+originally owned each track, and what was fixed, completed, or verified
+during the winter-2026 solo audit.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). The supplied `heart.glb` 3D model's own
+license/source is unconfirmed (see Known limitations); treat it separately
+from the code's MIT license until that's resolved.
