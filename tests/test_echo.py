@@ -8,7 +8,7 @@ import pytest
 # src/echo has no dataset.py or model.py yet; these tests run once it does.
 pytest.importorskip("src.echo.model")
 import torch
-from src.echo.dataset import ef_to_severity, read_ed_es
+from src.echo.dataset import ef_to_severity
 from src.echo.model import EchoEncoder, EchoBranch, CardiacBaseModel
 
 

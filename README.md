@@ -133,7 +133,14 @@ cd src/vr && python -m http.server 8000
 # 6. Open3D standalone prototype (no browser/WebXR needed)
 python vr_prototype/open3d_heart_viewer.py 75                 # interactive window
 python vr_prototype/open3d_heart_viewer.py 75 --save out.png  # headless render
+
+# 7. Lint + tests (same as CI)
+pytest tests/ -v
+ruff check src/biosensor_lipid src/fusion src/ecg scripts tests
 ```
+
+Or via `make`: `make install`, `make baseline`, `make fusion`, `make vr-serve`,
+`make open3d`, `make test`, `make lint`.
 
 The VR scene is also deployed with no setup required — see the live demo
 link at the top of this README.
@@ -220,6 +227,13 @@ echopulse/
 - Every bug fix in this repo was root-caused to an actual mechanism before
   being patched — see `docs/STATUS.md` for the specific before/after
   numbers behind each fix.
+- **CI** (`.github/workflows/ci.yml`) runs `ruff check` + `pytest` on every
+  push/PR. Locally: `make lint` / `make test`, or `pytest tests/ -v`.
+- Regression tests pin two real, previously-shipped bugs so they can't
+  silently reappear: a truncated calibration-lookup-table export
+  (`tests/test_fusion_calibration.py`) and schema drift in fusion's
+  official output (`tests/test_schemas.py`, validates
+  `schemas/examples/*.json` against `schemas/unified_score.schema.json`).
 
 ## Deployment
 
@@ -245,6 +259,8 @@ backend, no build step; it's a static WebXR page with client-side inference.
 | [`results/fusion/README_UNIFIED.md`](results/fusion/README_UNIFIED.md) | Fusion pipeline results and the disjoint-population caveat |
 | [`src/vr/README.md`](src/vr/README.md), [`src/vr/integration_guide.md`](src/vr/integration_guide.md) | VR scene usage, deployment, and calculator integration |
 | [`vr_prototype/README.md`](vr_prototype/README.md) | Open3D standalone prototype |
+| [`schemas/README.md`](schemas/README.md) | JSON Schema definitions for structured outputs (Base score, Unified fusion score) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Dated, human-readable summary of substantive changes |
 | [`project_postmortem.md`](project_postmortem.md) | Original summer-2026 build: signal processing, scoring formulas, validation suite |
 
 ## Contributors

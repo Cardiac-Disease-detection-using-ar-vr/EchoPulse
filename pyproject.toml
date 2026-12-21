@@ -1,0 +1,32 @@
+[project]
+name = "echopulse"
+version = "1.0.0"
+description = "Cardiac risk prediction (biosensor + clinical fusion) with a WebXR visualization layer"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Tushar" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["data", "outputs", "results", "notebooks", "src/vr"]
+
+[tool.ruff.lint]
+# Keep this pragmatic for a research pipeline: real errors (E/F), not style
+# nitpicks across 65+ ported notebooks-turned-scripts.
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Kept verbatim from the original Cardio_Tushar repo for provenance (it's the
+# independent 45-test validation suite referenced in project_postmortem.md);
+# its notebook-style inline imports are intentional, not an oversight.
+"src/biosensor_lipid/complete_validation.py" = ["E402"]
+"src/biosensor_lipid/complete_validation_v6.py" = ["E402"]

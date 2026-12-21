@@ -262,8 +262,8 @@ print(f"    Raw sigmoid range: [{alpha1_raw.min():.6f}, {alpha1_raw.max():.6f}]"
 stored_alpha1 = np.array([p['alpha1'] for p in J['patient_scores']])
 raw_corr = np.corrcoef(alpha1_raw, stored_alpha1)[0, 1]
 print(f"    Correlation (raw_sigmoid vs stored_alpha1): {raw_corr:.6f}")
-print(f"    Note: Stored alpha1 includes isotonic calibration, so exact match")
-print(f"    is not expected - but monotone relationship IS required.")
+print("    Note: Stored alpha1 includes isotonic calibration, so exact match")
+print("    is not expected - but monotone relationship IS required.")
 
 # Verify monotone relationship (rank correlation should be strong)
 spearman_rho, _ = stats.spearmanr(alpha1_raw, stored_alpha1)
@@ -358,7 +358,7 @@ alpha2_recomputed = core * (S_cv ** eta) * (max(EPS, Phi) ** lam)
 stored_alpha2 = a2['scalar_value']
 diff = abs(alpha2_recomputed - stored_alpha2)
 
-print(f"    Components:")
+print("    Components:")
 print(f"      MCC_n     = {MCC_n:.6f}")
 print(f"      GMean     = {GMean:.6f}")
 print(f"      BSS       = {BSS:.6f}")
@@ -900,7 +900,7 @@ results['H2_label_dist'] = n_pos == J['source_data']['n_positive'] and n_neg == 
 print(f"    Label distribution: {'PASS [OK]' if results['H2_label_dist'] else 'FAIL [FAIL]'}")
 
 # H3: Score ranges
-print(f"\n  [H3] Score ranges...")
+print("\n  [H3] Score ranges...")
 a1_min = min(p['alpha1'] for p in J['patient_scores'])
 a1_max = max(p['alpha1'] for p in J['patient_scores'])
 ca_min = min(p['common_alpha'] for p in J['patient_scores'])
@@ -911,7 +911,7 @@ results['H3_score_range'] = 0 <= a1_min and a1_max <= 1 and 0 <= ca_min and ca_m
 print(f"    Scores in [0,1]: {'PASS [OK]' if results['H3_score_range'] else 'FAIL [FAIL]'}")
 
 # H4: No NaN/Inf
-print(f"\n  [H4] NaN/Inf check...")
+print("\n  [H4] NaN/Inf check...")
 nan_count = 0
 for p in J['patient_scores']:
     for key in ['alpha1', 'alpha2', 'common_alpha', 'u1_combined', 'u2', 'K_conflict']:
@@ -924,7 +924,7 @@ results['H4_no_nan'] = nan_count == 0
 print(f"    No NaN/Inf: {'PASS [OK]' if results['H4_no_nan'] else 'FAIL [FAIL]'}")
 
 # H5: Formula documentation completeness
-print(f"\n  [H5] Formula documentation completeness...")
+print("\n  [H5] Formula documentation completeness...")
 required_sections = ['alpha1', 'alpha2', 'common_alpha']
 formula_complete = all(s in J['formulas'] for s in required_sections)
 a1_steps = ['step1_standardization', 'step2_derived_features', 'step3_augmentation',
@@ -959,7 +959,7 @@ print(f"  Failed:      {total - passed}")
 print(f"  Pass rate:   {100*passed/total:.1f}%")
 
 if failed_tests:
-    print(f"\n  FAILED TESTS:")
+    print("\n  FAILED TESTS:")
     for t in failed_tests:
         print(f"    [FAIL] {t}")
 else:

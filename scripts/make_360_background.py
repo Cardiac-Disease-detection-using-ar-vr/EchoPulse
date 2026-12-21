@@ -15,7 +15,6 @@ placeholders -- not a real hospital photo.
 Usage:
     python scripts/make_360_background.py [out_path] [width]
 """
-import math
 import random
 import sys
 

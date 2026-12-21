@@ -17,7 +17,6 @@ Run:  python run_fusion.py
 """
 
 import sys
-import json
 import pickle
 import warnings
 from pathlib import Path
@@ -90,12 +89,13 @@ def main():
 
     ext_probs      = tushar["ext_probs"]          # FIXED 3-class probs
     ext_emb        = tushar["ext_emb"]             # (1026, 512)
-    ext_risk_score = tushar["ext_risk_score"]
     ext_ef         = tushar["ext_ef"]
     common_alpha   = tushar["common_alpha"]
     true_bin       = tushar["true_labels_bin"]
     patient_ids    = tushar["patient_ids"]
-    tushar_cal     = tushar["tushar_calibrator"]
+    # ext_risk_score / tushar_calibrator loaded above but not needed past this
+    # point in the pipeline; left out of the unpack rather than assigned and
+    # discarded (ruff F841).
 
     sim_base_probs = build_simulated_base_probs(ext_ef, common_alpha)   # (1026, 3)
 
@@ -291,13 +291,9 @@ def main():
     stack_result = train_xgboost_stacker_cv(X_meta, true_bin, n_splits=5, seed=SEED)
     xgb_model = stack_result["final_model"]
 
-    xgb_metrics = {
-        "balanced_acc": stack_result["oof_balanced_acc"],
-        "macro_f1": stack_result["oof_macro_f1"],
-        "auroc": stack_result["oof_auroc"],
-        "ece": round(float(np.nan), 4),   # computed below after 3-class conversion
-        "mce": round(float(np.nan), 4),
-    }
+    # (balanced_acc/macro_f1/auroc from stack_result are superseded below by
+    # full_xgb_metrics, which recomputes ECE/MCE after the 3-class conversion
+    # -- no separate xgb_metrics dict needed.)
 
     # Convert OOF binary probs to 3-class for ECE/MCE
     xgb_3class_oof = meta_probs_to_3class(stack_result["oof_probs"], ext_probs)
@@ -386,8 +382,8 @@ def main():
     if accuracy_drop > 0.03:
         print(f"  WARNING: Calibration dropped balanced accuracy by "
               f"{accuracy_drop:.4f} (> 3pp threshold).")
-        print(f"  Exporting calibrated PROBABILITIES (for confidence/ECE) but "
-              f"keeping uncalibrated CLASS predictions to avoid accuracy regression.")
+        print("  Exporting calibrated PROBABILITIES (for confidence/ECE) but "
+              "keeping uncalibrated CLASS predictions to avoid accuracy regression.")
         calibration_degraded_accuracy = True
     else:
         calibration_degraded_accuracy = False
@@ -434,7 +430,7 @@ def main():
     validate_schema(sample_path)
 
     final_pred_dist = Counter(calibrated_probs_all.argmax(axis=1).tolist())
-    print(f"\nFinal unified prediction distribution:")
+    print("\nFinal unified prediction distribution:")
     for c in range(3):
         print(f"  {SEVERITY_LABELS[c]:8s}: {final_pred_dist.get(c, 0)}")
     print(f"  Total: {len(patient_ids)}")

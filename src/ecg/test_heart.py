@@ -15,7 +15,7 @@ else:
         record = wfdb.rdrecord(record_path)
         ann = wfdb.rdann(record_path, 'atr')
         
-        print(f"Successfully loaded Record 100!")
+        print("Successfully loaded Record 100!")
         print(f"Frequency: {record.fs} Hz")
         print(f"Leads: {record.sig_name}")
 

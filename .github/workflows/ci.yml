@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install ruff pytest jsonschema
+          pip install -r requirements.txt || true
+
+      - name: Lint (ruff)
+        run: ruff check src/biosensor_lipid src/fusion src/ecg scripts tests
+
+      - name: Test (pytest)
+        run: pytest tests/ -v

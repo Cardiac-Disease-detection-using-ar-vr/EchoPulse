@@ -27,7 +27,6 @@ import pickle
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from collections import Counter
 
 
 def pat_num(pid: str) -> int:
@@ -50,9 +49,12 @@ def load_vasanth_data(base_scores_dir: Path) -> dict:
     patient_ids = [r["patient_id"] for r in records]
 
     def ef_to_class(ef):
-        if ef >= 50: return 0
-        elif ef >= 40: return 1
-        else: return 2
+        if ef >= 50:
+            return 0
+        elif ef >= 40:
+            return 1
+        else:
+            return 2
 
     base_true = np.array([ef_to_class(e) for e in gt_ef], dtype=np.int64)
 

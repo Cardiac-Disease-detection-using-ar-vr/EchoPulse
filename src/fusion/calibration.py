@@ -38,8 +38,13 @@ def get_calibration_params(calibrators: list) -> dict:
     for i, cal in enumerate(calibrators):
         params[labels[i]] = {
             "method": "isotonic_regression",
-            "x_thresholds": [round(float(x), 4) for x in cal.X_thresholds_[:5]] + ["..."],
-            "y_thresholds": [round(float(y), 4) for y in cal.y_thresholds_[:5]] + ["..."],
+            # Full lookup tables (not truncated) -- these have to be complete for
+            # anyone to actually reproduce calibrated_probabilities from
+            # final_predictions client-side, the same way src/vr/predict.html
+            # does for the biosensor+lipid model. A truncated "first 5 + ..."
+            # summary was previously stored here by mistake; fixed 2026-12-21.
+            "x_thresholds": [round(float(x), 6) for x in cal.X_thresholds_],
+            "y_thresholds": [round(float(y), 6) for y in cal.y_thresholds_],
             "n_thresholds": int(len(cal.X_thresholds_)),
         }
     return params

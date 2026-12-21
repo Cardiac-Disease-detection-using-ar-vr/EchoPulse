@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unified Fusion Score",
+  "description": "Schema for results/fusion/unified_scores/*.json — the Fusion module's (Task 4.6) official per-patient output. Derived from the real generated files, not hand-written speculatively.",
+  "type": "object",
+  "required": [
+    "patient_id",
+    "timestamp",
+    "final_predictions",
+    "calibrated_probabilities",
+    "fused_risk_score",
+    "meta_learner_weights",
+    "calibration_params",
+    "model_ensemble_version"
+  ],
+  "properties": {
+    "patient_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "final_predictions": {
+      "type": "object",
+      "description": "Raw (pre-calibration) class probabilities from the fusion stacker.",
+      "required": ["normal", "mild", "severe"],
+      "properties": {
+        "normal": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mild": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severe": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "calibrated_probabilities": {
+      "type": "object",
+      "description": "Isotonic-calibrated class probabilities (see calibration_params).",
+      "required": ["normal", "mild", "severe"],
+      "properties": {
+        "normal": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mild": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severe": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "fused_risk_score": {
+      "type": "number",
+      "description": "0-100 scaled overall risk score."
+    },
+    "meta_learner_weights": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "calibration_params": {
+      "type": "object",
+      "description": "Per-class isotonic regression lookup tables (method, x/y threshold arrays, n_thresholds) used to produce calibrated_probabilities from final_predictions.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["method", "x_thresholds", "y_thresholds", "n_thresholds"],
+        "properties": {
+          "method": { "type": "string" },
+          "x_thresholds": { "type": "array", "items": { "type": "number" } },
+          "y_thresholds": { "type": "array", "items": { "type": "number" } },
+          "n_thresholds": { "type": "integer" }
+        }
+      }
+    },
+    "model_ensemble_version": { "type": "string" }
+  }
+}
