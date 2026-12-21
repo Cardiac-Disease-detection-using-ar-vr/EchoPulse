@@ -1,4 +1,19 @@
-# Deliverables against INTERN_TASKS (last updated 2026-12-20)
+# Deliverables against INTERN_TASKS (last updated 2026-12-21)
+
+## ECG (Intern 1 — Swastika Ghosh), found 2026-12-21
+
+Source repo: https://github.com/swastikaghosh19/Echopulse — ported into
+`src/ecg/` in full. Real, but early-stage (Task 1.1–1.2 level): loads one
+MIT-BIH record (#100) via `wfdb`, and progressively builds up a cleaning
+chain across 5 scripts — raw-signal sanity plot → bandpass filter (order 4,
+0.5–40 Hz) → resample 360→500 Hz → + 60 Hz notch filter → + baseline-wander
+removal (median filter) + Z-score normalization (the most complete script,
+`preprocess_100.py`).
+
+**Honestly missing:** R-peak/QRS detection, processing across the full
+MIT-BIH set (only record #100 is present), any HRV/morphology feature
+extraction, and any trained classifier. No one on this project has produced
+ECG training code beyond this signal-cleaning stage.
 
 ## Biosensor + lipid
 

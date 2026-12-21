@@ -10,16 +10,16 @@ every claim below.
 
 | Track | Owner | Original repo | Module here | Final status |
 |---|---|---|---|---|
-| Intern 1 — ECG | — | *(no public repo — track never started)* | `src/ecg/` | Not started by anyone — no training code was ever produced. Documented honestly rather than left silent. |
+| Intern 1 — ECG | **Swastika Ghosh** | [`Echopulse`](https://github.com/swastikaghosh19/Echopulse) | `src/ecg/` | Real but early-stage: signal-cleaning scripts (resample, bandpass + notch filter, baseline-wander removal, Z-score normalization) on one MIT-BIH record. No peak detection, multi-record pipeline, feature extraction, or trained model exists for this track from anyone. Ported in and documented as-is — see `src/ecg/README.md`. |
 | Intern 2 — Echo (ejection fraction) | — | [`INTERN-2`](https://github.com/Cardiac-Disease-detection-using-ar-vr/INTERN-2) | `data/base_scores/`, `notebooks/echo/`, `docs/echo.md` | Real encoder work (EfficientNet-B3 EF regression, notebooks ported in full). A double-softmax bug in the stored output scores was found and fixed by Tushar (winter 2026) — see `docs/STATUS.md`. |
 | **Intern 3 — Biosensor + Lipid (Extended)** | **Tushar** | [`Cardio_Tushar`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Cardio_Tushar) | `src/biosensor_lipid/`, `results/biosensor_lipid/` | Built solo, summer 2026: signal processing, feature engineering, the TCN+FT-Transformer hybrid model, the α₁/α₂ Dempster-Shafer scoring formulas, isotonic calibration, a 45-test validation suite (see `project_postmortem.md`). Re-audited solo, winter 2026: found and fixed subject-level wearable-sensor leakage; investigated and confirmed (not swept under the rug) that the clinical label itself is likely circular/synthetic; promoted the leakage-audited baseline to the official reported result. |
 | **Intern 4 — Fusion** | **Aditi Panda** | [`Intern4`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Intern4) | `src/fusion/`, `results/fusion/` | Original pipeline had a schema-mismatch bug that meant it never ran on real data. Audited, fixed, and completed against the full `INTERN_TASKS.pdf` spec by Tushar (winter 2026) — all Task 4.1–4.6 + 5.3 deliverables present and verified; the disjoint-population limitation is disclosed, not hidden. |
 | **Intern 5 — VR / WebXR** | **Prasanna Satla** | *(source repo not separately published — ported in from the working tree)* | `src/vr/`, `vr_prototype/` | Original A-Frame scene existed but covered a fraction of Task 5.1–5.5. Built out, bug-fixed, and deployed to production by Tushar (winter 2026): Open3D prototype, 360° background, in-headset menu, Explainability/SHAP view, demo video, integration guide, client-side risk calculator, GitHub Pages deployment. |
 
-All three published upstream repositories (`INTERN-2`, `Intern4`,
-`Cardio_Tushar`) are mirrored into this monorepo in full — their source
-code, notebooks, trained model files, and generated reports are all present
-here (see the module paths above and `docs/STATUS.md` for an exact
+All four published upstream repositories (`Echopulse` for ECG, `INTERN-2`,
+`Intern4`, `Cardio_Tushar`) are mirrored into this monorepo in full — their
+source code, notebooks, trained model files, and generated reports are all
+present here (see the module paths above and `docs/STATUS.md` for an exact
 file-by-file account), not just referenced by link.
 
 ## Winter 2026 completion note

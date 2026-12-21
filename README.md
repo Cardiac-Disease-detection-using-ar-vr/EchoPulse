@@ -8,6 +8,7 @@ can enter their own values and see the prediction visualized on a 3D heart.
 
 > Originally scoped across 5 parallel internship tracks (ECG, Echo, Biosensor+Lipid,
 > Fusion, VR), each built in its own repository —
+> [`Echopulse`](https://github.com/swastikaghosh19/Echopulse) (ECG),
 > [`INTERN-2`](https://github.com/Cardiac-Disease-detection-using-ar-vr/INTERN-2) (Echo),
 > [`Intern4`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Intern4) (Fusion),
 > [`Cardio_Tushar`](https://github.com/Cardiac-Disease-detection-using-ar-vr/Cardio_Tushar)
@@ -143,7 +144,7 @@ link at the top of this README.
 echopulse/
 ├── src/
 │   ├── biosensor_lipid/     # feature engineering + model code for the Extended module
-│   ├── ecg/                 # ECG track (architecture scaffolding; no training data/code yet)
+│   ├── ecg/                 # ECG track: single-record signal-cleaning scripts (early stage)
 │   ├── fusion/              # Dempster-Shafer + transformer/XGBoost fusion pipeline
 │   └── vr/                  # WebXR scene, calculator, deployment workflow
 │       ├── index.html           # main A-Frame/WebXR VR scene
@@ -174,8 +175,8 @@ echopulse/
 |---|---|---|
 | **Biosensor + Lipid** | Done. Leakage-audited baseline is the official reported result. Client-side calculator verified numerically identical to the trained model. | `src/biosensor_lipid/`, `results/biosensor_lipid/validated/`, `src/vr/predict.html` |
 | **Fusion** | Spec-complete (Tasks 4.1–4.6 + 5.3 deliverables all present and verified against real data). Honestly capped: Base and Extended come from disjoint patient populations, so fusion is architecture-complete but not a validated multimodal result. | `src/fusion/`, `results/fusion/` |
-| **Echo (ejection fraction)** | Base-model double-softmax bug found and fixed (EF-threshold agreement 76.3%→81.2%, ECE 0.264→0.037). No training code for a from-scratch Echo encoder exists in this repo — scores are pre-computed from an external source. | `data/base_scores/`, `docs/echo.md` |
-| **ECG** | Not started — no training code was ever present in any of the three original repos. | — |
+| **Echo (ejection fraction)** | Real encoder-training notebooks present (EfficientNet-B3 EF regression, `notebooks/echo/`). Base-model double-softmax bug found and fixed in the pre-computed output scores (EF-threshold agreement 76.3%→81.2%, ECE 0.264→0.037). | `notebooks/echo/`, `data/base_scores/`, `docs/echo.md` |
+| **ECG** | Early-stage only: single-record (MIT-BIH #100) signal cleaning — resample, bandpass + notch filter, baseline-wander removal, Z-score normalization. No peak detection, multi-record pipeline, feature extraction, or trained model from anyone yet. | `src/ecg/` |
 | **VR** | Deployed and working: patient menu (desktop dropdown + in-headset 3D button menu), risk gauge/donut/bar-chart panels, Clinical vs. Explainability (real per-patient SHAP-style factors) view toggle, risk-scaled heart pathology (size, color, nodules, arterial-narrowing rings, tissue mottling), 360° clinical background, client-side calculator, Open3D standalone prototype, recorded demo video, integration guide. Open: real-headset + cross-browser (Firefox) hardware testing, interaction recording/export. | `src/vr/`, `vr_prototype/` |
 
 ## Known limitations — read before citing any number from this repo
