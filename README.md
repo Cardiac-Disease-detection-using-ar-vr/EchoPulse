@@ -21,6 +21,17 @@ can enter their own values and see the prediction visualized on a 3D heart.
 
 ---
 
+## About
+
+| | |
+|---|---|
+| **Status** | Active — biosensor+lipid baseline, fusion pipeline, and VR scene all deployed and verified; two tracks (ECG, Echo) are early-stage, see [Module status](#module-status) |
+| **Stack** | Python (scikit-learn, PyTorch, XGBoost) · A-Frame / WebXR (vanilla JS, no build step) · GitHub Actions → GitHub Pages |
+| **License** | [MIT](LICENSE) (code); `heart.glb`'s own license is unconfirmed, see [Known limitations](#known-limitations--read-before-citing-any-number-from-this-repo) |
+| **Live demo** | https://cardiac-disease-detection-using-ar-vr.github.io/EchoPulse/ |
+| **Team** | 5 parallel internship tracks, audited and completed solo by Tushar (Intern 3) — see [Contributors](#contributors) |
+| **Origin** | KIIT University internship project, summer–winter 2026 |
+
 ## Table of contents
 
 1. [What this is](#what-this-is)
