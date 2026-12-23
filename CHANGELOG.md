@@ -3,6 +3,21 @@
 Dated, human-readable summary of substantive changes. See `git log` for the
 exact commit trail, and `docs/STATUS.md` for the full task-by-task audit.
 
+## 2026-12-23 — ECG: real R-peak detection + accuracy validation
+
+- Added `src/ecg/detect_peaks_100.py`, extending the existing signal-cleaning
+  chain (`preprocess_100.py`) from a 3-second demo slice to the full MIT-BIH
+  record #100 (~30 min), then adding scipy-based R-peak detection
+  (`find_peaks`) and per-beat HR/RMSSD/SDNN feature extraction.
+- Validated detected peaks against record 100's real ground-truth beat
+  annotations (±75ms tolerance): precision 0.9996, recall 0.9996,
+  F1 0.9996 (2,272/2,273 true beats matched).
+- Added `tests/test_ecg_rpeak_detection.py` (regression floor at 0.98) and
+  `results/ecg/record_100_rpeak_detection.json`.
+- Still missing for the ECG track: multi-record batch processing (only
+  record 100 is present in this repo), label harmonization, and any trained
+  classifier using these features — see `docs/STATUS.md`.
+
 ## 2026-12-21 — Repo-wide industry/conference polish
 
 - Found and fixed a real bug in the fusion calibration export: isotonic

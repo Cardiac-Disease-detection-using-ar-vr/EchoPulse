@@ -1,6 +1,6 @@
-# Deliverables against INTERN_TASKS (last updated 2026-12-21)
+# Deliverables against INTERN_TASKS (last updated 2026-12-23)
 
-## ECG (Intern 1 — Swastika Ghosh), found 2026-12-21
+## ECG (Intern 1 — Swastika Ghosh), found 2026-12-21, extended 2026-12-23
 
 Source repo: https://github.com/swastikaghosh19/Echopulse — ported into
 `src/ecg/` in full. Real, but early-stage (Task 1.1–1.2 level): loads one
@@ -10,10 +10,26 @@ chain across 5 scripts — raw-signal sanity plot → bandpass filter (order 4,
 removal (median filter) + Z-score normalization (the most complete script,
 `preprocess_100.py`).
 
-**Honestly missing:** R-peak/QRS detection, processing across the full
-MIT-BIH set (only record #100 is present), any HRV/morphology feature
-extraction, and any trained classifier. No one on this project has produced
-ECG training code beyond this signal-cleaning stage.
+**2026-12-23 addition — `src/ecg/detect_peaks_100.py` (Task 1.3 level):**
+extends the cleaning chain above from a 3-second demo slice to the **full**
+record #100 (~30 min, 650,000 samples), then adds scipy-based R-peak
+detection (`find_peaks` on the cleaned/Z-scored signal), per-beat feature
+extraction (instantaneous HR, RMSSD, SDNN), and — importantly — validates
+detected peaks against record #100's real MIT-BIH ground-truth annotations
+(±75ms tolerance window): **precision 0.9996, recall 0.9996, F1 0.9996**
+(2,272/2,273 true beats matched, 1 false positive, 1 false negative).
+Output: `results/ecg/record_100_rpeak_detection.json`. Regression test:
+`tests/test_ecg_rpeak_detection.py` (pins accuracy floor at 0.98 so future
+filter-chain changes can't silently regress it).
+
+**Honestly still missing:** processing across the full MIT-BIH set (only
+record #100 is present in this repo — other records/datasets like PTB-XL or
+MIMIC-IV-ECG are not downloaded in this environment), label harmonization,
+any HRV/morphology-based trained classifier (e.g. ResNet-1D), and any
+multi-record validation. This is still Intern 1's scope, not Intern 3's —
+done here only because no raw dataset/architecture blockers existed for it,
+unlike the biosensor-lipid deep model and label-circularity investigation
+(see below).
 
 ## Biosensor + lipid
 

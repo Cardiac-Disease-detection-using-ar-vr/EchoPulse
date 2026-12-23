@@ -1,0 +1,20 @@
+{
+  "record": "100",
+  "record_length_sec": 1805.6,
+  "beat_features": {
+    "n_beats_detected": 2273,
+    "mean_hr_bpm": 75.80796342900452,
+    "rmssd_ms": 61.41273840640324,
+    "sdnn_ms": 48.06832836283834
+  },
+  "detection_accuracy_vs_mitbih_annotations": {
+    "true_beats_in_record": 2273,
+    "detected_peaks": 2273,
+    "true_positive": 2272,
+    "false_positive": 1,
+    "false_negative": 1,
+    "precision": 0.9996,
+    "recall": 0.9996,
+    "f1": 0.9996
+  }
+}
