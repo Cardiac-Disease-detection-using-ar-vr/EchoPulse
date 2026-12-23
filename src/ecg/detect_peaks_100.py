@@ -32,8 +32,12 @@ FS_NEW = 500
 
 
 def load_full_signal():
-    record = wfdb.rdrecord(RECORD_PATH)
-    ann = wfdb.rdann(RECORD_PATH, "atr")
+    # rdrecord/rdann are deprecated in wfdb>=4.2 and slated for removal in a
+    # future major release; read_record/read_annotations are the replacement
+    # (read_record returns a new RecordData object, converted back to the
+    # legacy Record shape via to_legacy_record() for the same p_signal access).
+    record = wfdb.read_record(RECORD_PATH, layout="uniform").to_legacy_record()
+    ann = wfdb.read_annotations(RECORD_PATH, annotator="atr")
     sig_raw = record.p_signal[:, 0]  # lead 0 (MLII), full record
     return sig_raw, ann
 
