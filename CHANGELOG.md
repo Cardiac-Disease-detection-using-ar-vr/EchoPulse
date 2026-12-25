@@ -3,6 +3,26 @@
 Dated, human-readable summary of substantive changes. See `git log` for the
 exact commit trail, and `docs/STATUS.md` for the full task-by-task audit.
 
+## 2026-12-25 — VR: interaction recording/export (Task 5.5)
+
+- Added a client-side-only interaction log to `src/vr/index.html`: records
+  patient switches (`view_patient`, via `show()` so it covers the dropdown,
+  in-headset menu buttons, and the `n`/prev-next keys alike), view-mode
+  toggles, and quality toggles, each with a timestamp and elapsed session
+  time.
+- Added an "Export interaction log" button (and Ctrl+Shift+E) that downloads
+  the full log as a JSON file. Nothing is sent anywhere; it's a local
+  download only.
+- Verified in headless Chromium with a stubbed A-Frame, since this sandbox
+  blocks the cdnjs host the real library loads from: patient data loaded
+  for real, all event types fired correctly and in order, and the
+  downloaded file matched the in-memory log exactly. The shipped code is
+  unmodified real A-Frame markup -- only the test harness used a stub.
+  Recommend a quick real-browser smoke test, since the full visual scene
+  wasn't exercised with the real library in this environment.
+- This closes the last VR item that didn't need physical hardware; the two
+  that remain (real-headset testing, Firefox cross-browser testing) do.
+
 ## 2026-12-25 — Data integrity audit: traced label circularity to root cause
 
 - Independently re-confirmed the known label-circularity issue with a

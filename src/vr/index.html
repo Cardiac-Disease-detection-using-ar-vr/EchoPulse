@@ -54,6 +54,7 @@
     the risk score only -- illustrative, not derived from any imaging.</div>
   <button id="quality">Quality: High (click for Low)</button>
   <button id="viz-mode">View: Clinical (click for Explainability)</button>
+  <button id="export-log">Export interaction log</button>
   <div style="margin-top:8px"><a href="predict.html" style="color:#8fe9ff">Enter your own values &rarr;</a></div>
   <div id="error" role="alert"></div>
 </div>
@@ -267,6 +268,7 @@ document.getElementById('quality').addEventListener('click', function () {
   this.textContent = low ? 'Quality: Low (click for High)' : 'Quality: High (click for Low)';
   document.getElementById('particles').setAttribute('visible', !low);
   document.getElementById('ring3').setAttribute('visible', !low);
+  logInteraction('toggle_quality', { quality: low ? 'low' : 'high' });
 });
 
 document.getElementById('viz-mode').addEventListener('click', function () {
@@ -275,7 +277,48 @@ document.getElementById('viz-mode').addEventListener('click', function () {
     ? 'View: Clinical (click for Explainability)'
     : 'View: Explainability (click for Clinical)';
   if (patients.length) show(current);
+  logInteraction('toggle_view_mode', { mode: vizMode });
 });
+
+/* ----------------------------------------------------------------------
+ * Interaction recording/export (Task 5.5): a lightweight, in-memory log
+ * of what the viewer did during the session -- patient switches, view-mode
+ * toggles, quality toggles, and in-headset menu clicks -- exportable as a
+ * JSON file via the "Export interaction log" button, or Ctrl+Shift+E.
+ * Logged client-side only; nothing is sent anywhere.
+ * -------------------------------------------------------------------- */
+const interactionLog = [];
+const sessionStartedAt = Date.now();
+function logInteraction(type, detail) {
+  interactionLog.push({
+    t_ms: Date.now() - sessionStartedAt,
+    timestamp: new Date().toISOString(),
+    type,
+    detail: detail || {},
+  });
+}
+function downloadInteractionLog() {
+  const payload = {
+    session_started_at: new Date(sessionStartedAt).toISOString(),
+    exported_at: new Date().toISOString(),
+    event_count: interactionLog.length,
+    events: interactionLog,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `echopulse_vr_interaction_log_${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+document.getElementById('export-log').addEventListener('click', downloadInteractionLog);
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') downloadInteractionLog();
+});
+logInteraction('session_start', {});
 
 /* ----------------------------------------------------------------------
  * ECG waveform: a thin strip scrolled left-to-right every frame by
@@ -336,6 +379,9 @@ function show(index) {
   updatePathology(p, p.score);
   fadePanels();
   renderPanels(p, label, colour, glowColour);
+  if (typeof logInteraction === 'function') {
+    logInteraction('view_patient', { index: current, patient_id: p.id || p.patient_id || null, band: label });
+  }
 }
 
 /* ----------------------------------------------------------------------
