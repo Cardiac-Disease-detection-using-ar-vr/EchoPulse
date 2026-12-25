@@ -162,3 +162,51 @@ deep, with or without the one obviously-leaking column — can turn this into
 a clinically valid prediction, because there is no real diagnosed outcome
 underneath it to predict. Report pipeline/methodology as the contribution;
 do not present any AUC number from this dataset as clinical accuracy.
+
+## Additional confirmation, 2026-12-25 (part 2): traced to the original raw source file
+
+The user supplied the actual original `fusion_dataset.csv` this project's
+data was built from. Comparing it to `data/extended/features.parquet`
+directly (not inferred from statistics) settles the provenance question:
+
+- `fusion_dataset.csv`'s `cardio` column is **identical, row for row**, to
+  `features.parquet`'s `target` column. It is passed through unchanged, not
+  invented at this layer.
+- `fusion_dataset.csv` has **only 19 real columns**: 8 clinical
+  (`age, sex, sysBP, diaBP, chol_cat, gluc_cat, smoking, bmi`) + 11 biosensor
+  (`hr_bpm, rmssd_ms, sdnn_ms, pnn50_pct, lf_hf_ratio, ptt_sec, pwv_mps,
+  augmentation_index, nk_peaks, variance, motion_artifact_score`).
+- **`heart_disease_risk_score` and 6 other "lifestyle" columns
+  (`daily_steps, diet_quality_score, stress_level, sleep_hours,
+  alcohol_units_per_week, physical_activity_hours_per_week, fam_hist`) do
+  not exist in the raw source at all.** They were added later, during
+  feature engineering, with no underlying measurement. `heart_disease_risk_score`
+  in particular has an exact, zero-overlap split at 67.4 between the two
+  classes (max for `target=0` is 67.4, min for `target=1` is 67.4) --
+  mathematical proof it was built as a function of the label itself, not
+  measured independently.
+
+**Cleanest possible baseline (scratch experiment, same FT-Transformer
+architecture, using ONLY the 19 real raw columns, no fabricated features at
+all):** test AUC = 0.984, accuracy 93.2%, F1 0.735. Close to the official
+0.986 figure above (expected, since that pipeline already dropped
+`heart_disease_risk_score`), confirming the official pipeline's number was
+not being propped up by that one column -- but still carries the two
+separate, independently-documented caveats: (1) the biosensor columns are
+53 real subjects' signals tiled across 6837 unrelated clinical rows, so
+their contribution isn't genuine per-patient biosensor signal, and (2) this
+AUC level (~0.98) is itself higher than published benchmarks for the
+well-known public clinical dataset these columns resemble (typically
+~0.78-0.80 AUC in the literature), suggesting the clinical rows themselves
+may be synthetically augmented/resampled rather than organic survey data,
+not just the lifestyle columns.
+
+**Revised, more precise conclusion:** the raw `cardio` label is plausibly a
+real label passed through from a public dataset, not invented from nothing
+-- but (a) every one of the "lifestyle" factors this project's narrative
+leans on for explainability was fabricated post-hoc from the label, and (b)
+the clinical rows' separability is itself higher than real-world benchmarks
+for comparable public data, which still points to synthetic/augmented data
+somewhere upstream of this repo. Net effect on the clinical-use conclusion
+is unchanged: **do not present any number from this dataset as validated
+clinical accuracy.**

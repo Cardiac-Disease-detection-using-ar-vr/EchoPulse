@@ -127,8 +127,19 @@ model: dropping the single most obviously-leaking column
 the label is reconstructable from the *combination* of several other clinical
 inputs, not just one column — consistent with the label being generated to
 join two originally-unrelated datasets rather than coming from a real
-diagnosed outcome. Report these numbers as "leakage-audited pipeline
-performance", not as validated clinical accuracy, until an independently
+diagnosed outcome. **Traced to the original raw `fusion_dataset.csv`
+2026-12-25:** `heart_disease_risk_score` and 6 other "lifestyle" features
+(`daily_steps`, `diet_quality_score`, `stress_level`, `sleep_hours`,
+`alcohol_units_per_week`, `physical_activity_hours_per_week`, `fam_hist`) do
+not exist anywhere in the raw source -- they were fabricated during feature
+engineering. A clean baseline using ONLY the 19 real raw columns (8
+clinical + 11 biosensor, no fabricated features at all) gets test AUC 0.984
+-- still implausibly high versus published benchmarks (~0.78-0.80 AUC) for
+the public dataset these clinical columns resemble, pointing to synthetic/
+augmented data upstream, not just the obviously-fabricated columns. Full
+trace: `results/biosensor_lipid/leakage_audit/REPORT.md`. Report these
+numbers as "leakage-audited pipeline performance", not as validated
+clinical accuracy, until an independently
 diagnosed label is available. **Not reliable for actual clinical use.**
 
 ## VR — checked against INTERN_TASKS.pdf (Section 6, Prasanna Satla's spec), last updated 2026-12-20
