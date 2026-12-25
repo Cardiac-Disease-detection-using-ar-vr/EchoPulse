@@ -3,6 +3,31 @@
 Dated, human-readable summary of substantive changes. See `git log` for the
 exact commit trail, and `docs/STATUS.md` for the full task-by-task audit.
 
+## 2026-12-25 — Data integrity audit: traced label circularity to root cause
+
+- Independently re-confirmed the known label-circularity issue with a
+  second, separate deep-learning architecture (FT-Transformer tabular
+  model, trained from scratch): AUC 1.000 with `heart_disease_risk_score`
+  included, 0.994 with it excluded (no other single feature correlates
+  with the label above r=0.52).
+- Traced the issue to its root cause by comparing the processed
+  `features.parquet` directly against the original raw `fusion_dataset.csv`:
+  `heart_disease_risk_score` and 6 other "lifestyle" columns do not exist
+  in the raw source at all (fabricated during feature engineering);
+  `heart_disease_risk_score` has an exact, zero-overlap split at 67.4
+  between classes (proof, not inference, that it was computed from the
+  label).
+- Trained a clean baseline using only the 19 genuinely-real raw columns,
+  no fabricated features: test AUC 0.984 — still above published
+  benchmarks (~0.78-0.80) for the public dataset these columns resemble.
+- Added `docs/DATA_INTEGRITY_AUDIT.md` (standalone writeup), updated
+  `README.md`, `CONTRIBUTORS.md`, `docs/STATUS.md`,
+  `results/biosensor_lipid/leakage_audit/REPORT.md`, and added a
+  provenance banner to `project_postmortem.md` pointing to this audit.
+- All experiment scripts/models for this investigation were kept outside
+  the repo (scratch, not committed) — only the documentation changes above
+  are tracked.
+
 ## 2026-12-23 — ECG: real R-peak detection + accuracy validation
 
 - Added `src/ecg/detect_peaks_100.py`, extending the existing signal-cleaning

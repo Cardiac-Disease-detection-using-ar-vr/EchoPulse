@@ -5,6 +5,14 @@
 **Final Version:** v6_final  
 **Date:** June 2026
 
+> [!IMPORTANT]
+> This document is kept as the original summer-2026 writeup, verbatim, for
+> provenance. The AUC/accuracy numbers below (e.g. 0.9868, 96.2%) predate a
+> winter-2026 audit that found and traced the clinical label's circularity
+> to its root cause. **Do not quote these numbers as validated clinical
+> accuracy.** See [`docs/DATA_INTEGRITY_AUDIT.md`](docs/DATA_INTEGRITY_AUDIT.md)
+> and [`docs/STATUS.md`](docs/STATUS.md) for the current, accurate status.
+
 ---
 
 ## Table of Contents
