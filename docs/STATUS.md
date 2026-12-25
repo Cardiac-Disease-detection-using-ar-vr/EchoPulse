@@ -145,8 +145,9 @@ diagnosed label is available. **Not reliable for actual clinical use.**
 ## VR — checked against INTERN_TASKS.pdf (Section 6, Prasanna Satla's spec), last updated 2026-12-20
 
 First audited 2026-12-18 (see git history for that original gap table); every
-gap found then has since been closed except real-hardware testing and
-interaction recording, both blocked on hardware access, not on more coding:
+gap found then has since been closed, including interaction recording/export
+(2026-12-25) — only real-hardware and cross-browser testing remain, blocked
+on hardware access, not on more coding:
 
 | Required (Task 5.1–5.5) | Status |
 |---|---|
