@@ -1,6 +1,16 @@
-"""Write the VR scene's patient list from the v7 predictions.
+"""SUPERSEDED (2026-12-15) -- do not use. Kept only for history.
 
-Usage (from the repository root): python scripts/build_vr_data.py
+Write the VR scene's patient list from the v7 predictions.
+
+Replaced by scripts/build_vr_data_honest.py, which uses a subject-grouped
+split (no BIDMC subject crosses train/val/test) and only shows held-out
+test-split patients, so every score it writes is a genuine out-of-sample
+prediction. This script doesn't do either of those -- running it will
+regenerate src/vr/patients.json with the older, less rigorous data. See
+src/vr/README.md's "Data source" section for the full explanation.
+
+Usage (from the repository root, if you specifically need the old
+behavior for comparison): python scripts/build_vr_data.py
 """
 import json
 from pathlib import Path

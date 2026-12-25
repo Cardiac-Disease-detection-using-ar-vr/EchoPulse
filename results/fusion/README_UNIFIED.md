@@ -8,6 +8,15 @@ Output of `scripts/run_fusion.py`, which fuses:
   held-out patients, Dempster-Shafer fused 3-class probabilities from
   `results/biosensor_lipid/v6/clinical_scoring_results_v6.parquet`.
 
+> **Note on this directory vs. `results/fusion/`:** `scripts/run_fusion.py`
+> writes its real output here, to `outputs/` (matching this task's original
+> spec naming). `results/fusion/` is a committed snapshot copy of the same
+> run, kept so this module follows the same `results/<module>/` layout as
+> every other module in this repo. Re-run `scripts/run_fusion.py` and then
+> copy `outputs/{unified_scores,models,plots,reports}` into `results/fusion/`
+> to refresh both together — don't edit only one.
+
+
 Strategies run: Early, Intermediate, Late (alpha sweep), Cross-Attention
 (primary, outputs a 768-d unified latent), and an XGBoost meta-learner
 stacking all 5 (5-fold CV). Winner is isotonic-calibrated; ECE/MCE and

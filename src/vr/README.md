@@ -6,11 +6,14 @@
 Open http://localhost:8000. Change patient with the dropdown, the N key, or by
 clicking the heart (controller trigger in VR). A headset needs HTTPS, not plain HTTP.
 
-Regenerate `patients.json` from the repository root: `python scripts/build_vr_data.py`.
+Regenerate `patients.json` from the repository root: `python scripts/build_vr_data_honest.py`
+(see "Data source" below — `scripts/build_vr_data.py` is the old, superseded
+script; don't use it).
 
-Done: risk-coloured placeholder heart, score panel, patient switching.
-Not done: real heart mesh, base and unified panels, SHAP charts, Grad-CAM,
-attention graph, Open3D prototype, HTTPS deployment, demo video. Headset untested.
+For current, accurate status of every VR task (what's done, what's partial,
+what's blocked on hardware), see the "VR" section of `docs/STATUS.md` — this
+file's own status notes below predate most of that work and are kept only
+for the data-source history they describe.
 
 
 ## Heart model
