@@ -199,15 +199,23 @@ echopulse/
 
 ## Known limitations — read before citing any number from this repo
 
-1. **Label circularity in the clinical dataset (confirmed, not fixable from
-   this data).** Single ordinary features (systolic BP alone, cholesterol
-   alone) separate the `cardio` label almost perfectly on their own —
-   unrealistic for a genuinely diagnosed outcome. Confirmed by retraining on
-   lifestyle-only features, on a correct leakage-free split: still AUC 0.831.
-   This means the label itself looks formula-derived, not an independent
-   clinical diagnosis. **Report results as "leakage-audited pipeline
-   performance," not validated clinical accuracy**, until an independently
-   diagnosed label is available. Full writeup:
+1. **Label circularity in the clinical dataset (confirmed, traced to its
+   root cause, not fixable from this data).** Single ordinary features
+   (systolic BP alone, cholesterol alone) separate the `cardio` label almost
+   perfectly on their own — unrealistic for a genuinely diagnosed outcome.
+   Independently re-confirmed with a second, deep (FT-Transformer) model
+   architecture, then traced directly to the original raw source file:
+   several "lifestyle" features this project's explainability story relies
+   on (`heart_disease_risk_score` and 6 others) **do not exist in the raw
+   data at all** — they were fabricated during feature engineering, and
+   `heart_disease_risk_score` has an exact, zero-overlap statistical split
+   against the label (proof, not inference, that it was computed from the
+   label). A clean baseline using only the genuinely-real raw columns still
+   gets AUC 0.984, above published benchmarks for comparable public data.
+   **Report results as "leakage-audited pipeline performance," not validated
+   clinical accuracy**, until an independently diagnosed label is available.
+   Full audit: [`docs/DATA_INTEGRITY_AUDIT.md`](docs/DATA_INTEGRITY_AUDIT.md),
+   full numeric evidence:
    [`results/biosensor_lipid/leakage_audit/REPORT.md`](results/biosensor_lipid/leakage_audit/REPORT.md).
 2. **Fusion uses disjoint populations.** Echo/Base (1,288 patients) and
    Biosensor+Lipid/Extended (1,026 patients) are different, unrelated
@@ -265,6 +273,7 @@ backend, no build step; it's a static WebXR page with client-side inference.
 | Doc | What it covers |
 |---|---|
 | [`docs/STATUS.md`](docs/STATUS.md) | Dated, task-by-task audit against the original spec — the source of truth for "is X actually done" |
+| [`docs/DATA_INTEGRITY_AUDIT.md`](docs/DATA_INTEGRITY_AUDIT.md) | Standalone writeup of the label-circularity investigation — what was checked, what was found, and why it matters |
 | [`docs/biosensor_lipid.md`](docs/biosensor_lipid.md), [`docs/fusion_notes.md`](docs/fusion_notes.md), [`docs/echo.md`](docs/echo.md) | Per-module technical notes |
 | [`results/biosensor_lipid/leakage_audit/REPORT.md`](results/biosensor_lipid/leakage_audit/REPORT.md) | Full leakage/circularity investigation and evidence |
 | [`results/fusion/README_UNIFIED.md`](results/fusion/README_UNIFIED.md) | Fusion pipeline results and the disjoint-population caveat |
