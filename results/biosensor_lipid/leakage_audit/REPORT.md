@@ -130,3 +130,35 @@ Same root cause, same "can't fix without a real label" conclusion.
 - Recommend the project report state the pipeline (feature engineering, fusion,
   calibration, subject-aware splitting) as the validated contribution, with the
   AUC number shown only alongside this caveat, not as a headline clinical result.
+
+## Additional confirmation, 2026-12-25: independent deep-model re-confirmation + provenance note from the team
+
+Retrained an independent FT-Transformer tabular deep model (not the
+Elastic-Net pipeline above, a separate architecture) on the same features,
+as a from-scratch sanity check. Two runs (both kept outside this repo, in
+scratch, not committed as deliverables):
+
+1. **With `heart_disease_risk_score` included:** test AUC = **1.0000**. A
+   single threshold on that one column alone (`> 67.34`) already gets
+   99.98% accuracy against `target` — i.e. that column is a near-exact
+   proxy for the label.
+2. **With it excluded:** test AUC = **0.994** — barely lower. No other
+   single remaining feature correlates with `target` above r=0.52, so the
+   near-perfect AUC isn't coming from one column anymore; it's coming from
+   the deep model reconstructing a formula across the combination of
+   several classic risk-score inputs at once (BP, BMI, cholesterol, age,
+   smoking, diet).
+
+This matches a provenance note from the team: **the clinical dataset and
+the wearable/biosensor dataset are two separate, unrelated sources with no
+real patient overlap, joined by generating a common label/column** rather
+than from any shared real-world record — consistent with finding #1 above
+(53 real wearable subjects tiled across 6837 unrelated clinical rows) and
+confirming, independently of model architecture, that `target` is
+synthetic/formula-derived rather than a diagnosed clinical outcome.
+
+**Conclusion stands and is now doubly confirmed:** no model — classical or
+deep, with or without the one obviously-leaking column — can turn this into
+a clinically valid prediction, because there is no real diagnosed outcome
+underneath it to predict. Report pipeline/methodology as the contribution;
+do not present any AUC number from this dataset as clinical accuracy.

@@ -120,10 +120,16 @@ threshold chosen on val, reported once on test:
 - Saved model: `results/biosensor_lipid/validated/model_bundle.joblib`
 
 **Still open, not fixed by this (or any) retraining:** label circularity.
-`results/biosensor_lipid/leakage_audit/REPORT.md` has the full evidence.
-Report these numbers as "leakage-audited pipeline performance", not as
-validated clinical accuracy, until an independently diagnosed label is
-available.
+`results/biosensor_lipid/leakage_audit/REPORT.md` has the full evidence,
+**independently re-confirmed 2026-12-25** with a separate deep (FT-Transformer)
+model: dropping the single most obviously-leaking column
+(`heart_disease_risk_score`) only drops test AUC from 1.000 to 0.994, because
+the label is reconstructable from the *combination* of several other clinical
+inputs, not just one column — consistent with the label being generated to
+join two originally-unrelated datasets rather than coming from a real
+diagnosed outcome. Report these numbers as "leakage-audited pipeline
+performance", not as validated clinical accuracy, until an independently
+diagnosed label is available. **Not reliable for actual clinical use.**
 
 ## VR — checked against INTERN_TASKS.pdf (Section 6, Prasanna Satla's spec), last updated 2026-12-20
 
